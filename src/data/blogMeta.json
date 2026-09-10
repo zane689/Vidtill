@@ -1,0 +1,70 @@
+{
+  "_comment": "博客文章的 SEO 元数据（单一数据源）。供 scripts/prerender.mjs 生成静态 HTML，以及前端读取。修改 slug/标题时请同步更新 src/components/BlogPage.tsx 的 articles 与 src/i18n/translations.ts 的 blog.articles，以及 public/sitemap.xml。",
+  "articles": [
+    {
+      "slug": "how-to-extract-frames-from-video-free-2025",
+      "date": "2025-01-15",
+      "readingTime": 8,
+      "en": {
+        "title": "How to Extract Frames from Video for Free (2025)",
+        "excerpt": "Learn the easiest ways to extract frames from any video without spending a dime. Discover free tools, step-by-step guides, and expert tips for 2025."
+      },
+      "zh-CN": {
+        "title": "如何免费从视频中提取帧 (2025)",
+        "excerpt": "了解从任何视频中提取帧的最简单方法，无需花费一分钱。探索2025年的免费工具、分步指南和专家技巧。"
+      }
+    },
+    {
+      "slug": "best-free-video-frame-extractor-tools",
+      "date": "2025-01-12",
+      "readingTime": 10,
+      "en": {
+        "title": "Best Free Video Frame Extractor Tools",
+        "excerpt": "Compare the top free video frame extraction tools available in 2025. From browser-based solutions to desktop apps, find the perfect tool for your needs."
+      },
+      "zh-CN": {
+        "title": "最佳免费视频帧提取工具",
+        "excerpt": "比较2025年可用的最佳免费视频帧提取工具。从基于浏览器的解决方案到桌面应用，找到适合您需求的完美工具。"
+      }
+    },
+    {
+      "slug": "how-to-use-vidtill-for-video-screenshots",
+      "date": "2025-01-10",
+      "readingTime": 6,
+      "en": {
+        "title": "How to Use Vidtill for Video Screenshots",
+        "excerpt": "A comprehensive guide to using Vidtill for extracting high-quality frames from your videos. Learn all features, tips, and tricks for best results."
+      },
+      "zh-CN": {
+        "title": "如何使用 Vidtill 进行视频截图",
+        "excerpt": "使用 Vidtill 从视频中提取高质量帧的综合指南。学习所有功能、技巧和诀窍，获得最佳效果。"
+      }
+    },
+    {
+      "slug": "why-local-processing-better-for-privacy",
+      "date": "2025-01-08",
+      "readingTime": 7,
+      "en": {
+        "title": "Why Local Processing Is Better for Privacy",
+        "excerpt": "Discover why browser-based, local video processing protects your privacy better than cloud-based solutions. Keep your videos secure and private."
+      },
+      "zh-CN": {
+        "title": "为什么本地处理对隐私更好",
+        "excerpt": "了解为什么基于浏览器的本地视频处理比云端解决方案更好地保护您的隐私。确保您的视频安全私密。"
+      }
+    },
+    {
+      "slug": "frame-extraction-for-ai-datasets-design",
+      "date": "2025-01-05",
+      "readingTime": 9,
+      "en": {
+        "title": "Frame Extraction for AI Datasets & Design",
+        "excerpt": "Learn how to extract and prepare video frames for AI training datasets, design projects, and creative workflows. Professional techniques revealed."
+      },
+      "zh-CN": {
+        "title": "用于 AI 数据集和设计的帧提取",
+        "excerpt": "了解如何为 AI 训练数据集、设计项目和创意工作流程提取和准备视频帧。专业技巧大公开。"
+      }
+    }
+  ]
+}

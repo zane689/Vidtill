@@ -164,10 +164,10 @@ export function LongImageConfigDialog({
 
   return (
     <Portal>
-      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-sm p-2 sm:p-4">
         <div className="relative w-full max-w-2xl max-h-[90vh] bg-zinc-900 rounded-2xl border border-zinc-800 shadow-2xl overflow-hidden flex flex-col">
           {/* Header */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-800">
+          <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-zinc-800">
             <h2 className="text-lg font-bold text-white flex items-center gap-2">
               <ImageIcon className="w-5 h-5 text-amber-400" />
               {t('longImage.title')}
@@ -201,7 +201,7 @@ export function LongImageConfigDialog({
             {activeTab === 'preset' && (
               <div className="space-y-4">
                 <p className="text-sm text-zinc-400">{t('longImage.presetDesc')}</p>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {(Object.keys(PRESETS) as Array<keyof typeof PRESETS>).map((key) => (
                     <button
                       key={key}
@@ -526,7 +526,7 @@ export function LongImageConfigDialog({
           </div>
 
           {/* Footer */}
-          <div className="flex items-center justify-between px-6 py-4 border-t border-zinc-800 bg-zinc-900/50">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-4 sm:px-6 py-4 border-t border-zinc-800 bg-zinc-900/50">
             <div className="text-sm text-zinc-500">
               {t('longImage.selectedFrames')}: {frames.length}
             </div>

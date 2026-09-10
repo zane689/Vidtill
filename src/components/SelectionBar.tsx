@@ -1,4 +1,4 @@
-import { CheckSquare, Square, Sparkles, Trash2, Download } from 'lucide-react';
+import { CheckSquare, Square, Sparkles, Trash2, Download, LayoutGrid, Film, Crop } from 'lucide-react';
 import type { Frame } from './Gallery';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -9,6 +9,9 @@ interface SelectionBarProps {
   onUpdateFrames: (frames: Frame[]) => void;
   onDownloadSelected?: () => void;
   onLongImageClick?: () => void;
+  onStoryboardClick?: () => void;
+  onGifClick?: () => void;
+  onSmartCropClick?: () => void;
 }
 
 export function SelectionBar({
@@ -17,7 +20,10 @@ export function SelectionBar({
   onClearSelection,
   onUpdateFrames,
   onDownloadSelected,
-  onLongImageClick
+  onLongImageClick,
+  onStoryboardClick,
+  onGifClick,
+  onSmartCropClick
 }: SelectionBarProps) {
   const { t } = useLanguage();
   const selectedCount = selectedIds.size;
@@ -53,6 +59,9 @@ export function SelectionBar({
   };
 
   const canGenerateLongImage = selectedCount >= 3 && selectedCount <= 9;
+  const canGenerateStoryboard = selectedCount >= 2;
+  const canAnimate = selectedCount >= 2;
+  const canSmartCrop = selectedCount >= 1;
 
   return (
     <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] sm:w-auto max-w-3xl">
@@ -91,7 +100,28 @@ export function SelectionBar({
           <div className="hidden sm:block w-px h-12 bg-zinc-700" />
 
           {/* Actions */}
-          <div className="relative grid grid-cols-2 sm:flex sm:items-center gap-1.5 sm:gap-2 flex-1">
+          <div className="relative grid grid-cols-4 sm:flex sm:items-center gap-1.5 sm:gap-2 flex-1">
+            {/* 故事板按钮 */}
+            <button
+              onClick={onStoryboardClick}
+              disabled={!canGenerateStoryboard}
+              title={canGenerateStoryboard ? (t('storyboard.title') as string) : (t('storyboard.needMoreFrames') as string)}
+              className={`
+                relative group flex items-center justify-center gap-1 px-2 sm:px-3 py-2 text-[10px] sm:text-xs font-semibold rounded-lg transition-all duration-200 overflow-hidden cursor-pointer whitespace-nowrap
+                ${canGenerateStoryboard
+                  ? 'bg-gradient-to-r from-amber-100 via-amber-200 to-amber-300 text-amber-900 hover:from-amber-200 hover:via-amber-300 hover:to-amber-400 shadow-soft hover:shadow-medium hover:scale-105'
+                  : 'text-zinc-500 bg-zinc-800 border border-zinc-700 cursor-not-allowed'
+                }
+                disabled:opacity-60
+              `}
+            >
+              {canGenerateStoryboard && (
+                <div className="absolute inset-0 bg-gradient-to-r from-amber-300 via-amber-300 to-amber-300 opacity-0 group-hover:opacity-30 transition-opacity duration-200" />
+              )}
+              <LayoutGrid className="w-4 h-4 sm:w-3.5 sm:h-3.5 flex-shrink-0" />
+              <span className="hidden sm:inline truncate">{(t('storyboard.title') as string)}</span>
+            </button>
+
             {/* 生成电影感长图按钮 */}
             <button
               onClick={handleGenerateLongImage}
@@ -109,8 +139,50 @@ export function SelectionBar({
               {canGenerateLongImage && (
                 <div className="absolute inset-0 bg-gradient-to-r from-zinc-400 via-zinc-400 to-zinc-400 opacity-0 group-hover:opacity-30 transition-opacity duration-200" />
               )}
-              <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 flex-shrink-0" />
-              <span className="truncate">{(t('selectionBar.movieLongImage') as string)}</span>
+              <Sparkles className="w-4 h-4 sm:w-3.5 sm:h-3.5 flex-shrink-0" />
+              <span className="hidden sm:inline truncate">{(t('selectionBar.movieLongImage') as string)}</span>
+            </button>
+
+            {/* GIF / WebP 动画按钮 */}
+            <button
+              onClick={onGifClick}
+              disabled={!canAnimate}
+              title={canAnimate ? (t('animation.title') as string) : (t('animation.needMoreFrames') as string)}
+              className={`
+                relative group flex items-center justify-center gap-1 px-2 sm:px-3 py-2 text-[10px] sm:text-xs font-semibold rounded-lg transition-all duration-200 overflow-hidden cursor-pointer whitespace-nowrap
+                ${canAnimate
+                  ? 'bg-gradient-to-r from-emerald-100 via-emerald-200 to-emerald-300 text-emerald-900 hover:from-emerald-200 hover:via-emerald-300 hover:to-emerald-400 shadow-soft hover:shadow-medium hover:scale-105'
+                  : 'text-zinc-500 bg-zinc-800 border border-zinc-700 cursor-not-allowed'
+                }
+                disabled:opacity-60
+              `}
+            >
+              {canAnimate && (
+                <div className="absolute inset-0 bg-gradient-to-r from-emerald-300 via-emerald-300 to-emerald-300 opacity-0 group-hover:opacity-30 transition-opacity duration-200" />
+              )}
+              <Film className="w-4 h-4 sm:w-3.5 sm:h-3.5 flex-shrink-0" />
+              <span className="hidden sm:inline truncate">{(t('animation.title') as string)}</span>
+            </button>
+
+            {/* 智能裁剪按钮 */}
+            <button
+              onClick={onSmartCropClick}
+              disabled={!canSmartCrop}
+              title={canSmartCrop ? (t('smartCrop.title') as string) : (t('smartCrop.needFrames') as string)}
+              className={`
+                relative group flex items-center justify-center gap-1 px-2 sm:px-3 py-2 text-[10px] sm:text-xs font-semibold rounded-lg transition-all duration-200 overflow-hidden cursor-pointer whitespace-nowrap
+                ${canSmartCrop
+                  ? 'bg-gradient-to-r from-sky-100 via-sky-200 to-sky-300 text-sky-900 hover:from-sky-200 hover:via-sky-300 hover:to-sky-400 shadow-soft hover:shadow-medium hover:scale-105'
+                  : 'text-zinc-500 bg-zinc-800 border border-zinc-700 cursor-not-allowed'
+                }
+                disabled:opacity-60
+              `}
+            >
+              {canSmartCrop && (
+                <div className="absolute inset-0 bg-gradient-to-r from-sky-300 via-sky-300 to-sky-300 opacity-0 group-hover:opacity-30 transition-opacity duration-200" />
+              )}
+              <Crop className="w-4 h-4 sm:w-3.5 sm:h-3.5 flex-shrink-0" />
+              <span className="hidden sm:inline truncate">{(t('smartCrop.title') as string)}</span>
             </button>
 
             {/* 下载按钮 */}
@@ -119,8 +191,8 @@ export function SelectionBar({
               className="relative group flex items-center justify-center gap-1 px-2 sm:px-3 py-2 text-[10px] sm:text-xs font-semibold text-zinc-900 rounded-lg bg-gradient-to-r from-zinc-100 to-zinc-200 hover:from-zinc-200 hover:to-zinc-300 transition-all duration-200 shadow-soft hover:shadow-medium hover:scale-105 overflow-hidden cursor-pointer whitespace-nowrap"
             >
               <div className="absolute inset-0 bg-gradient-to-r from-zinc-400 via-zinc-400 to-zinc-400 opacity-0 group-hover:opacity-30 transition-opacity duration-200" />
-              <Download className="w-3 h-3 sm:w-3.5 sm:h-3.5 flex-shrink-0" />
-              <span className="truncate">{(t('selectionBar.downloadSelected') as string)}</span>
+              <Download className="w-4 h-4 sm:w-3.5 sm:h-3.5 flex-shrink-0" />
+              <span className="hidden sm:inline truncate">{(t('selectionBar.downloadSelected') as string)}</span>
             </button>
 
             {/* 删除按钮 */}
@@ -128,8 +200,8 @@ export function SelectionBar({
               onClick={handleDeleteSelected}
               className="relative group flex items-center justify-center gap-1 px-2 sm:px-3 py-2 text-[10px] sm:text-xs font-semibold text-zinc-400 hover:text-zinc-300 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 hover:border-zinc-600 transition-all duration-200 hover:scale-105 cursor-pointer whitespace-nowrap"
             >
-              <Trash2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 flex-shrink-0" />
-              <span className="truncate">{(t('selectionBar.deleteSelected') as string)}</span>
+              <Trash2 className="w-4 h-4 sm:w-3.5 sm:h-3.5 flex-shrink-0" />
+              <span className="hidden sm:inline truncate">{(t('selectionBar.deleteSelected') as string)}</span>
             </button>
 
             {/* 清空按钮 */}
@@ -137,8 +209,8 @@ export function SelectionBar({
               onClick={onClearSelection}
               className="relative group flex items-center justify-center gap-1 px-2 sm:px-3 py-2 text-[10px] sm:text-xs font-semibold text-zinc-400 hover:text-zinc-300 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 hover:border-zinc-600 transition-all duration-200 hover:scale-105 cursor-pointer whitespace-nowrap"
             >
-              <Square className="w-3 h-3 sm:w-3.5 sm:h-3.5 flex-shrink-0" />
-              <span className="truncate">{(t('selectionBar.clearSelection') as string)}</span>
+              <Square className="w-4 h-4 sm:w-3.5 sm:h-3.5 flex-shrink-0" />
+              <span className="hidden sm:inline truncate">{(t('selectionBar.clearSelection') as string)}</span>
             </button>
           </div>
         </div>

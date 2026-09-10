@@ -229,7 +229,7 @@ export function VideoPlayer({
               <Loader2 className="w-12 h-12 text-amber-400 animate-spin relative" />
             </div>
             <p className="text-lg font-semibold text-amber-100 mb-3 mt-4">{t('videoPlayer.extracting') as string}</p>
-            <div className="w-64 h-2 bg-zinc-800 rounded-full overflow-hidden relative">
+            <div className="w-full max-w-xs h-2 bg-zinc-800 rounded-full overflow-hidden relative mx-auto">
               <div className="absolute inset-0 bg-zinc-800" />
               <div
                 className="h-full bg-gradient-to-r from-amber-500 via-orange-400 to-amber-500 transition-all duration-300 relative"

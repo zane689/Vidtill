@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="theme-color" content="#0f0f23" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0a0f" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Vidtill" />
@@ -21,7 +22,7 @@
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     
     <!-- Hreflang for multilingual SEO -->
-    <link rel="alternate" hreflang="zh-CN" href="https://vidtill.com" />
+    <link rel="alternate" hreflang="zh-CN" href="https://vidtill.com?lang=zh-CN" />
     <link rel="alternate" hreflang="zh-TW" href="https://vidtill.com?lang=zh-TW" />
     <link rel="alternate" hreflang="en" href="https://vidtill.com?lang=en" />
     <link rel="alternate" hreflang="ja" href="https://vidtill.com?lang=ja" />
@@ -35,17 +36,33 @@
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vidtill" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:locale:alternate" content="zh_TW" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:locale:alternate" content="ko_KR" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="it_IT" />
     <meta property="og:url" content="https://vidtill.com" />
     <meta property="og:title" content="Vidtill | Free Online Video Frame Extractor" />
     <meta property="og:description" content="Extract frames from any video online for free. Fast, local, no registration, no watermark. Supports batch extraction, time interval & screenshot export." />
     <meta property="og:image" content="https://vidtill.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Vidtill — free online video frame extractor with local, private processing" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://vidtill.com" />
-    <meta property="twitter:title" content="Vidtill | Free Online Video Frame Extractor" />
-    <meta property="twitter:description" content="Extract frames from any video online for free. Fast, local, no registration, no watermark. Supports batch extraction, time interval & screenshot export." />
-    <meta property="twitter:image" content="https://vidtill.com/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@vidtill" />
+    <meta name="twitter:url" content="https://vidtill.com" />
+    <meta name="twitter:title" content="Vidtill | Free Online Video Frame Extractor" />
+    <meta name="twitter:description" content="Extract frames from any video online for free. Fast, local, no registration, no watermark. Supports batch extraction, time interval & screenshot export." />
+    <meta name="twitter:image" content="https://vidtill.com/og-image.png" />
+    <meta name="twitter:image:alt" content="Vidtill — free online video frame extractor with local, private processing" />
     
     <!-- Structured Data - WebApplication -->
     <script type="application/ld+json">
@@ -73,17 +90,15 @@
         "No upload required",
         "No registration needed",
         "No watermark",
-        "Support MP4, MOV, AVI, WebM formats"
+        "Support MP4, MOV, AVI, WebM formats",
+        "Storyboard / contact sheet export",
+        "GIF and animated WebP export",
+        "Smart crop to social media aspect ratios"
       ],
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.8",
-        "ratingCount": "1250",
-        "bestRating": "5"
-      },
       "author": {
         "@type": "Organization",
-        "name": "Vidtill"
+        "name": "Vidtill",
+        "url": "https://vidtill.com"
       }
     }
     </script>
@@ -97,15 +112,12 @@
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Windows, macOS, Linux, iOS, Android",
       "softwareVersion": "1.0.0",
+      "url": "https://vidtill.com",
+      "description": "Free online video frame extractor that runs entirely in the browser. No upload, no registration, no watermark.",
       "offers": {
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "USD"
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.8",
-        "ratingCount": "1250"
       }
     }
     </script>
@@ -118,7 +130,7 @@
       "name": "Vidtill",
       "alternateName": "FrameSnap",
       "url": "https://vidtill.com",
-      "logo": "https://vidtill.com/vite.svg",
+      "logo": "https://vidtill.com/icons/icon-512x512.png",
       "description": "Free online video frame extraction tool - extract frames from videos locally without upload",
       "sameAs": []
     }
@@ -131,11 +143,7 @@
       "@type": "WebSite",
       "name": "Vidtill",
       "url": "https://vidtill.com",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://vidtill.com?search={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
+      "inLanguage": ["en", "zh-CN", "zh-TW", "ja", "ko", "fr", "de", "es", "pt", "it"]
     }
     </script>
 
@@ -221,7 +229,6 @@
     </script>
     
     <link rel="manifest" href="/manifest.json" />
-    <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
     
     <!-- Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

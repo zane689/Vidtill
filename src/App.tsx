@@ -1,6 +1,4 @@
 import { useState, useRef, useCallback, useEffect, lazy, Suspense } from 'react';
-import { FFmpeg } from '@ffmpeg/ffmpeg';
-import { toBlobURL } from '@ffmpeg/util';
 import { Header } from './components/Header';
 import { VideoPlayer } from './components/VideoPlayer';
 import { Gallery, type Frame } from './components/Gallery';
@@ -9,29 +7,39 @@ import { EnvironmentCheck } from './components/EnvironmentCheck';
 import { ExtractionWizard, type ExtractConfig } from './components/ExtractionWizard';
 import { DownloadConfigDialog, type ImageFormat } from './components/DownloadConfigDialog';
 import { LongImageConfigDialog, type LongImageConfig } from './components/LongImageConfigDialog';
+import { SmartSelectDialog } from './components/SmartSelectDialog';
+import { StoryboardDialog } from './components/StoryboardDialog';
+import { GifDialog } from './components/GifDialog';
+import { SmartCropDialog } from './components/SmartCropDialog';
 import { generateCinematicLongImage } from './utils/longImageGenerator';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { yieldToMain } from './hooks/useINPOptimization';
+import { getCurrentRoute, pushRoute, type PageType } from './utils/router';
 
 // 懒加载非关键组件
 const PWAInstallPrompt = lazy(() => import('./components/PWAInstallPrompt').then(m => ({ default: m.PWAInstallPrompt })));
 const LandingPage = lazy(() => import('./components/LandingPage').then(m => ({ default: m.LandingPage })));
 const BlogPage = lazy(() => import('./components/BlogPage').then(m => ({ default: m.BlogPage })));
 const BlogArticle = lazy(() => import('./components/BlogArticle').then(m => ({ default: m.BlogArticle })));
+const PrivacyPage = lazy(() => import('./components/PrivacyPage').then(m => ({ default: m.PrivacyPage })));
+const AboutPage = lazy(() => import('./components/AboutPage').then(m => ({ default: m.AboutPage })));
 
 // 简单的加载占位符
 const LazyLoadFallback = () => null;
 
-type PageType = 'landing' | 'app' | 'blog' | 'article';
+// PageType 定义集中在 utils/router.ts，避免两处漂移
 
 function AppContent() {
   // Enable smooth scroll
   useSmoothScroll();
 
-  const [currentPage, setCurrentPage] = useState<PageType>('landing');
-  const [currentArticleSlug, setCurrentArticleSlug] = useState<string>('');
-  const [showApp, setShowApp] = useState(false);
+  // 初始路由从真实 URL 解析（支持直接访问 /blog、/blog/<slug>）
+  const initialRoute = getCurrentRoute();
+
+  const [currentPage, setCurrentPage] = useState<PageType>(initialRoute.page);
+  const [currentArticleSlug, setCurrentArticleSlug] = useState<string>(initialRoute.slug ?? '');
+  const [showApp, setShowApp] = useState(initialRoute.page === 'app');
   const [ffmpegLoaded, setFfmpegLoaded] = useState(false);
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
   const [videoFile, setVideoFile] = useState<File | null>(null);
@@ -43,6 +51,10 @@ function AppContent() {
   const [showDownloadDialog, setShowDownloadDialog] = useState(false);
   const [showLongImageDialog, setShowLongImageDialog] = useState(false);
   const [longImageFrames, setLongImageFrames] = useState<Frame[]>([]);
+  const [showSmartSelect, setShowSmartSelect] = useState(false);
+  const [showStoryboard, setShowStoryboard] = useState(false);
+  const [showGif, setShowGif] = useState(false);
+  const [showSmartCrop, setShowSmartCrop] = useState(false);
 
   // 视频信息
   const [videoInfo, setVideoInfo] = useState({
@@ -55,44 +67,25 @@ function AppContent() {
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const ffmpegRef = useRef<FFmpeg | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
 
-  // Initialize FFmpeg (可选，失败时会使用 Canvas 模式)
+  // 预热 FFmpeg.wasm（GIF/WebP 动画需要）
+  // 使用 ffmpegSingleton 避免与 GifDialog 重复加载
   useEffect(() => {
-    const loadFFmpeg = async () => {
-      // 检查是否支持 SharedArrayBuffer
-      const hasSharedArrayBuffer = typeof SharedArrayBuffer !== 'undefined';
-      
-      if (!hasSharedArrayBuffer) {
-        console.log('SharedArrayBuffer not available, skipping FFmpeg initialization');
-        setFfmpegLoaded(true);
-        return;
-      }
-
+    let cancelled = false;
+    const warm = async () => {
       try {
-        const ffmpeg = new FFmpeg();
-        ffmpegRef.current = ffmpeg;
-
-        const baseURL = 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd';
-        await ffmpeg.load({
-          coreURL: await toBlobURL(`${baseURL}/ffmpeg-core.js`, 'text/javascript'),
-          wasmURL: await toBlobURL(`${baseURL}/ffmpeg-core.wasm`, 'application/wasm'),
-        });
-
-        setFfmpegLoaded(true);
-      } catch (error) {
-        console.error('Failed to load FFmpeg:', error);
-        setFfmpegLoaded(true);
+        const { getFFmpeg } = await import('./utils/ffmpegSingleton');
+        await getFFmpeg();
+        if (!cancelled) setFfmpegLoaded(true);
+      } catch (err) {
+        console.warn('[FFmpeg] Pre-warm failed (GIF/WebP will be unavailable):', err);
+        if (!cancelled) setFfmpegLoaded(true);
       }
     };
-
-    // 延迟加载 FFmpeg，优先保证页面交互
-    const timer = setTimeout(() => {
-      loadFFmpeg();
-    }, 100);
-
+    const timer = setTimeout(warm, 100);
     return () => {
+      cancelled = true;
       clearTimeout(timer);
     };
   }, []);
@@ -309,6 +302,30 @@ function AppContent() {
     setShowLongImageDialog(true);
   }, [frames, selectedIds]);
 
+  // 处理故事板按钮点击
+  const handleStoryboardClick = useCallback(() => {
+    const selectedFrames = frames.filter(f => selectedIds.has(f.id));
+    if (selectedFrames.length < 2) return;
+    setLongImageFrames(selectedFrames); // 复用 state 存选中帧
+    setShowStoryboard(true);
+  }, [frames, selectedIds]);
+
+  // GIF/WebP 动画按钮
+  const handleGifClick = useCallback(() => {
+    const selectedFrames = frames.filter(f => selectedIds.has(f.id));
+    if (selectedFrames.length < 2) return;
+    setLongImageFrames(selectedFrames);
+    setShowGif(true);
+  }, [frames, selectedIds]);
+
+  // 智能裁剪按钮（1+ 即可）
+  const handleSmartCropClick = useCallback(() => {
+    const selectedFrames = frames.filter(f => selectedIds.has(f.id));
+    if (selectedFrames.length < 1) return;
+    setLongImageFrames(selectedFrames);
+    setShowSmartCrop(true);
+  }, [frames, selectedIds]);
+
   // 处理长图生成
   const handleGenerateLongImage = useCallback(async (config: LongImageConfig) => {
     if (longImageFrames.length === 0) return;
@@ -391,20 +408,55 @@ function AppContent() {
 
   // Handle navigation between pages
   const handleNavigate = useCallback((page: string, articleSlug?: string) => {
-    setCurrentPage(page as PageType);
+    const nextPage = page as PageType;
+    setCurrentPage(nextPage);
     if (articleSlug) {
       setCurrentArticleSlug(articleSlug);
     }
+    if (nextPage === 'app') setShowApp(true);
+    // 同步真实 URL，使页面可分享、可被爬虫抓取
+    pushRoute(nextPage, articleSlug);
     window.scrollTo(0, 0);
+  }, []);
+
+  // 支持浏览器前进/后退
+  useEffect(() => {
+    const onPopState = () => {
+      const route = getCurrentRoute();
+      setCurrentPage(route.page);
+      setCurrentArticleSlug(route.slug ?? '');
+      if (route.page === 'app') setShowApp(true);
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   // Handle start from landing page
   const handleStart = useCallback(() => {
     setShowApp(true);
     setCurrentPage('app');
+    pushRoute('app');
+    window.scrollTo(0, 0);
   }, []);
 
   // Render different pages based on currentPage state
+  if (currentPage === 'privacy') {
+    return (
+      <Suspense fallback={<LazyLoadFallback />}>
+        <PrivacyPage onNavigate={handleNavigate} />
+      </Suspense>
+    );
+  }
+
+  if (currentPage === 'about') {
+    return (
+      <Suspense fallback={<LazyLoadFallback />}>
+        <AboutPage onNavigate={handleNavigate} />
+      </Suspense>
+    );
+  }
+
   if (currentPage === 'blog') {
     return (
       <Suspense fallback={<LazyLoadFallback />}>
@@ -435,7 +487,7 @@ function AppContent() {
       <Suspense fallback={null}><PWAInstallPrompt /></Suspense>
       <Header ffmpegLoaded={ffmpegLoaded} onNavigate={handleNavigate} currentPage={currentPage} />
 
-      <div className="max-w-[1200px] mx-auto w-full px-4 pt-6">
+      <div className="max-w-[1200px] mx-auto w-full px-4 pt-20 sm:pt-24 pb-24 sm:pb-12">
         <VideoPlayer
           videoRef={videoRef}
           videoUrl={videoUrl}
@@ -446,10 +498,10 @@ function AppContent() {
           extractionProgress={extractionProgress}
         />
 
-        <Gallery frames={frames} selectedIds={selectedIds} onToggleSelect={handleToggleSelect} onSelectAll={handleSelectAll} onClearSelection={handleClearSelection} onRemoveFrame={handleRemoveFrame} onClearAll={handleClearAll} onDownloadSelected={() => {}} />
+        <Gallery frames={frames} selectedIds={selectedIds} onToggleSelect={handleToggleSelect} onSelectAll={handleSelectAll} onClearSelection={handleClearSelection} onRemoveFrame={handleRemoveFrame} onClearAll={handleClearAll} onDownloadSelected={() => {}} onSmartSelectClick={() => setShowSmartSelect(true)} />
       </div>
 
-      <SelectionBar frames={frames} selectedIds={selectedIds} onClearSelection={handleClearSelection} onUpdateFrames={handleUpdateFrames} onDownloadSelected={handleSelectionBarDownload} onLongImageClick={handleLongImageClick} />
+      <SelectionBar frames={frames} selectedIds={selectedIds} onClearSelection={handleClearSelection} onUpdateFrames={handleUpdateFrames} onDownloadSelected={handleSelectionBarDownload} onLongImageClick={handleLongImageClick} onStoryboardClick={handleStoryboardClick} onGifClick={handleGifClick} onSmartCropClick={handleSmartCropClick} />
 
       {showWizard && (
         <ExtractionWizard
@@ -476,6 +528,40 @@ function AppContent() {
         isOpen={showLongImageDialog}
         onClose={() => setShowLongImageDialog(false)}
         onGenerate={handleGenerateLongImage}
+        frames={longImageFrames}
+        videoFileName={videoFile?.name || 'video'}
+      />
+
+      <SmartSelectDialog
+        isOpen={showSmartSelect}
+        onClose={() => setShowSmartSelect(false)}
+        frames={frames}
+        onApply={(mode, ids) => {
+          if (mode === 'merge') {
+            setSelectedIds((prev) => new Set([...prev, ...ids]));
+          } else {
+            setSelectedIds(ids);
+          }
+        }}
+      />
+
+      <StoryboardDialog
+        isOpen={showStoryboard}
+        onClose={() => setShowStoryboard(false)}
+        frames={longImageFrames}
+        videoFileName={videoFile?.name || 'video'}
+      />
+
+      <GifDialog
+        isOpen={showGif}
+        onClose={() => setShowGif(false)}
+        frames={longImageFrames}
+        videoFileName={videoFile?.name || 'video'}
+      />
+
+      <SmartCropDialog
+        isOpen={showSmartCrop}
+        onClose={() => setShowSmartCrop(false)}
         frames={longImageFrames}
         videoFileName={videoFile?.name || 'video'}
       />

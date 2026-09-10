@@ -1,14 +1,21 @@
+# Vidtill — https://vidtill.com
+# 允许所有主流搜索引擎抓取
+
 User-agent: *
 Allow: /
 
-# Sitemap
-Sitemap: https://vidtill.com/sitemap.xml
+# 无需抓取的路径
+Disallow: /api/
+Disallow: /*?*utm_
+Disallow: /*?*ref=
+Disallow: /*?*fbclid=
+Disallow: /*?*gclid=
 
-# Host
-Host: https://vidtill.com
-
-# Allow all search engine bots
+# 明确放行各类搜索机器人（含国内引擎）
 User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
 Allow: /
 
 User-agent: Bingbot
@@ -23,15 +30,25 @@ Allow: /
 User-agent: Baiduspider
 Allow: /
 
+User-agent: Sogou web spider
+Allow: /
+
+User-agent: 360Spider
+Allow: /
+
 User-agent: YandexBot
 Allow: /
 
-# Disallow patterns for sensitive or unnecessary pages
-Disallow: /api/
-Disallow: /_assets/
-Disallow: /*.json$
-Disallow: /*?*utm_
-Disallow: /*?*ref=
+User-agent: Applebot
+Allow: /
 
-# Crawl-delay (optional, for rate limiting)
-# Crawl-delay: 10
+# 允许抓取静态资源与文章配图，避免富媒体结果缺图
+User-agent: *
+Allow: /*.png$
+Allow: /*.jpg$
+Allow: /*.svg$
+Allow: /*.webp$
+Allow: /*.xml$
+Allow: /*.json$
+
+Sitemap: https://vidtill.com/sitemap.xml

@@ -1,13 +1,15 @@
 import { createContext, useContext, useState, useCallback, useEffect, type ReactNode } from 'react';
 import { translations } from './translations';
 import type { Language } from './translations';
-import { updateSEO } from '../utils/seo';
+import { updateSEO, DEFAULT_LANGUAGE, type PageSEO } from '../utils/seo';
 
 interface LanguageContextType {
   currentLanguage: Language;
   setLanguage: (lang: Language) => void;
   t: (key: string, params?: Record<string, string | number>) => string;
   availableLanguages: { code: Language; name: string }[];
+  /** 页面级 SEO 覆盖（博客/文章页调用），会重写 title/description/canonical/hreflang */
+  applyPageSEO: (page: PageSEO) => void;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -40,10 +42,20 @@ const languageCodeMap: Record<string, Language> = {
   'it': 'it', 'it-IT': 'it', 'it-CH': 'it',
 };
 
-// Get initial language from localStorage or browser
+// Get initial language from URL (?lang=) > localStorage > browser
 const getInitialLanguage = (): Language => {
   if (typeof window !== 'undefined') {
-    // Check localStorage first
+    // 1. URL 参数优先级最高 —— hreflang / sitemap 里的 ?lang=xx 靠这一步才真正生效
+    try {
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      if (urlLang && (translations as Record<string, unknown>)[urlLang]) {
+        return urlLang as Language;
+      }
+    } catch {
+      // 忽略解析异常
+    }
+
+    // 2. 本地记忆
     const saved = localStorage.getItem('vidtill-language') as Language;
     if (saved && translations[saved]) {
       return saved;
@@ -91,25 +103,54 @@ const getInitialLanguage = (): Language => {
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [currentLanguage, setCurrentLanguage] = useState<Language>(getInitialLanguage());
 
+  /**
+   * 把语言写回 URL：默认语言（en）不带参数，其余写 ?lang=xx。
+   * 用 replaceState 而非 pushState，避免每次切语言都往历史里塞一条记录。
+   */
+  const syncLanguageToUrl = useCallback((lang: Language) => {
+    if (typeof window === 'undefined' || !window.history?.replaceState) return;
+    try {
+      const url = new URL(window.location.href);
+      if (lang === DEFAULT_LANGUAGE) {
+        url.searchParams.delete('lang');
+      } else {
+        url.searchParams.set('lang', lang);
+      }
+      const query = url.searchParams.toString();
+      window.history.replaceState(null, '', `${url.pathname}${query ? `?${query}` : ''}${url.hash}`);
+    } catch {
+      // 忽略 URL 操作异常
+    }
+  }, []);
+
   const setLanguage = useCallback((lang: Language) => {
     setCurrentLanguage(lang);
     localStorage.setItem('vidtill-language', lang);
     document.documentElement.lang = lang;
-    
+    syncLanguageToUrl(lang);
+
     // Update SEO meta tags
     const seoConfig = translations[lang].seo;
     if (seoConfig) {
       updateSEO(lang, seoConfig);
     }
-  }, []);
+  }, [syncLanguageToUrl]);
 
-  // Update SEO on initial load
+  /** 页面级 SEO（博客列表 / 文章详情），在页面组件内调用 */
+  const applyPageSEO = useCallback((page: PageSEO) => {
+    const seoConfig = translations[currentLanguage].seo;
+    if (seoConfig) {
+      updateSEO(currentLanguage, seoConfig, page);
+    }
+  }, [currentLanguage]);
+
+  // Update SEO on initial load, and whenever language changes
   useEffect(() => {
     const seoConfig = translations[currentLanguage].seo;
     if (seoConfig) {
       updateSEO(currentLanguage, seoConfig);
     }
-  }, []);
+  }, [currentLanguage]);
 
   const t = useCallback(
     (key: string, params?: Record<string, string | number>): string => {
@@ -159,6 +200,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         setLanguage,
         t,
         availableLanguages,
+        applyPageSEO,
       }}
     >
       {children}

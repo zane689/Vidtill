@@ -44,6 +44,12 @@ tmp
 # Testing
 coverage
 
+# AI tooling data (local only: memory logs, skills, verification screenshots)
+.workbuddy/
+
+# Local backups
+*.zip
+
 # Optional: Uncomment if you want to ignore lock files
 # package-lock.json
 # yarn.lock

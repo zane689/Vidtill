@@ -1,6 +1,8 @@
-import { Camera, Activity, Sparkles, FileText } from 'lucide-react';
+import { Camera, Activity, Sparkles, FileText, MessageSquare } from 'lucide-react';
 import { LanguageSwitcher } from '../i18n/LanguageSwitcher';
 import { useLanguage } from '../i18n/LanguageContext';
+import { FeedbackDialog } from './FeedbackDialog';
+import { useState } from 'react';
 
 interface HeaderProps {
   ffmpegLoaded: boolean;
@@ -10,6 +12,7 @@ interface HeaderProps {
 
 export function Header({ ffmpegLoaded, onNavigate, currentPage = 'app' }: HeaderProps) {
   const { t } = useLanguage();
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
 
   const handleBlogClick = () => {
     if (onNavigate) {
@@ -45,9 +48,9 @@ export function Header({ ffmpegLoaded, onNavigate, currentPage = 'app' }: Header
                 </div>
               </div>
 
-              <div className="flex flex-col">
+              <div className="flex flex-col min-w-0">
                 <div className="flex items-center gap-2">
-                  <h1 className="text-lg sm:text-xl font-bold tracking-tight">
+                  <h1 className="text-lg sm:text-xl font-bold tracking-tight whitespace-nowrap">
                     <span className="bg-gradient-to-r from-amber-300 to-orange-300 bg-clip-text text-transparent">Vid</span>
                     <span className="text-zinc-500">till</span>
                   </h1>
@@ -69,6 +72,16 @@ export function Header({ ffmpegLoaded, onNavigate, currentPage = 'app' }: Header
               >
                 <FileText className="w-4 h-4" />
                 <span>Blog</span>
+              </button>
+
+              {/* Feedback */}
+              <button
+                onClick={() => setFeedbackOpen(true)}
+                title={t('footer.feedback') as string}
+                aria-label={t('footer.feedback') as string}
+                className="flex items-center justify-center p-2 rounded-lg text-zinc-400 hover:text-amber-400 hover:bg-zinc-800/50 transition-all duration-200 cursor-pointer"
+              >
+                <MessageSquare className="w-4 h-4" />
               </button>
 
               {/* Language Switcher */}
@@ -100,6 +113,12 @@ export function Header({ ffmpegLoaded, onNavigate, currentPage = 'app' }: Header
           </div>
         </div>
       </div>
+
+      <FeedbackDialog
+        isOpen={feedbackOpen}
+        onClose={() => setFeedbackOpen(false)}
+        page={currentPage}
+      />
     </header>
   );
 }

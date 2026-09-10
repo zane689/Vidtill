@@ -1,202 +1,183 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <!-- Homepage - Default Language (English) -->
   <url>
     <loc>https://vidtill.com</loc>
-    <lastmod>2026-04-14</lastmod>
+    <lastmod>2026-09-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com?lang=zh-TW"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vidtill.com"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com?lang=zh-CN"/>
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com?lang=zh-TW"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://vidtill.com?lang=ja"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://vidtill.com?lang=ko"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com"/>
-  </url>
-
-  <!-- English Version -->
-  <url>
-    <loc>https://vidtill.com?lang=en</loc>
-    <lastmod>2026-04-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vidtill.com?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com?lang=zh-CN"/>
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com?lang=zh-TW"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://vidtill.com?lang=ja"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://vidtill.com?lang=ko"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com"/>
-  </url>
-
-  <!-- Simplified Chinese Version -->
-  <url>
-    <loc>https://vidtill.com?lang=zh-CN</loc>
-    <lastmod>2026-04-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com?lang=zh-CN"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vidtill.com?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com?lang=zh-TW"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://vidtill.com?lang=ja"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://vidtill.com?lang=ko"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com"/>
-  </url>
-
-  <!-- Traditional Chinese Version -->
-  <url>
-    <loc>https://vidtill.com?lang=zh-TW</loc>
-    <lastmod>2026-04-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com?lang=zh-TW"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vidtill.com?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com?lang=zh-CN"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://vidtill.com?lang=ja"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://vidtill.com?lang=ko"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com"/>
-  </url>
-
-  <!-- Japanese Version -->
-  <url>
-    <loc>https://vidtill.com?lang=ja</loc>
-    <lastmod>2026-04-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://vidtill.com?lang=ja"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vidtill.com?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com?lang=zh-CN"/>
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com?lang=zh-TW"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://vidtill.com?lang=ko"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com"/>
-  </url>
-
-  <!-- Korean Version -->
-  <url>
-    <loc>https://vidtill.com?lang=ko</loc>
-    <lastmod>2026-04-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://vidtill.com?lang=ko"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vidtill.com?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com?lang=zh-CN"/>
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com?lang=zh-TW"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://vidtill.com?lang=ja"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com"/>
-  </url>
-
-  <!-- French Version -->
-  <url>
-    <loc>https://vidtill.com?lang=fr</loc>
-    <lastmod>2026-04-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://vidtill.com?lang=fr"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vidtill.com?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com?lang=zh-CN"/>
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com?lang=zh-TW"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://vidtill.com?lang=ja"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://vidtill.com?lang=ko"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com"/>
-  </url>
-
-  <!-- German Version -->
-  <url>
-    <loc>https://vidtill.com?lang=de</loc>
-    <lastmod>2026-04-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://vidtill.com?lang=de"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vidtill.com?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com?lang=zh-CN"/>
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com?lang=zh-TW"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://vidtill.com?lang=ja"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://vidtill.com?lang=ko"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com"/>
-  </url>
-
-  <!-- Spanish Version -->
-  <url>
-    <loc>https://vidtill.com?lang=es</loc>
-    <lastmod>2026-04-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://vidtill.com?lang=es"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vidtill.com?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com?lang=zh-CN"/>
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com?lang=zh-TW"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://vidtill.com?lang=ja"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://vidtill.com?lang=ko"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com"/>
-  </url>
-
-  <!-- Portuguese Version -->
-  <url>
-    <loc>https://vidtill.com?lang=pt</loc>
-    <lastmod>2026-04-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="pt" href="https://vidtill.com?lang=pt"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vidtill.com?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com?lang=zh-CN"/>
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com?lang=zh-TW"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://vidtill.com?lang=ja"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://vidtill.com?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vidtill.com?lang=it"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com"/>
   </url>
 
-  <!-- Italian Version -->
   <url>
-    <loc>https://vidtill.com?lang=it</loc>
-    <lastmod>2026-04-14</lastmod>
+    <loc>https://vidtill.com/app</loc>
+    <lastmod>2026-09-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="it" href="https://vidtill.com?lang=it"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vidtill.com?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com?lang=zh-CN"/>
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com?lang=zh-TW"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://vidtill.com?lang=ja"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://vidtill.com?lang=ko"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com/app?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com/app?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vidtill.com/app"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://vidtill.com/app?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vidtill.com/app?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vidtill.com/app?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vidtill.com/app?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vidtill.com/app?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://vidtill.com/app?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vidtill.com/app?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com/app"/>
   </url>
 
-  <!-- Blog Page -->
   <url>
     <loc>https://vidtill.com/blog</loc>
-    <lastmod>2026-04-14</lastmod>
+    <lastmod>2026-09-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com/blog?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com/blog?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vidtill.com/blog"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://vidtill.com/blog?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vidtill.com/blog?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vidtill.com/blog?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vidtill.com/blog?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vidtill.com/blog?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://vidtill.com/blog?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vidtill.com/blog?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com/blog"/>
   </url>
 
-  <!-- Blog Articles -->
+  <url>
+    <loc>https://vidtill.com/about</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com/about?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com/about?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vidtill.com/about"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://vidtill.com/about?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vidtill.com/about?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vidtill.com/about?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vidtill.com/about?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vidtill.com/about?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://vidtill.com/about?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vidtill.com/about?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com/about"/>
+  </url>
+
+  <url>
+    <loc>https://vidtill.com/privacy</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com/privacy?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com/privacy?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vidtill.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://vidtill.com/privacy?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vidtill.com/privacy?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vidtill.com/privacy?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vidtill.com/privacy?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vidtill.com/privacy?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://vidtill.com/privacy?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vidtill.com/privacy?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com/privacy"/>
+  </url>
+
   <url>
     <loc>https://vidtill.com/blog/how-to-extract-frames-from-video-free-2025</loc>
-    <lastmod>2026-04-14</lastmod>
+    <lastmod>2025-01-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com/blog/how-to-extract-frames-from-video-free-2025?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com/blog/how-to-extract-frames-from-video-free-2025?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vidtill.com/blog/how-to-extract-frames-from-video-free-2025"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://vidtill.com/blog/how-to-extract-frames-from-video-free-2025?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vidtill.com/blog/how-to-extract-frames-from-video-free-2025?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vidtill.com/blog/how-to-extract-frames-from-video-free-2025?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vidtill.com/blog/how-to-extract-frames-from-video-free-2025?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vidtill.com/blog/how-to-extract-frames-from-video-free-2025?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://vidtill.com/blog/how-to-extract-frames-from-video-free-2025?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vidtill.com/blog/how-to-extract-frames-from-video-free-2025?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com/blog/how-to-extract-frames-from-video-free-2025"/>
   </url>
+
   <url>
     <loc>https://vidtill.com/blog/best-free-video-frame-extractor-tools</loc>
-    <lastmod>2026-04-14</lastmod>
+    <lastmod>2025-01-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com/blog/best-free-video-frame-extractor-tools?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com/blog/best-free-video-frame-extractor-tools?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vidtill.com/blog/best-free-video-frame-extractor-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://vidtill.com/blog/best-free-video-frame-extractor-tools?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vidtill.com/blog/best-free-video-frame-extractor-tools?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vidtill.com/blog/best-free-video-frame-extractor-tools?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vidtill.com/blog/best-free-video-frame-extractor-tools?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vidtill.com/blog/best-free-video-frame-extractor-tools?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://vidtill.com/blog/best-free-video-frame-extractor-tools?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vidtill.com/blog/best-free-video-frame-extractor-tools?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com/blog/best-free-video-frame-extractor-tools"/>
   </url>
+
   <url>
     <loc>https://vidtill.com/blog/how-to-use-vidtill-for-video-screenshots</loc>
-    <lastmod>2026-04-14</lastmod>
+    <lastmod>2025-01-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com/blog/how-to-use-vidtill-for-video-screenshots?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com/blog/how-to-use-vidtill-for-video-screenshots?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vidtill.com/blog/how-to-use-vidtill-for-video-screenshots"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://vidtill.com/blog/how-to-use-vidtill-for-video-screenshots?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vidtill.com/blog/how-to-use-vidtill-for-video-screenshots?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vidtill.com/blog/how-to-use-vidtill-for-video-screenshots?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vidtill.com/blog/how-to-use-vidtill-for-video-screenshots?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vidtill.com/blog/how-to-use-vidtill-for-video-screenshots?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://vidtill.com/blog/how-to-use-vidtill-for-video-screenshots?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vidtill.com/blog/how-to-use-vidtill-for-video-screenshots?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com/blog/how-to-use-vidtill-for-video-screenshots"/>
   </url>
+
   <url>
     <loc>https://vidtill.com/blog/why-local-processing-better-for-privacy</loc>
-    <lastmod>2026-04-14</lastmod>
+    <lastmod>2025-01-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com/blog/why-local-processing-better-for-privacy?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com/blog/why-local-processing-better-for-privacy?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vidtill.com/blog/why-local-processing-better-for-privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://vidtill.com/blog/why-local-processing-better-for-privacy?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vidtill.com/blog/why-local-processing-better-for-privacy?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vidtill.com/blog/why-local-processing-better-for-privacy?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vidtill.com/blog/why-local-processing-better-for-privacy?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vidtill.com/blog/why-local-processing-better-for-privacy?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://vidtill.com/blog/why-local-processing-better-for-privacy?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vidtill.com/blog/why-local-processing-better-for-privacy?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com/blog/why-local-processing-better-for-privacy"/>
   </url>
+
   <url>
     <loc>https://vidtill.com/blog/frame-extraction-for-ai-datasets-design</loc>
-    <lastmod>2026-04-14</lastmod>
+    <lastmod>2025-01-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com/blog/frame-extraction-for-ai-datasets-design?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com/blog/frame-extraction-for-ai-datasets-design?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vidtill.com/blog/frame-extraction-for-ai-datasets-design"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://vidtill.com/blog/frame-extraction-for-ai-datasets-design?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vidtill.com/blog/frame-extraction-for-ai-datasets-design?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vidtill.com/blog/frame-extraction-for-ai-datasets-design?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vidtill.com/blog/frame-extraction-for-ai-datasets-design?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vidtill.com/blog/frame-extraction-for-ai-datasets-design?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://vidtill.com/blog/frame-extraction-for-ai-datasets-design?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vidtill.com/blog/frame-extraction-for-ai-datasets-design?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com/blog/frame-extraction-for-ai-datasets-design"/>
   </url>
 </urlset>

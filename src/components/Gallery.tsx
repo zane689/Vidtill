@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
-import { Image, Grid3X3, List, Trash2, Check, Download, X, Square, CheckSquare, Layers, Maximize2, Package } from 'lucide-react';
+import { Image, Grid3X3, List, Trash2, Check, Download, X, Square, CheckSquare, Layers, Maximize2, Package, Wand2 } from 'lucide-react';
 import JSZip from 'jszip';
 import { useLanguage } from '../i18n/LanguageContext';
 import { DownloadConfigDialog, ImageFormat } from './DownloadConfigDialog';
@@ -20,6 +20,7 @@ interface GalleryProps {
   onRemoveFrame: (id: string) => void;
   onClearAll: () => void;
   onDownloadSelected?: () => void;
+  onSmartSelectClick?: () => void;
 }
 
 export function Gallery({
@@ -30,7 +31,8 @@ export function Gallery({
   onClearSelection,
   onRemoveFrame,
   onClearAll,
-  onDownloadSelected: _onDownloadSelected
+  onDownloadSelected: _onDownloadSelected,
+  onSmartSelectClick,
 }: GalleryProps) {
   const { t } = useLanguage();
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
@@ -179,7 +181,7 @@ export function Gallery({
 
   if (frames.length === 0) {
     return (
-      <div className="w-full max-w-[1200px] mx-auto text-center py-12 mt-6">
+      <div className="w-full max-w-[1200px] mx-auto text-center py-8 sm:py-12 mt-6">
         <div className="relative inline-flex mb-6">
           <div className="absolute inset-0 bg-gradient-to-r from-amber-500/20 via-orange-500/15 to-amber-500/20 rounded-3xl blur-2xl opacity-50 animate-glow-pulse" />
           <div className="relative p-6 bg-gradient-to-br from-zinc-800 to-zinc-900 rounded-3xl border border-amber-500/30 shadow-medium">
@@ -229,41 +231,54 @@ export function Gallery({
             </div>
           </div>
           
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             {/* Select All / Clear Selection */}
             <button
               onClick={selectedIds.size === frames.length ? onClearSelection : onSelectAll}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-br from-zinc-800 to-zinc-900 hover:from-zinc-700 hover:to-zinc-800 text-amber-100/90 transition-all duration-200 hover:scale-105 cursor-pointer border border-amber-500/20 shadow-soft hover:shadow-medium"
+              className="flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl bg-gradient-to-br from-zinc-800 to-zinc-900 hover:from-zinc-700 hover:to-zinc-800 text-amber-100/90 transition-all duration-200 hover:scale-105 cursor-pointer border border-amber-500/20 shadow-soft hover:shadow-medium"
             >
               {selectedIds.size === frames.length ? (
                 <>
                   <Square className="w-4 h-4 text-amber-400" />
-                  <span className="text-sm font-semibold">{(t('gallery.deselectAll') as string)}</span>
+                  <span className="text-sm font-semibold hidden sm:inline">{(t('gallery.deselectAll') as string)}</span>
                 </>
               ) : (
                 <>
                   <CheckSquare className="w-4 h-4 text-amber-400" />
-                  <span className="text-sm font-semibold">{(t('gallery.selectAll') as string)}</span>
+                  <span className="text-sm font-semibold hidden sm:inline">{(t('gallery.selectAll') as string)}</span>
                 </>
               )}
             </button>
 
-            <div className="w-px h-8 bg-gradient-to-b from-transparent via-amber-500/30 to-transparent" />
+            <div className="hidden sm:block w-px h-8 bg-gradient-to-b from-transparent via-amber-500/30 to-transparent" />
+
+            {/* Smart Select - AI 评分自动挑帧 */}
+            <button
+              onClick={onSmartSelectClick}
+              disabled={frames.length === 0 || !onSmartSelectClick}
+              title={(t('smartSelect.title') as string)}
+              className="flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl bg-gradient-to-br from-violet-500/15 to-fuchsia-500/15 hover:from-violet-500/25 hover:to-fuchsia-500/25 text-violet-100 hover:text-white transition-all duration-200 hover:scale-105 cursor-pointer border border-violet-400/30 hover:border-violet-400/50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+            >
+              <Wand2 className="w-4 h-4 text-violet-300" />
+              <span className="text-sm font-semibold hidden sm:inline">{(t('smartSelect.title') as string)}</span>
+            </button>
+
+            <div className="hidden sm:block w-px h-8 bg-gradient-to-b from-transparent via-amber-500/30 to-transparent" />
 
             <button
               onClick={openBatchDownloadDialog}
               disabled={downloading}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 hover:from-amber-400 hover:via-orange-400 hover:to-amber-400 text-white shadow-lg shadow-orange-500/20 hover:shadow-orange-500/30 transition-all duration-200 disabled:opacity-50 cursor-pointer hover:scale-[1.02]"
+              className="flex items-center gap-2 px-3 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 hover:from-amber-400 hover:via-orange-400 hover:to-amber-400 text-white shadow-lg shadow-orange-500/20 hover:shadow-orange-500/30 transition-all duration-200 disabled:opacity-50 cursor-pointer hover:scale-[1.02]"
             >
               <Package className="w-4 h-4" />
-              <span className="text-sm font-bold">
+              <span className="text-sm font-bold hidden sm:inline">
                 {downloading ? (t('gallery.packing') as string) : (t('gallery.downloadAll') as string)}
               </span>
             </button>
 
             <button
               onClick={onClearAll}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-rose-400 hover:text-rose-300 bg-rose-500/10 hover:bg-rose-500/20 transition-all duration-200 hover:scale-105 cursor-pointer border border-rose-500/20"
+              className="flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl text-rose-400 hover:text-rose-300 bg-rose-500/10 hover:bg-rose-500/20 transition-all duration-200 hover:scale-105 cursor-pointer border border-rose-500/20"
             >
               <Trash2 className="w-4 h-4" />
               <span className="text-sm font-semibold hidden sm:inline">{(t('gallery.clear') as string)}</span>
@@ -442,7 +457,7 @@ export function Gallery({
                 </div>
 
                 {/* Actions */}
-                <div className="flex items-center gap-2">
+                <div className="hidden sm:flex items-center gap-2">
                   {/* Preview button */}
                   <button
                     onClick={(e) => {
@@ -519,7 +534,7 @@ export function Gallery({
           </div>
 
           {/* Frame info */}
-          <div className="absolute top-4 left-4 px-4 py-2 bg-zinc-900/80 rounded-lg text-white/80 text-sm font-mono">
+          <div className="absolute top-4 left-4 max-w-[40vw] px-3 sm:px-4 py-2 bg-zinc-900/80 rounded-lg text-white/80 text-xs sm:text-sm font-mono truncate">
             {(previewFrame.timestamp / 1000).toFixed(2)}s
           </div>
 

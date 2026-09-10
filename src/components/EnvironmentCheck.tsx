@@ -32,7 +32,7 @@ export function EnvironmentCheck() {
       const hasWebWorkerWarning = envCheck.warnings.includes('Web Worker');
       
       return (
-        <div className="fixed top-4 right-4 z-[9999] max-w-sm">
+        <div className="fixed top-4 right-4 left-4 sm:left-auto z-[9999] max-w-sm">
           <div className="bg-amber-500/10 border border-amber-500/30 rounded-lg p-3 backdrop-blur-sm">
             <div className="flex items-start gap-2">
               <Info className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
@@ -64,7 +64,7 @@ export function EnvironmentCheck() {
   }
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/95 backdrop-blur-md p-4">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/95 backdrop-blur-md p-2 sm:p-4">
       <div className="w-full max-w-lg bg-slate-900 rounded-2xl border border-slate-800 shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="bg-gradient-to-r from-rose-600/20 to-orange-600/20 border-b border-slate-800 p-6">

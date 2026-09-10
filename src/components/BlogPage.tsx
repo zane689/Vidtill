@@ -8,7 +8,8 @@ import {
   Sparkles
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
-import { translations } from '../i18n/translations';
+import { createBlogT } from '../i18n/blogScope';
+import { FeedbackDialog } from './FeedbackDialog';
 
 interface BlogPageProps {
   onNavigate: (page: string, articleSlug?: string) => void;
@@ -348,18 +349,46 @@ const articles: Article[] = [
 ];
 
 export function BlogPage({ onNavigate }: BlogPageProps) {
-  const { currentLanguage } = useLanguage();
+  const { currentLanguage, applyPageSEO } = useLanguage();
   const [isVisible, setIsVisible] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
 
-  const t = (key: string) => {
-    const langData = (translations as any)[currentLanguage]?.blog || (translations as any)['en']?.blog || {};
-    return langData[key] || (translations as any)['en']?.blog?.[key] || key;
-  };
+  const t = createBlogT(currentLanguage);
 
   useEffect(() => {
     setIsVisible(true);
     window.scrollTo(0, 0);
   }, []);
+
+  // 页面级 SEO：独立的 title/description/canonical/hreflang + Blog 结构化数据
+  useEffect(() => {
+    const isZh = currentLanguage.startsWith('zh');
+    applyPageSEO({
+      path: '/blog',
+      title: isZh
+        ? '视频取帧教程与工具评测 | Vidtill 博客'
+        : 'Video Frame Extraction Guides & Tool Reviews | Vidtill Blog',
+      description: isZh
+        ? 'Vidtill 博客：视频抽帧教程、免费工具横评、隐私与本地处理解析、AI 数据集取帧实践。'
+        : 'Vidtill blog: video frame extraction tutorials, free tool comparisons, local-processing privacy explainers, and frame extraction workflows for AI datasets and design.',
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Blog',
+          name: 'Vidtill Blog',
+          url: 'https://vidtill.com/blog',
+          inLanguage: currentLanguage,
+          blogPost: articles.map((a) => ({
+            '@type': 'BlogPosting',
+            headline: a.title[currentLanguage] || a.title['en'],
+            description: a.excerpt[currentLanguage] || a.excerpt['en'],
+            url: `https://vidtill.com/blog/${a.slug}`,
+            datePublished: a.date,
+          })),
+        },
+      ],
+    });
+  }, [currentLanguage, applyPageSEO]);
 
   const handleArticleClick = (slug: string) => {
     onNavigate('article', slug);
@@ -414,7 +443,7 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
               </span>
             </div>
 
-            <div className="w-24" /> {/* Spacer for centering */}
+            <div className="hidden sm:block w-24" /> {/* Spacer for centering */}
           </div>
         </div>
       </nav>
@@ -448,10 +477,16 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {articles.map((article, index) => (
-              <article
+              <a
                 key={article.slug}
-                onClick={() => handleArticleClick(article.slug)}
-                className={`group relative bg-gradient-to-br from-zinc-900/90 to-zinc-900/50 backdrop-blur-xl rounded-2xl border border-zinc-700 hover:border-amber-500/50 transition-all duration-500 hover:scale-[1.02] overflow-hidden shadow-2xl shadow-black/50 cursor-pointer ${
+                href={`/blog/${article.slug}`}
+                onClick={(e) => {
+                  // 保留真实 href 供爬虫抓取；正常点击走 SPA 导航
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                  e.preventDefault();
+                  handleArticleClick(article.slug);
+                }}
+                className={`group relative block bg-gradient-to-br from-zinc-900/90 to-zinc-900/50 backdrop-blur-xl rounded-2xl border border-zinc-700 hover:border-amber-500/50 transition-all duration-500 hover:scale-[1.02] overflow-hidden shadow-2xl shadow-black/50 cursor-pointer ${
                   isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
                 }`}
                 style={{ transitionDelay: `${index * 100}ms` }}
@@ -475,7 +510,7 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
                   </p>
 
                   {/* Meta Info */}
-                  <div className="flex items-center gap-4 text-xs text-zinc-500 mb-4">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-zinc-500 mb-4">
                     <div className="flex items-center gap-1.5">
                       <Calendar className="w-3.5 h-3.5" />
                       <span>{article.date}</span>
@@ -504,7 +539,7 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
                     <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
-              </article>
+              </a>
             ))}
           </div>
         </div>
@@ -519,13 +554,18 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
           <p className="text-zinc-400 mb-6 max-w-xl mx-auto">
             {t('ctaDescription')}
           </p>
-          <button
-            onClick={handleBackToHome}
+          <a
+            href="/app"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+              e.preventDefault();
+              handleBackToHome();
+            }}
             className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold rounded-xl hover:from-amber-400 hover:to-orange-400 transition-all duration-300 hover:scale-105 shadow-xl shadow-amber-500/30"
           >
             <Camera className="w-5 h-5" />
             <span>{t('startExtracting')}</span>
-          </button>
+          </a>
         </div>
       </section>
 
@@ -542,12 +582,49 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
                 <span className="text-zinc-500">till</span>
               </span>
             </div>
-            <p className="text-sm text-zinc-500">
-              {t('footer')}
-            </p>
+            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+              <a
+                href="/about"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onNavigate('about');
+                }}
+                className="text-sm text-zinc-400 hover:text-amber-400 transition-colors"
+              >
+                {t('footer.about') as string}
+              </a>
+              <a
+                href="/privacy"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onNavigate('privacy');
+                }}
+                className="text-sm text-zinc-400 hover:text-amber-400 transition-colors"
+              >
+                {t('footer.privacy') as string}
+              </a>
+              <button
+                onClick={() => setFeedbackOpen(true)}
+                className="text-sm text-zinc-400 hover:text-amber-400 transition-colors cursor-pointer"
+              >
+                {t('footer.feedback') as string}
+              </button>
+            </div>
           </div>
+
+          <p className="mt-6 text-sm text-zinc-500 text-center border-t border-zinc-800/50 pt-6">
+            © 2026 Vidtill. {t('footer.copyright') as string}
+          </p>
         </div>
       </footer>
+
+      <FeedbackDialog
+        isOpen={feedbackOpen}
+        onClose={() => setFeedbackOpen(false)}
+        page="blog"
+      />
     </div>
   );
 }

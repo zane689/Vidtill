@@ -94,7 +94,7 @@ export function PWAInstallPrompt() {
               </button>
               <button
                 onClick={handleDismiss}
-                className="px-3 py-2 text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800 rounded-lg transition-all"
+                className="hidden sm:block px-3 py-2 text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800 rounded-lg transition-all"
               >
                 稍后
               </button>

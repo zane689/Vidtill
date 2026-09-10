@@ -268,7 +268,7 @@ export function ExtractionWizard({ videoDuration, videoFps, totalFrames, onExtra
                 {/* Time Range */}
                 {selectedMode === 'timeRange' && (
                   <div className="space-y-4">
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                       <div>
                         <label className="text-xs text-zinc-500 mb-1 block">{t('wizard.config.startTime')}</label>
                         <input type="text" value={formatTime(config.startTime)} onChange={(e) => {

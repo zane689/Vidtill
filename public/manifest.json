@@ -1,86 +1,50 @@
 {
-  "name": "Vidtill - 专业视频取帧工具",
+  "name": "Vidtill - Free Video Frame Extractor",
   "short_name": "Vidtill",
-  "description": "专业的视频帧提取工具，支持批量提取、电影感长图生成",
+  "description": "Extract frames from any video for free, locally in your browser. Batch extraction, storyboards, GIF/WebP animation and smart crop. No upload, no watermark.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#1e293b",
+  "background_color": "#0a0a0f",
+  "theme_color": "#0a0a0f",
   "orientation": "any",
   "scope": "/",
-  "lang": "zh-CN",
-  "categories": ["photo", "video", "productivity"],
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["photo", "video", "productivity", "utilities"],
   "icons": [
-    {
-      "src": "/icons/icon-72x72.png",
-      "sizes": "72x72",
-      "type": "image/png",
-      "purpose": "maskable any"
-    },
-    {
-      "src": "/icons/icon-96x96.png",
-      "sizes": "96x96",
-      "type": "image/png",
-      "purpose": "maskable any"
-    },
-    {
-      "src": "/icons/icon-128x128.png",
-      "sizes": "128x128",
-      "type": "image/png",
-      "purpose": "maskable any"
-    },
-    {
-      "src": "/icons/icon-144x144.png",
-      "sizes": "144x144",
-      "type": "image/png",
-      "purpose": "maskable any"
-    },
-    {
-      "src": "/icons/icon-152x152.png",
-      "sizes": "152x152",
-      "type": "image/png",
-      "purpose": "maskable any"
-    },
     {
       "src": "/icons/icon-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "maskable any"
-    },
-    {
-      "src": "/icons/icon-384x384.png",
-      "sizes": "384x384",
-      "type": "image/png",
-      "purpose": "maskable any"
+      "purpose": "any"
     },
     {
       "src": "/icons/icon-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "maskable any"
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "/screenshots/screenshot1.png",
-      "sizes": "1280x720",
-      "type": "image/png",
-      "form_factor": "wide"
+      "purpose": "any"
     },
     {
-      "src": "/screenshots/screenshot2.png",
-      "sizes": "750x1334",
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
       "type": "image/png",
-      "form_factor": "narrow"
+      "purpose": "maskable"
     }
   ],
   "shortcuts": [
     {
-      "name": "提取帧",
-      "short_name": "提取",
-      "description": "快速开始提取视频帧",
-      "url": "/?action=extract",
-      "icons": [{ "src": "/icons/icon-96x96.png", "sizes": "96x96" }]
+      "name": "Start extracting frames",
+      "short_name": "Extract",
+      "description": "Open Vidtill and start extracting video frames",
+      "url": "/app",
+      "icons": [{ "src": "/icons/icon-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Blog",
+      "short_name": "Blog",
+      "description": "Video frame extraction guides and tool reviews",
+      "url": "/blog",
+      "icons": [{ "src": "/icons/icon-192x192.png", "sizes": "192x192" }]
     }
   ],
   "related_applications": [],

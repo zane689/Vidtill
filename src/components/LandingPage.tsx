@@ -33,6 +33,7 @@ import {
 } from 'lucide-react';
 import { useLanguage, type Language } from '../i18n/LanguageContext';
 import { translations } from '../i18n/translations';
+import { FeedbackDialog } from './FeedbackDialog';
 
 interface LandingPageProps {
   onStart: () => void;
@@ -46,6 +47,7 @@ export function LandingPage({ onStart, onNavigate }: LandingPageProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const heroRef = useRef<HTMLDivElement>(null);
   const langMenuRef = useRef<HTMLDivElement>(null);
 
@@ -79,6 +81,13 @@ export function LandingPage({ onStart, onNavigate }: LandingPageProps) {
   const handleStart = () => {
     onStart();
     setMobileMenuOpen(false);
+  };
+
+  /** CTA 用真实 <a href="/app">，保留新标签页/中键行为，普通点击走 SPA 导航 */
+  const startLinkClick = (e: React.MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    handleStart();
   };
 
   const handleBlogClick = () => {
@@ -174,14 +183,19 @@ export function LandingPage({ onStart, onNavigate }: LandingPageProps) {
                 {t('nav.features') as string}
               </button>
               
-              {/* Blog Link */}
-              <button
-                onClick={handleBlogClick}
+              {/* Blog Link — 用真实 <a href> 保证爬虫可达 */}
+              <a
+                href="/blog"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                  e.preventDefault();
+                  handleBlogClick();
+                }}
                 className="flex items-center gap-2 text-sm text-zinc-400 hover:text-amber-400 transition-colors"
               >
                 <FileText className="w-4 h-4" />
                 <span>Blog</span>
-              </button>
+              </a>
 
               {/* Language Switcher */}
               <div className="relative" ref={langMenuRef}>
@@ -219,12 +233,13 @@ export function LandingPage({ onStart, onNavigate }: LandingPageProps) {
                 )}
               </div>
 
-              <button
-                onClick={handleStart}
+              <a
+                href="/app"
+                onClick={startLinkClick}
                 className="px-4 lg:px-6 py-2 lg:py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-sm lg:text-base font-bold rounded-lg lg:rounded-xl hover:from-amber-400 hover:to-orange-400 transition-all duration-300 hover:scale-105 shadow-xl shadow-amber-500/30"
               >
                 {t('nav.start') as string}
-              </button>
+              </a>
             </div>
 
             {/* Mobile Menu Button */}
@@ -250,7 +265,7 @@ export function LandingPage({ onStart, onNavigate }: LandingPageProps) {
               {/* Mobile Language Options */}
               <div className="px-4 py-2">
                 <p className="text-xs text-zinc-500 mb-2">{t('language') as string}</p>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 sm:gap-2">
                   {availableLanguages.map((lang) => (
                     <button
                       key={lang.code}
@@ -269,12 +284,13 @@ export function LandingPage({ onStart, onNavigate }: LandingPageProps) {
                 </div>
               </div>
 
-              <button
-                onClick={handleStart}
-                className="w-full px-4 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold rounded-lg hover:from-amber-400 hover:to-orange-400 transition-all"
+              <a
+                href="/app"
+                onClick={startLinkClick}
+                className="block text-center w-full px-4 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold rounded-lg hover:from-amber-400 hover:to-orange-400 transition-all"
               >
                 {t('nav.start') as string}
-              </button>
+              </a>
             </div>
           </div>
         )}
@@ -321,14 +337,15 @@ export function LandingPage({ onStart, onNavigate }: LandingPageProps) {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 mb-12 sm:mb-20">
-              <button
-                onClick={handleStart}
+              <a
+                href="/app"
+                onClick={startLinkClick}
                 className="group w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white font-bold text-base sm:text-lg rounded-xl sm:rounded-2xl hover:from-amber-400 hover:via-orange-400 hover:to-rose-400 transition-all duration-300 hover:scale-105 flex items-center justify-center gap-2 sm:gap-3 shadow-2xl shadow-orange-500/40"
               >
                 <Play className="w-5 sm:w-6 h-5 sm:h-6" />
                 {t('hero.cta.start') as string}
                 <ArrowRight className="w-5 sm:w-6 h-5 sm:h-6 group-hover:translate-x-1 transition-transform" />
-              </button>
+              </a>
               <button
                 onClick={scrollToFeatures}
                 className="w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-zinc-800/80 backdrop-blur-xl text-white font-bold text-base sm:text-lg rounded-xl sm:rounded-2xl border border-zinc-600 hover:bg-zinc-700/80 hover:border-amber-500/50 transition-all duration-300 shadow-xl"
@@ -590,14 +607,15 @@ export function LandingPage({ onStart, onNavigate }: LandingPageProps) {
           <p className="text-base sm:text-xl text-zinc-300 mb-8 sm:mb-12 max-w-2xl mx-auto leading-relaxed px-2 sm:px-0">
             {t('cta.description') as string}
           </p>
-          <button
-            onClick={handleStart}
+          <a
+            href="/app"
+            onClick={startLinkClick}
             className="group w-full sm:w-auto px-8 sm:px-12 py-4 sm:py-6 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white font-bold text-lg sm:text-xl rounded-xl sm:rounded-2xl hover:from-amber-400 hover:via-orange-400 hover:to-rose-400 transition-all duration-300 hover:scale-105 flex items-center justify-center gap-3 sm:gap-4 mx-auto shadow-2xl shadow-orange-500/40"
           >
             <Play className="w-6 h-6 sm:w-7 sm:h-7" />
             {t('cta.button') as string}
             <ArrowRight className="w-6 h-6 sm:w-7 sm:h-7 group-hover:translate-x-1 transition-transform" />
-          </button>
+          </a>
           <p className="mt-6 sm:mt-8 text-sm sm:text-base text-zinc-500">
             {t('cta.browser') as string}
           </p>
@@ -617,10 +635,46 @@ export function LandingPage({ onStart, onNavigate }: LandingPageProps) {
                 <span className="text-zinc-500">till</span>
               </span>
             </div>
-            <div className="flex items-center gap-4 sm:gap-6">
-              <a href="#" className="text-sm sm:text-base text-zinc-400 hover:text-amber-400 transition-colors">{t('footer.about') as string}</a>
-              <a href="#" className="text-sm sm:text-base text-zinc-400 hover:text-amber-400 transition-colors">{t('footer.privacy') as string}</a>
-              <a href="#" className="text-sm sm:text-base text-zinc-400 hover:text-amber-400 transition-colors">{t('footer.feedback') as string}</a>
+            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+              <a
+                href="/blog"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                  e.preventDefault();
+                  handleBlogClick();
+                }}
+                className="text-sm sm:text-base text-zinc-400 hover:text-amber-400 transition-colors"
+              >
+                Blog
+              </a>
+              <a
+                href="/about"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onNavigate?.('about');
+                }}
+                className="text-sm sm:text-base text-zinc-400 hover:text-amber-400 transition-colors"
+              >
+                {t('footer.about') as string}
+              </a>
+              <a
+                href="/privacy"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onNavigate?.('privacy');
+                }}
+                className="text-sm sm:text-base text-zinc-400 hover:text-amber-400 transition-colors"
+              >
+                {t('footer.privacy') as string}
+              </a>
+              <button
+                onClick={() => setFeedbackOpen(true)}
+                className="text-sm sm:text-base text-zinc-400 hover:text-amber-400 transition-colors cursor-pointer"
+              >
+                {t('footer.feedback') as string}
+              </button>
             </div>
             <p className="text-sm sm:text-base text-zinc-500 text-center">
               © 2026 Vidtill. {t('footer.copyright') as string}
@@ -628,6 +682,12 @@ export function LandingPage({ onStart, onNavigate }: LandingPageProps) {
           </div>
         </div>
       </footer>
+
+      <FeedbackDialog
+        isOpen={feedbackOpen}
+        onClose={() => setFeedbackOpen(false)}
+        page="landing"
+      />
     </div>
   );
 }

@@ -12,6 +12,8 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { translations } from '../i18n/translations';
+import { createBlogT } from '../i18n/blogScope';
+import { FeedbackDialog } from './FeedbackDialog';
 
 interface BlogArticleProps {
   slug: string;
@@ -42,7 +44,7 @@ const articleContents: Record<string, ArticleContent> = {
           Extracting frames from videos has become an essential skill for content creators, designers, and anyone working with visual media. Whether you need a perfect screenshot from a movie, frames for AI training data, or images for your design projects, this comprehensive guide will show you exactly how to extract frames from any video for free in 2025.
         </p>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">Why Extract Frames from Videos?</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Why Extract Frames from Videos?</h2>
         <p className="text-zinc-300 leading-relaxed mb-4">
           Video frame extraction serves numerous purposes across different industries:
         </p>
@@ -61,7 +63,7 @@ const articleContents: Record<string, ArticleContent> = {
           ))}
         </ul>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">Method 1: Using Vidtill (Browser-Based)</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Method 1: Using Vidtill (Browser-Based)</h2>
         <p className="text-zinc-300 leading-relaxed mb-4">
           Vidtill offers the easiest way to extract frames without installing any software. Here's how:
         </p>
@@ -86,7 +88,7 @@ const articleContents: Record<string, ArticleContent> = {
           </ol>
         </div>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">Method 2: VLC Media Player</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Method 2: VLC Media Player</h2>
         <p className="text-zinc-300 leading-relaxed mb-4">
           VLC is a powerful free option for desktop users:
         </p>
@@ -98,7 +100,7 @@ const articleContents: Record<string, ArticleContent> = {
           <li>5. Or use the command line for batch extraction</li>
         </ol>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">Method 3: FFmpeg (Command Line)</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Method 3: FFmpeg (Command Line)</h2>
         <p className="text-zinc-300 leading-relaxed mb-4">
           For advanced users, FFmpeg provides maximum control:
         </p>
@@ -109,7 +111,7 @@ const articleContents: Record<string, ArticleContent> = {
           <p className="text-zinc-500 mt-2 text-xs">Extracts 1 frame per second</p>
         </div>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">Tips for Best Results</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Tips for Best Results</h2>
         <ul className="space-y-3 mb-6">
           {[
             'Choose the right format: PNG for quality, JPG for smaller files',
@@ -125,7 +127,7 @@ const articleContents: Record<string, ArticleContent> = {
           ))}
         </ul>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">FAQ</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">FAQ</h2>
         <div className="space-y-4 mb-6">
           <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
             <h3 className="font-semibold text-white mb-2">Is video frame extraction legal?</h3>
@@ -167,7 +169,7 @@ const articleContents: Record<string, ArticleContent> = {
           With so many video frame extraction tools available, choosing the right one can be overwhelming. We've tested and compared the best free options for 2025 to help you find the perfect tool for your needs.
         </p>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">Top 5 Free Video Frame Extractors</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Top 5 Free Video Frame Extractors</h2>
 
         <div className="space-y-6 mb-8">
           {/* Tool 1 */}
@@ -326,7 +328,7 @@ const articleContents: Record<string, ArticleContent> = {
           </div>
         </div>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">Comparison Table</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Comparison Table</h2>
         <div className="overflow-x-auto mb-8">
           <table className="w-full text-sm">
             <thead>
@@ -378,7 +380,7 @@ const articleContents: Record<string, ArticleContent> = {
           </table>
         </div>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">Our Recommendation</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Our Recommendation</h2>
         <div className="bg-gradient-to-r from-amber-500/10 to-orange-500/10 rounded-xl p-6 border border-amber-500/20 mb-6">
           <p className="text-zinc-300 leading-relaxed">
             For most users, we recommend starting with <strong className="text-white">Vidtill</strong> for its ease of use and privacy-focused approach. If you need more advanced features or work offline regularly, <strong className="text-white">VLC</strong> or <strong className="text-white">FFmpeg</strong> are excellent choices.
@@ -411,7 +413,7 @@ const articleContents: Record<string, ArticleContent> = {
           Vidtill is designed to make video frame extraction as simple as possible. This comprehensive guide will walk you through every feature and help you get the most out of this free tool.
         </p>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">Getting Started</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Getting Started</h2>
         <p className="text-zinc-300 leading-relaxed mb-4">
           Vidtill runs entirely in your browser, which means:
         </p>
@@ -429,14 +431,14 @@ const articleContents: Record<string, ArticleContent> = {
           ))}
         </ul>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">Step-by-Step Guide</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Step-by-Step Guide</h2>
 
-        <h3 className="text-xl font-semibold text-white mt-6 mb-3">1. Upload Your Video</h3>
+        <h3 className="text-lg sm:text-xl font-semibold text-white mt-6 mb-3">1. Upload Your Video</h3>
         <p className="text-zinc-300 leading-relaxed mb-4">
           Click the upload area or drag and drop your video file. Vidtill supports MP4, MOV, AVI, and WebM formats up to 2GB.
         </p>
 
-        <h3 className="text-xl font-semibold text-white mt-6 mb-3">2. Choose Extraction Mode</h3>
+        <h3 className="text-lg sm:text-xl font-semibold text-white mt-6 mb-3">2. Choose Extraction Mode</h3>
         <div className="grid sm:grid-cols-2 gap-4 mb-6">
           {[
             { title: 'Time Interval', desc: 'Extract frames every X seconds', icon: '⏱️' },
@@ -452,12 +454,12 @@ const articleContents: Record<string, ArticleContent> = {
           ))}
         </div>
 
-        <h3 className="text-xl font-semibold text-white mt-6 mb-3">3. Preview and Select</h3>
+        <h3 className="text-lg sm:text-xl font-semibold text-white mt-6 mb-3">3. Preview and Select</h3>
         <p className="text-zinc-300 leading-relaxed mb-4">
           After extraction, you'll see all frames in a grid. Click to select multiple frames, or use the selection bar to manage your choices.
         </p>
 
-        <h3 className="text-xl font-semibold text-white mt-6 mb-3">4. Download Options</h3>
+        <h3 className="text-lg sm:text-xl font-semibold text-white mt-6 mb-3">4. Download Options</h3>
         <ul className="space-y-3 mb-6">
           {[
             'Individual downloads: Save frames one by one',
@@ -472,7 +474,7 @@ const articleContents: Record<string, ArticleContent> = {
           ))}
         </ul>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">Pro Tips</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Pro Tips</h2>
         <div className="space-y-4 mb-6">
           <div className="bg-zinc-900/50 rounded-lg p-4 border-l-4 border-amber-500">
             <h4 className="font-semibold text-white mb-2">Keyboard Shortcuts</h4>
@@ -488,7 +490,7 @@ const articleContents: Record<string, ArticleContent> = {
           </div>
         </div>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">Troubleshooting</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Troubleshooting</h2>
         <div className="space-y-4 mb-6">
           <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
             <h4 className="font-semibold text-white mb-2">Video won't load?</h4>
@@ -530,7 +532,7 @@ const articleContents: Record<string, ArticleContent> = {
           In an era where data privacy concerns are at an all-time high, understanding how your video processing tools handle your data is crucial. This article explores why browser-based, local processing is the gold standard for privacy-conscious users.
         </p>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">The Privacy Problem with Cloud Processing</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">The Privacy Problem with Cloud Processing</h2>
         <p className="text-zinc-300 leading-relaxed mb-4">
           Most online video tools require you to upload your files to remote servers. This creates several privacy risks:
         </p>
@@ -550,7 +552,7 @@ const articleContents: Record<string, ArticleContent> = {
           ))}
         </ul>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">How Local Processing Works</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">How Local Processing Works</h2>
         <p className="text-zinc-300 leading-relaxed mb-4">
           Browser-based local processing tools like Vidtill operate entirely differently:
         </p>
@@ -580,7 +582,7 @@ const articleContents: Record<string, ArticleContent> = {
           </div>
         </div>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">Key Privacy Benefits</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Key Privacy Benefits</h2>
         <div className="space-y-4 mb-6">
           <div className="bg-gradient-to-r from-emerald-500/10 to-transparent rounded-lg p-4 border-l-4 border-emerald-500">
             <h4 className="font-semibold text-white mb-2">Zero Upload</h4>
@@ -600,7 +602,7 @@ const articleContents: Record<string, ArticleContent> = {
           </div>
         </div>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">Use Cases Requiring Maximum Privacy</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Use Cases Requiring Maximum Privacy</h2>
         <p className="text-zinc-300 leading-relaxed mb-4">
           Local processing is essential for:
         </p>
@@ -620,7 +622,7 @@ const articleContents: Record<string, ArticleContent> = {
           ))}
         </ul>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">Technical Deep Dive</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Technical Deep Dive</h2>
         <p className="text-zinc-300 leading-relaxed mb-4">
           Modern browsers support powerful APIs that enable local video processing:
         </p>
@@ -634,7 +636,7 @@ const articleContents: Record<string, ArticleContent> = {
           </ul>
         </div>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">How to Verify a Tool is Truly Local</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">How to Verify a Tool is Truly Local</h2>
         <ol className="space-y-3 mb-6">
           {[
             'Check if the tool works offline after initial load',
@@ -675,7 +677,7 @@ const articleContents: Record<string, ArticleContent> = {
           Video frame extraction has become an essential technique for AI practitioners and designers alike. Whether you're building training datasets for computer vision models or sourcing assets for creative projects, understanding professional frame extraction workflows can dramatically improve your results.
         </p>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">Frame Extraction for AI & Machine Learning</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Frame Extraction for AI & Machine Learning</h2>
         <p className="text-zinc-300 leading-relaxed mb-4">
           Quality training data is the foundation of successful AI models. Video frames offer several advantages over static image collections:
         </p>
@@ -694,9 +696,9 @@ const articleContents: Record<string, ArticleContent> = {
           ))}
         </ul>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">Best Practices for AI Dataset Creation</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Best Practices for AI Dataset Creation</h2>
 
-        <h3 className="text-xl font-semibold text-white mt-6 mb-3">1. Frame Selection Strategy</h3>
+        <h3 className="text-lg sm:text-xl font-semibold text-white mt-6 mb-3">1. Frame Selection Strategy</h3>
         <div className="bg-zinc-900/50 rounded-xl p-6 border border-zinc-700 mb-6">
           <div className="grid sm:grid-cols-2 gap-6">
             <div>
@@ -722,7 +724,7 @@ const articleContents: Record<string, ArticleContent> = {
           </div>
         </div>
 
-        <h3 className="text-xl font-semibold text-white mt-6 mb-3">2. Quality Considerations</h3>
+        <h3 className="text-lg sm:text-xl font-semibold text-white mt-6 mb-3">2. Quality Considerations</h3>
         <p className="text-zinc-300 leading-relaxed mb-4">
           For AI training, image quality directly impacts model performance:
         </p>
@@ -741,7 +743,7 @@ const articleContents: Record<string, ArticleContent> = {
           ))}
         </ul>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">Frame Extraction for Design Workflows</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Frame Extraction for Design Workflows</h2>
         <p className="text-zinc-300 leading-relaxed mb-4">
           Designers use video frames for various creative purposes:
         </p>
@@ -762,9 +764,9 @@ const articleContents: Record<string, ArticleContent> = {
           ))}
         </div>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">Professional Workflow Tips</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Professional Workflow Tips</h2>
 
-        <h3 className="text-xl font-semibold text-white mt-6 mb-3">Organizing Extracted Frames</h3>
+        <h3 className="text-lg sm:text-xl font-semibold text-white mt-6 mb-3">Organizing Extracted Frames</h3>
         <div className="bg-zinc-950 rounded-xl p-4 border border-zinc-800 mb-6 font-mono text-sm">
           <p className="text-zinc-500 mb-2"># Recommended folder structure:</p>
           <code className="text-amber-400">
@@ -780,7 +782,7 @@ const articleContents: Record<string, ArticleContent> = {
           </code>
         </div>
 
-        <h3 className="text-xl font-semibold text-white mt-6 mb-3">Naming Conventions</h3>
+        <h3 className="text-lg sm:text-xl font-semibold text-white mt-6 mb-3">Naming Conventions</h3>
         <p className="text-zinc-300 leading-relaxed mb-4">
           Consistent naming helps with organization and automation:
         </p>
@@ -790,7 +792,7 @@ const articleContents: Record<string, ArticleContent> = {
           <li><code className="bg-zinc-800 px-2 py-1 rounded text-amber-400">YYYYMMDD_description_001.png</code> - Date-based</li>
         </ul>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">Tools for Professional Workflows</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Tools for Professional Workflows</h2>
         <div className="space-y-4 mb-6">
           <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
             <h4 className="font-semibold text-white mb-2">For AI Datasets</h4>
@@ -812,7 +814,7 @@ const articleContents: Record<string, ArticleContent> = {
           </div>
         </div>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">Advanced Techniques</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Advanced Techniques</h2>
         <div className="space-y-4 mb-6">
           <div className="bg-gradient-to-r from-purple-500/10 to-transparent rounded-lg p-4 border-l-4 border-purple-500">
             <h4 className="font-semibold text-white mb-2">Scene Detection</h4>
@@ -843,16 +845,14 @@ const articleContents: Record<string, ArticleContent> = {
 };
 
 export function BlogArticle({ slug, onNavigate }: BlogArticleProps) {
-  const { currentLanguage } = useLanguage();
+  const { currentLanguage, applyPageSEO } = useLanguage();
   const [isVisible, setIsVisible] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   
   const article = articleContents[slug];
 
-  const t = (key: string) => {
-    const langData = (translations as any)[currentLanguage]?.blog || (translations as any)['en']?.blog || {};
-    return langData[key] || (translations as any)['en']?.blog?.[key] || key;
-  };
+  const t = createBlogT(currentLanguage);
 
   // Get article translation data
   const getArticleTranslation = (articleSlug: string) => {
@@ -865,6 +865,60 @@ export function BlogArticle({ slug, onNavigate }: BlogArticleProps) {
     setIsVisible(true);
     window.scrollTo(0, 0);
   }, [slug]);
+
+  // 页面级 SEO：文章独立 title/description/canonical/hreflang + BlogPosting 结构化数据
+  useEffect(() => {
+    const translation = getArticleTranslation(slug) as
+      | { title?: string; excerpt?: string }
+      | null;
+    const title = translation?.title || article?.title || slug;
+    // 摘要优先用翻译文案；缺失时兜底为本地化的博客描述，绝不回落到未翻译的键名
+    const description =
+      translation?.excerpt ||
+      `${title} — ${t('description') || 'Vidtill blog article on video frame extraction.'}`;
+
+    applyPageSEO({
+      path: `/blog/${slug}`,
+      title: `${title} | Vidtill`,
+      description,
+      ogType: 'article',
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          headline: title,
+          description,
+          url: `https://vidtill.com/blog/${slug}`,
+          mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': `https://vidtill.com/blog/${slug}`,
+          },
+          inLanguage: currentLanguage,
+          author: { '@type': 'Organization', name: 'Vidtill', url: 'https://vidtill.com' },
+          publisher: {
+            '@type': 'Organization',
+            name: 'Vidtill',
+            logo: { '@type': 'ImageObject', url: 'https://vidtill.com/og-image.png' },
+          },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://vidtill.com' },
+            { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://vidtill.com/blog' },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: title,
+              item: `https://vidtill.com/blog/${slug}`,
+            },
+          ],
+        },
+      ],
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slug, currentLanguage, applyPageSEO]);
 
   const handleBackToBlog = () => {
     onNavigate('blog');
@@ -919,13 +973,18 @@ export function BlogArticle({ slug, onNavigate }: BlogArticleProps) {
       <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0f]/80 backdrop-blur-2xl border-b border-amber-500/10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-14 sm:h-16">
-            <button 
-              onClick={handleBackToBlog}
+            <a
+              href="/blog"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                e.preventDefault();
+                handleBackToBlog();
+              }}
               className="flex items-center gap-2 text-zinc-400 hover:text-amber-400 transition-colors group"
             >
               <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
               <span className="text-sm font-medium">{t('backToBlog')}</span>
-            </button>
+            </a>
 
             <div className="flex items-center gap-2">
               <div className="relative p-2 bg-gradient-to-br from-amber-500/20 to-orange-500/20 rounded-lg border border-amber-400/40">
@@ -1049,12 +1108,49 @@ export function BlogArticle({ slug, onNavigate }: BlogArticleProps) {
                 <span className="text-zinc-500">till</span>
               </span>
             </div>
-            <p className="text-sm text-zinc-500">
-              {t('footer')}
-            </p>
+            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+              <a
+                href="/about"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onNavigate('about');
+                }}
+                className="text-sm text-zinc-400 hover:text-amber-400 transition-colors"
+              >
+                {t('footer.about') as string}
+              </a>
+              <a
+                href="/privacy"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onNavigate('privacy');
+                }}
+                className="text-sm text-zinc-400 hover:text-amber-400 transition-colors"
+              >
+                {t('footer.privacy') as string}
+              </a>
+              <button
+                onClick={() => setFeedbackOpen(true)}
+                className="text-sm text-zinc-400 hover:text-amber-400 transition-colors cursor-pointer"
+              >
+                {t('footer.feedback') as string}
+              </button>
+            </div>
           </div>
+
+          <p className="mt-6 text-sm text-zinc-500 text-center border-t border-zinc-800/50 pt-6">
+            © 2026 Vidtill. {t('footer.copyright') as string}
+          </p>
         </div>
       </footer>
+
+      <FeedbackDialog
+        isOpen={feedbackOpen}
+        onClose={() => setFeedbackOpen(false)}
+        page="article"
+      />
     </div>
   );
 }

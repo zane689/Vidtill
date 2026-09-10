@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "tsc && vite build && node scripts/prerender.mjs",
     "build:analyze": "tsc && vite build --mode analyze",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "seo:sitemap": "node scripts/prerender.mjs",
+    "seo:ogimage": "python3 scripts/make-og-image.py"
   },
   "dependencies": {
     "@ffmpeg/ffmpeg": "^0.12.10",
