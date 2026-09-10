@@ -1,0 +1,40 @@
+# Cloudflare Workers 静态资源自定义响应头
+# 该文件不会被当作普通资源提供，而是由 Workers 解析并应用到响应上
+# 文档：https://docs.cloudflare.com/workers/static-assets/headers/
+
+# ---------------------------------------------------------------------------
+# 跨域隔离（关键）
+#
+# Vidtill 的 GIF / 动态 WebP 导出依赖 FFmpeg.wasm，而它需要 SharedArrayBuffer。
+# 浏览器只在「跨域隔离」的页面里暴露 SharedArrayBuffer，这要求同时具备下面两个头。
+# 缺失时 window.crossOriginIsolated 为 false，FFmpeg 无法初始化，GIF 导出直接报错。
+#
+# 之所以能给全站加 COEP require-corp，是因为所有跨域资源都已确认可用：
+#   - fonts.googleapis.com / fonts.gstatic.com → Cross-Origin-Resource-Policy: cross-origin
+#   - unpkg.com（FFmpeg core）                 → Cross-Origin-Resource-Policy: cross-origin
+#   - formsubmit.co（反馈表单）                 → 走 CORS 模式 fetch（Access-Control-Allow-Origin: *）
+# 新增任何跨域资源前，请先确认它带 CORP 头或支持 CORS，否则会被 COEP 拦下。
+# ---------------------------------------------------------------------------
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Vite 产物带内容哈希，文件名一变内容即变，可以放心长期缓存
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 静态图片与字体同样可以长缓存
+/icons/*
+  Cache-Control: public, max-age=604800
+
+/og-image.png
+  Cache-Control: public, max-age=604800
+
+/favicon.svg
+  Cache-Control: public, max-age=604800
+
+# Service Worker 绝不能长缓存，否则客户端拿不到更新
+/sw.js
+  Cache-Control: no-cache
