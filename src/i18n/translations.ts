@@ -4,9 +4,9 @@ export const translations = {
     nav: { features: '功能', github: 'GitHub', start: '开始使用' },
     hero: {
       badge: '免费使用，无需注册',
-      title: '专业视频取帧',
+      title: '在线从视频中提取帧',
       subtitle: '一键提取，本地处理',
-      description: 'Vidtill 是一款专业的在线视频帧提取工具。支持批量提取视频帧、生成电影感长图，所有处理均在浏览器本地完成，保护您的隐私安全。',
+      description: 'Vidtill 是免费的视频帧提取工具，可在线从视频中提取帧。支持批量提取视频帧、自定义时间间隔、生成电影感长图，所有处理均在浏览器本地完成，保护您的隐私安全。',
       cta: { start: '立即开始', learnMore: '了解更多' },
       stats: { local: '本地处理', upload: '文件上传', free: '永久使用' },
       scroll: '向下滚动',
@@ -159,10 +159,10 @@ export const translations = {
     },
     seo: {
       title: 'Vidtill | 免费在线视频帧提取工具 | 无需上传，本地处理',
-      description: '免费在线提取视频帧，支持批量提取、自定义时间间隔。无需注册，无水印，无需上传，浏览器本地处理保护隐私。',
-      keywords: '视频帧提取,在线提取视频帧,免费视频转图片,视频截图工具,批量提取视频帧,本地视频帧工具,无需上传提取帧',
+      description: '在线免费提取视频帧，支持批量提取、自定义时间间隔。无需注册，无水印，无需上传，浏览器本地处理保护隐私。',
+      keywords: '视频帧提取工具,从视频中提取帧,提取视频中的帧,视频帧提取,视频提取帧,从视频提取画面,在线提取视频帧,免费视频帧提取,批量提取视频帧,视频截图工具,本地视频帧工具,无需上传提取帧',
       ogTitle: 'Vidtill | 免费在线视频帧提取工具',
-      ogDescription: '免费在线提取视频帧，无需上传，本地处理，保护隐私。',
+      ogDescription: '在线免费提取视频帧，无需上传，本地处理，保护隐私。',
     },
     footer: {
       about: '关于我们',
@@ -436,9 +436,9 @@ export const translations = {
     nav: { features: '功能', github: 'GitHub', start: '開始使用' },
     hero: {
       badge: '免費使用，無需註冊',
-      title: '專業視頻取幀',
+      title: '線上從影片中提取幀',
       subtitle: '一鍵提取，本地處理',
-      description: 'Vidtill 是一款專業的線上視頻幀提取工具。支援批量提取視頻幀、生成電影感長圖，所有處理均在瀏覽器本地完成，保護您的隱私安全。',
+      description: 'Vidtill 是免費的影片幀提取工具，可線上從影片中提取幀。支援批次提取影片幀、自訂時間間隔、生成電影感長圖，所有處理均在瀏覽器本地完成，保護您的隱私安全。',
       cta: { start: '立即開始', learnMore: '了解更多' },
       stats: { local: '本地處理', upload: '文件上傳', free: '永久使用' },
       scroll: '向下滾動',
@@ -591,10 +591,10 @@ export const translations = {
     },
     seo: {
       title: 'Vidtill | 免費在線視頻幀提取工具 | 無需上傳，本地處理',
-      description: '免費在線提取視頻幀，支援批量提取、自定義時間間隔。無需註冊，無水印，無需上傳，瀏覽器本地處理保護隱私。',
-      keywords: '視頻幀提取,在線提取視頻幀,免費視頻轉圖片,視頻截圖工具,批量提取視頻幀,本地視頻幀工具,無需上傳提取幀',
+      description: '線上免費擷取視訊影格，支援批次擷取、自訂時間間隔。無需註冊、無浮水印、無需上傳，瀏覽器本機處理保護隱私。',
+      keywords: '影片幀提取工具,從影片中提取幀,擷取影片中的幀,影片幀提取,影片提取幀,從影片提取畫面,線上擷取影片幀,免費影片幀提取,批次擷取影片幀,影片截圖工具,本機影片幀工具,無需上傳擷取幀',
       ogTitle: 'Vidtill | 免費在線視頻幀提取工具',
-      ogDescription: '免費在線提取視頻幀，無需上傳，本地處理，保護隱私。',
+      ogDescription: '線上免費擷取視訊影格，無需上傳，本機處理，保護隱私。',
     },
     footer: {
       about: '關於我們',
@@ -868,9 +868,9 @@ export const translations = {
     nav: { features: 'Features', github: 'GitHub', start: 'Get Started' },
     hero: {
       badge: 'Free to use, no registration required',
-      title: 'Free Online Video Frame Extractor',
+      title: 'Extract Frames from Video — Free Online Frame Extractor',
       subtitle: 'No Upload, 100% Local Processing',
-      description: 'Extract frames from any video online for free. Fast batch frame extraction with custom time intervals. No registration, no watermark, no upload needed. Your video stays in your browser - 100% private and secure.',
+      description: 'Extract frames from video online for free. Video frame extraction is fast and local: batch extract frames with custom time intervals. No registration, no watermark, no upload needed. Your video stays in your browser - 100% private and secure.',
       cta: { start: 'Extract Frames Now', learnMore: 'Learn More' },
       stats: { local: 'Local Processing', upload: 'No Upload', free: 'Always Free' },
       scroll: 'Scroll Down',
@@ -1023,10 +1023,10 @@ export const translations = {
     },
     seo: {
       title: 'Vidtill | Free Online Video Frame Extractor | No Upload, Local Processing',
-      description: 'Extract frames from any video online for free. Fast, local, no registration, no watermark. Supports batch extraction, time interval & screenshot export.',
-      keywords: 'video frame extractor, online frame extractor, free video to frames, video screenshot tool, extract frames from video online free, batch frame extraction, local video frame tool, no upload frame extractor',
+      description: 'Extract frames from video online for free. Fast, local, no registration, no watermark. Supports batch extraction, time interval & screenshot export.',
+      keywords: 'video frame extractor, extract frames from video, extract frames from a video, frame extractor from video, video frame extract, video frame extraction, extracting frames from video, frame extraction from video, video extract frames, extract frame video, video frames extractor, online frame extractor, free video to frames, batch frame extraction, video screenshot tool, local video frame tool, no upload frame extractor',
       ogTitle: 'Vidtill | Free Online Video Frame Extractor',
-      ogDescription: 'Extract frames from any video online for free. Fast, local, no registration, no watermark.',
+      ogDescription: 'Extract frames from video online for free. Fast, local, no registration, no watermark.',
     },
     footer: {
       about: 'About Us',
@@ -1300,9 +1300,9 @@ export const translations = {
     nav: { features: '機能', github: 'GitHub', start: '始める' },
     hero: {
       badge: '無料、ログイン不要',
-      title: '無料オンライン動画フレーム抽出ツール',
+      title: '動画からフレームを抽出 — 無料オンライン抽出ツール',
       subtitle: 'アップロード不要、100%ローカル処理',
-      description: '無料でオンライン動画フレーム抽出。高速バッチフレーム抽出、カスタム間隔に対応。登録不要、ウォーターマークなし、アップロード不要。動画はブラウザ内で処理 - 100%プライベートで安全。',
+      description: '動画からフレームをオンラインで無料抽出。動画フレーム抽出は高速かつローカルで、カスタム間隔によるバッチ抽出にも対応。登録不要、ウォーターマークなし、アップロード不要。動画はブラウザ内で処理 - 100%プライベートで安全。',
       cta: { start: 'フレームを抽出', learnMore: '詳細を見る' },
       stats: { local: 'ローカル処理', upload: 'アップロード不要', free: '永久無料' },
       scroll: 'スクロール',
@@ -1435,10 +1435,10 @@ export const translations = {
     },
     seo: {
       title: 'Vidtill | 無料オンライン動画フレーム抽出ツール | アップロード不要、ローカル処理',
-      description: '無料でオンライン動画フレーム抽出。バッチ抽出、カスタム間隔に対応。登録不要、ウォーターマークなし、アップロード不要。ブラウザでローカル処理し、プライバシーを保護。',
-      keywords: '動画フレーム抽出,オンライン動画フレーム抽出,無料動画を画像に,動画スクリーンショットツール,バッチ動画フレーム抽出,ローカル動画フレームツール,アップロード不要フレーム抽出',
+      description: '動画からフレームをオンラインで無料抽出。バッチ抽出やカスタム間隔に対応。登録不要、ウォーターマークなし、アップロード不要。ブラウザでローカル処理し、プライバシーを保護。',
+      keywords: '動画フレーム抽出ツール,動画からフレームを抽出,動画のフレームを抽出,動画フレーム抽出,動画から画像を抽出,オンライン動画フレーム抽出,無料動画フレーム抽出,バッチ動画フレーム抽出,動画スクリーンショットツール,ローカル動画フレームツール,アップロード不要フレーム抽出',
       ogTitle: 'Vidtill | 無料オンライン動画フレーム抽出ツール',
-      ogDescription: '無料でオンライン動画フレーム抽出。アップロード不要、ローカル処理でプライバシーを保護。',
+      ogDescription: '動画からフレームをオンラインで無料抽出。アップロード不要、ローカル処理でプライバシーを保護。',
     },
     footer: {
       about: '会社概要',
@@ -1711,12 +1711,12 @@ export const translations = {
     language: '한국어',
     nav: { features: '기능', github: 'GitHub', start: '시작하기' },
     hero: {
-      badge: '묣로 사용, 회원가입 불필요',
-      title: '묣로 온라인 동영상 프레임 추출 도구',
+      badge: '무료 사용, 회원가입 불필요',
+      title: '동영상에서 프레임 추출 — 무료 온라인 도구',
       subtitle: '업로드 불필요, 100% 로컬 처리',
-      description: '묣로 온라인 동영상 프레임 추출. 고속 배치 프레임 추출, 사용자 정의 간격 지원. 회원가입 불필요, 워터마크 없음, 업로드 불필요. 동영상은 브라우저에서 처리 - 100% 프라이빗하고 안전.',
+      description: '동영상 프레임을 온라인으로 무료 추출. 동영상 프레임 추출은 빠르고 로컬에서 이루어지며, 사용자 정의 간격으로 배치 추출도 지원합니다. 회원가입 불필요, 워터마크 없음, 업로드 불필요. 동영상은 브라우저에서 처리 - 100% 프라이빗하고 안전.',
       cta: { start: '프레임 추출', learnMore: '자세히 보기' },
-      stats: { local: '로컬 처리', upload: '업로드 불필요', free: '영구 묣로' },
+      stats: { local: '로컬 처리', upload: '업로드 불필요', free: '영구 무료' },
       scroll: '스크롤',
     },
     videoPlayer: {
@@ -1815,7 +1815,7 @@ export const translations = {
       startExtracting: '프레임 추출 시작',
       tryVidtill: 'Vidtill 사용하기',
       tryNow: '지금 시도하기 →',
-      footer: '© 2026 Vidtill. 묣로 동영상 프레임 추출 도구.',
+      footer: '© 2026 Vidtill. 무료 동영상 프레임 추출 도구.',
       notFoundTitle: '아티클을 찾을 수 없습니다',
       keywords: '키워드',
       tableOfContents: '목차',
@@ -1824,12 +1824,12 @@ export const translations = {
       languageNotice: '이 아티클은 현재 영어로만 제공됩니다. 더 많은 언어 지원을 추가하기 위해 노력하고 있습니다.',
       articles: {
         'how-to-extract-frames-from-video-free-2025': {
-          title: '동영상에서 프레임을 묣로 추출하는 방법 (2025)',
-          excerpt: '돈을 쓰지 않고도 모든 동영상에서 프레임을 추출하는 가장 쉬운 방법을 알아보세요. 2025년 묣로 도구, 단계별 가이드, 전문가 팁을 발견하세요.',
+          title: '동영상에서 프레임을 무료 추출하는 방법 (2025)',
+          excerpt: '돈을 쓰지 않고도 모든 동영상에서 프레임을 추출하는 가장 쉬운 방법을 알아보세요. 2025년 무료 도구, 단계별 가이드, 전문가 팁을 발견하세요.',
         },
         'best-free-video-frame-extractor-tools': {
-          title: '최고의 묣로 동영상 프레임 추출 도구',
-          excerpt: '2025년 사용 가능한 최고의 묣로 동영상 프레임 추출 도구를 비교하세요. 브라우저 기반 솔루션부터 데스크톱 앱까지, 필요에 맞는 완벽한 도구를 찾으세요.',
+          title: '최고의 무료 동영상 프레임 추출 도구',
+          excerpt: '2025년 사용 가능한 최고의 무료 동영상 프레임 추출 도구를 비교하세요. 브라우저 기반 솔루션부터 데스크톱 앱까지, 필요에 맞는 완벽한 도구를 찾으세요.',
         },
         'how-to-use-vidtill-for-video-screenshots': {
           title: 'Vidtill을 사용하여 동영상 스크린샷을 만드는 방법',
@@ -1846,11 +1846,11 @@ export const translations = {
       },
     },
     seo: {
-      title: 'Vidtill - 전문 동영상 프레임 추출 도구 | 온라인으로 프레임 추출, 시네마틱 롱이미지 생성',
-      description: '묣로 온라인 동영상 프레임 추출. 배치 추출, 사용자 정의 간격 지원. 회원가입 불필요, 워터마크 없음, 업로드 불필요. 브라우저에서 로컬 처리로 개인정보 보호.',
-      keywords: '동영상 프레임 추출,온라인 동영상 프레임 추출,묣로 동영상을 이미지로,동영상 스크린샷 도구,배치 동영상 프레임 추출,로컬 동영상 프레임 도구,업로드 불필요 프레임 추출',
-      ogTitle: 'Vidtill | 묣로 온라인 동영상 프레임 추출 도구',
-      ogDescription: '묣로 온라인 동영상 프레임 추출. 업로드 불필요, 로컬 처리로 개인정보 보호.',
+      title: 'Vidtill | 무료 온라인 동영상 프레임 추출 도구 | 업로드 없음, 로컬 처리',
+      description: '동영상 프레임을 온라인으로 무료 추출. 배치 추출과 사용자 정의 간격을 지원합니다. 회원가입 불필요, 워터마크 없음, 업로드 불필요. 브라우저에서 로컬 처리로 개인정보를 보호합니다.',
+      keywords: '동영상 프레임 추출 도구,동영상에서 프레임 추출,동영상 프레임 추출,동영상 프레임 뽑기,동영상에서 이미지 추출,온라인 동영상 프레임 추출,무료 동영상 프레임 추출,배치 동영상 프레임 추출,동영상 스크린샷 도구,로컬 동영상 프레임 도구,업로드 불필요 프레임 추출',
+      ogTitle: 'Vidtill | 무료 온라인 동영상 프레임 추출 도구',
+      ogDescription: '동영상 프레임을 온라인으로 무료 추출. 업로드 불필요, 로컬 처리로 개인정보를 보호합니다.',
     },
     footer: {
       about: '회사 소개',
@@ -1888,8 +1888,8 @@ export const translations = {
     },
     features: {
       title: '핵심 기능',
-      subtitle: '묣로 동영상을 이미지로 변환',
-      description: '강력한 온라인 동영상 프레임 추출 도구. 배치 추출, 사용자 정의 간격, 로컬 처리 지원. 업로드 불필요, 워터마크 없음, 완전 묣로.',
+      subtitle: '무료 동영상을 이미지로 변환',
+      description: '강력한 온라인 동영상 프레임 추출 도구. 배치 추출, 사용자 정의 간격, 로컬 처리 지원. 업로드 불필요, 워터마크 없음, 완전 무료.',
       items: {
         batchExtract: { title: '배치 프레임 추출', desc: '원클릭으로 동영상의 모든 프레임을 추출. 사용자 정의 간격과 배치 처리 지원.' },
         movieStrip: { title: '동영상 스크린샷 도구', desc: '모든 동영상에서 고품질 스크린샷 캡처. 원본 품질로 프레임을 PNG로 낼 수 있음.' },
@@ -1910,7 +1910,7 @@ export const translations = {
       },
     },
     cta: {
-      badge: '묣로 사용',
+      badge: '무료 사용',
       title: '프레임 추출 여정을 시작하세요',
       description: '회원가입 없이 지금 바로 전문적인 온라인 동영상 프레임 추출 서비스를 경험하세요',
       button: '프레임 추출',
@@ -1944,7 +1944,7 @@ export const translations = {
       title: '자주 묻는 질문',
       description: '동영상 프레임 추출에 관한 자주 묻는 질문과 답변',
       items: [
-        { q: '동영상 프레임 추출은 묣로인가요?', a: '네, Vidtill은 완전히 묣로 사용할 수 있으며, 회원가입도 필요 없고, 숨겨진 비용도 없습니다.' },
+        { q: '동영상 프레임 추출은 무료인가요?', a: '네, Vidtill은 완전히 무료 사용할 수 있으며, 회원가입도 필요 없고, 숨겨진 비용도 없습니다.' },
         { q: '내 동영상 데이터는 안전한가요?', a: '절대적으로 안전합니다. 모든 처리는 브라우저에서 로컬로 수행되며, 동영상은 서버에 업로드되지 않습니다.' },
         { q: '어떤 동영상 형식을 지원하나요?', a: 'MP4, MOV, AVI, WebM 등의 주류 동영상 형식을 지원합니다.' },
         { q: '추출된 프레임의 품질은 어떻습니까?', a: '추출된 프레임은 원본 동영상 품질을 유지하며, PNG 및 JPG 형식 낼 수 있음을 지원합니다.' },
@@ -2124,9 +2124,9 @@ export const translations = {
     nav: { features: 'Fonctionnalités', github: 'GitHub', start: 'Commencer' },
     hero: {
       badge: 'Gratuit, sans inscription',
-      title: 'Extracteur de frames vidéo en ligne gratuit',
+      title: 'Extraire des frames d\'une vidéo — outil gratuit en ligne',
       subtitle: 'Pas de téléchargement, 100% local',
-      description: 'Extracteur de frames vidéo en ligne gratuit. Extraction par lots ultra-rapide avec intervalles personnalisables. Pas d\'inscription, pas de filigrane, pas de téléchargement. Votre vidéo reste dans votre navigateur - 100% privé et sécurisé.',
+      description: "Extrayez des frames de vidéo en ligne gratuitement. L'extraction de frames vidéo est rapide et locale, avec extraction par lots et intervalles personnalisables. Pas d'inscription, pas de filigrane, pas de téléchargement. Votre vidéo reste dans votre navigateur - 100% privé et sécurisé.",
       cta: { start: 'Extraire les frames', learnMore: 'En savoir plus' },
       stats: { local: 'Traitement local', upload: 'Pas de téléchargement', free: 'Toujours gratuit' },
       scroll: 'Défiler',
@@ -2259,10 +2259,10 @@ export const translations = {
     },
     seo: {
       title: 'Vidtill | Extracteur de frames vidéo gratuit | Pas de téléchargement, traitement local',
-      description: 'Extrait des frames de n\'importe quelle vidéo en ligne gratuitement. Extraction par lots rapide, intervalles personnalisables et exportation de captures d\'écran.',
-      keywords: 'extracteur de frames vidéo, extracteur de frames en ligne, vidéo gratuite vers frames, outil de capture d\'écran vidéo, extraction de frames par lots, extracteur de frames local, extraction sans téléchargement',
+      description: "Extrayez des frames de vidéo en ligne gratuitement. Extraction par lots et intervalles personnalisables. Sans inscription, sans filigrane et sans téléchargement. Traitement local dans le navigateur pour protéger votre vie privée.",
+      keywords: "extracteur de frames vidéo,extraire des frames d'une vidéo,extraire les frames d'une vidéo,extraction de frames vidéo,vidéo vers frames,extracteur de frames en ligne,extraction gratuite de frames vidéo,extraction de frames par lots,outil de capture d'écran vidéo,extracteur de frames local,extraction sans téléchargement",
       ogTitle: 'Vidtill | Extracteur de frames vidéo gratuit',
-      ogDescription: 'Extrait des frames de n\'importe quelle vidéo en ligne gratuitement. Rapide, local, sans inscription, sans filigrane.',
+      ogDescription: "Extrayez des frames de vidéo en ligne gratuitement. Sans téléchargement, traitement local et respect de la vie privée.",
     },
     footer: {
       about: 'À propos',
@@ -2536,9 +2536,9 @@ export const translations = {
     nav: { features: 'Funktionen', github: 'GitHub', start: 'Loslegen' },
     hero: {
       badge: 'Kostenlos, ohne Anmeldung',
-      title: 'Kostenloser Online-Video-Frame-Extraktor',
+      title: 'Frames aus Video extrahieren — kostenlos online',
       subtitle: 'Kein Upload, 100% lokal',
-      description: 'Kostenloser Online-Video-Frame-Extraktor. Ultraschnelle Batch-Extraktion mit anpassbaren Intervallen. Keine Anmeldung, kein Wasserzeichen, kein Upload. Ihr Video bleibt in Ihrem Browser - 100% privat und sicher.',
+      description: 'Extrahieren Sie Frames aus Videos online kostenlos. Die Video-Frame-Extraktion ist schnell und lokal: Batch-Extraktion mit anpassbaren Intervallen. Keine Anmeldung, kein Wasserzeichen, kein Upload. Ihr Video bleibt in Ihrem Browser - 100% privat und sicher.',
       cta: { start: 'Frames extrahieren', learnMore: 'Mehr erfahren' },
       stats: { local: 'Lokale Verarbeitung', upload: 'Kein Upload', free: 'Immer kostenlos' },
       scroll: 'Scrollen',
@@ -2671,10 +2671,10 @@ export const translations = {
     },
     seo: {
       title: 'Vidtill | Kostenloser Video-Frame-Extraktor | Kein Upload, lokale Verarbeitung',
-      description: 'Extrahieren Sie Frames aus jedem Video kostenlos online. Schnelle Batch-Extraktion, anpassbare Intervalle und Screenshot-Export.',
-      keywords: 'Video-Frame-Extraktor, Online-Frame-Extraktor, kostenlos Video zu Bilder, Video-Screenshot-Tool, Batch-Frame-Extraktion, lokaler Frame-Extraktor, Upload-freie Extraktion',
+      description: 'Extrahieren Sie Frames aus Videos online kostenlos. Schnelle Batch-Extraktion und anpassbare Intervalle. Ohne Anmeldung, ohne Wasserzeichen und ohne Upload. Lokale Verarbeitung im Browser zum Schutz Ihrer Privatsphäre.',
+      keywords: 'Video-Frame-Extraktor,Frames aus Video extrahieren,Frames aus einem Video extrahieren,Video-Frame-Extraktion,Video zu Frames,Online-Frame-Extraktor,kostenlose Video-Frame-Extraktion,Batch-Frame-Extraktion,Video-Screenshot-Tool,lokaler Frame-Extraktor,Upload-freie Extraktion',
       ogTitle: 'Vidtill | Kostenloser Video-Frame-Extraktor',
-      ogDescription: 'Extrahieren Sie Frames aus jedem Video kostenlos online. Schnell, lokal, ohne Anmeldung, ohne Wasserzeichen.',
+      ogDescription: 'Extrahieren Sie Frames aus Videos online kostenlos. Ohne Upload, lokale Verarbeitung und Schutz Ihrer Privatsphäre.',
     },
     footer: {
       about: 'Über uns',
@@ -2948,9 +2948,9 @@ export const translations = {
     nav: { features: 'Funciones', github: 'GitHub', start: 'Comenzar' },
     hero: {
       badge: 'Gratis, sin registro',
-      title: 'Extractor de fotogramas de video gratis en línea',
+      title: 'Extraer fotogramas de vídeo en línea gratis',
       subtitle: 'Sin carga, 100% local',
-      description: 'Extractor de fotogramas de video gratis en línea. Extracción por lotes ultrarrápida con intervalos personalizables. Sin registro, sin marca de agua, sin carga. Tu video permanece en tu navegador - 100% privado y seguro.',
+      description: 'Extrae fotogramas de vídeo en línea gratis. La extracción de fotogramas de vídeo es rápida y local: extracción por lotes con intervalos personalizables. Sin registro, sin marca de agua, sin carga. Tu video permanece en tu navegador - 100% privado y seguro.',
       cta: { start: 'Extraer fotogramas', learnMore: 'Más información' },
       stats: { local: 'Procesamiento local', upload: 'Sin carga', free: 'Siempre gratis' },
       scroll: 'Desplazar',
@@ -3083,10 +3083,10 @@ export const translations = {
     },
     seo: {
       title: 'Vidtill | Extractor de fotogramas de video gratis | Sin carga, procesamiento local',
-      description: 'Extrae fotogramas de cualquier video en línea gratis. Extracción por lotes rápida, intervalos personalizables y exportación de capturas de pantalla.',
-      keywords: 'extractor de fotogramas de video, extractor de fotogramas en línea, video gratis a imágenes, herramienta de captura de pantalla de video, extracción de fotogramas por lotes, extractor de fotogramas local, extracción sin carga',
+      description: 'Extrae fotogramas de vídeo en línea gratis. Extracción por lotes e intervalos personalizables. Sin registro, sin marca de agua y sin subir nada. Procesamiento local en el navegador para proteger tu privacidad.',
+      keywords: 'extractor de fotogramas de vídeo,extraer fotogramas de un vídeo,extraer fotogramas del vídeo,extracción de fotogramas de vídeo,vídeo a fotogramas,extractor de fotogramas en línea,extracción gratuita de fotogramas,extracción de fotogramas por lotes,herramienta de captura de pantalla de vídeo,extractor de fotogramas local,extracción sin subir',
       ogTitle: 'Vidtill | Extractor de fotogramas de video gratis',
-      ogDescription: 'Extrae fotogramas de cualquier video en línea gratis. Rápido, local, sin registro, sin marca de agua.',
+      ogDescription: 'Extrae fotogramas de vídeo en línea gratis. Sin subir nada, procesamiento local y protección de tu privacidad.',
     },
     footer: {
       about: 'Acerca de',
@@ -3360,9 +3360,9 @@ export const translations = {
     nav: { features: 'Recursos', github: 'GitHub', start: 'Começar' },
     hero: {
       badge: 'Grátis, sem registro',
-      title: 'Extrator de quadros de vídeo grátis online',
+      title: 'Extrair quadros de vídeo online grátis',
       subtitle: 'Sem upload, 100% local',
-      description: 'Extrator de quadros de vídeo grátis online. Extração em lote ultrarrápida com intervalos personalizáveis. Sem registro, sem marca d\'água, sem upload. Seu vídeo permanece no seu navegador - 100% privado e seguro.',
+      description: 'Extraia quadros de vídeo online grátis. A extração de quadros de vídeo é rápida e local: extração em lote com intervalos personalizáveis. Sem registro, sem marca d\'água, sem upload. Seu vídeo permanece no seu navegador - 100% privado e seguro.',
       cta: { start: 'Extrair quadros', learnMore: 'Saiba mais' },
       stats: { local: 'Processamento local', upload: 'Sem upload', free: 'Sempre grátis' },
       scroll: 'Rolar',
@@ -3495,10 +3495,10 @@ export const translations = {
     },
     seo: {
       title: 'Vidtill | Extrator de quadros de vídeo grátis | Sem upload, processamento local',
-      description: 'Extraia quadros de qualquer vídeo online grátis. Extração em lote rápida, intervalos personalizáveis e exportação de capturas de tela.',
-      keywords: 'extrator de quadros de vídeo, extrator de quadros online, grátis vídeo para imagens, ferramenta de captura de tela de vídeo, extração de quadros em lote, extrator de quadros local, extração sem upload',
+      description: 'Extraia quadros de vídeo online grátis. Extração em lote e intervalos personalizáveis. Sem cadastro, sem marca d\'água e sem upload. Processamento local no navegador para proteger sua privacidade.',
+      keywords: 'extrator de quadros de vídeo,extrair quadros de um vídeo,extrair quadros do vídeo,extração de quadros de vídeo,vídeo para quadros,extrator de quadros online,extração gratuita de quadros,extração de quadros em lote,ferramenta de captura de tela de vídeo,extrator de quadros local,extração sem upload',
       ogTitle: 'Vidtill | Extrator de quadros de vídeo grátis',
-      ogDescription: 'Extraia quadros de qualquer vídeo online grátis. Rápido, local, sem registro, sem marca d\'água.',
+      ogDescription: 'Extraia quadros de vídeo online grátis. Sem upload, processamento local e proteção da sua privacidade.',
     },
     footer: {
       about: 'Sobre',
@@ -3772,9 +3772,9 @@ export const translations = {
     nav: { features: 'Funzionalità', github: 'GitHub', start: 'Inizia' },
     hero: {
       badge: 'Gratuito, senza registrazione',
-      title: 'Estrattore di fotogrammi video gratuito online',
+      title: 'Estrai fotogrammi da un video online gratis',
       subtitle: 'Nessun upload, 100% locale',
-      description: 'Estrattore di fotogrammi video gratuito online. Estrazione batch ultraveloce con intervalli personalizzabili. Nessuna registrazione, nessuna filigrana, nessun upload. Il tuo video rimane nel tuo browser - 100% privato e sicuro.',
+      description: "Estrai fotogrammi da un video online gratuitamente. L'estrazione di fotogrammi video è rapida e locale: estrazione batch con intervalli personalizzabili. Nessuna registrazione, nessuna filigrana, nessun upload. Il tuo video rimane nel tuo browser - 100% privato e sicuro.",
       cta: { start: 'Estrai fotogrammi', learnMore: 'Ulteriori informazioni' },
       stats: { local: 'Elaborazione locale', upload: 'Nessun upload', free: 'Sempre gratuito' },
       scroll: 'Scorri',
@@ -3903,10 +3903,10 @@ export const translations = {
     },
     seo: {
       title: 'Vidtill | Estrattore di fotogrammi video gratuito | Nessun upload, elaborazione locale',
-      description: 'Estrai fotogrammi da qualsiasi video online gratuitamente. Estrazione batch veloce, intervalli personalizzabili e esportazione di screenshot.',
-      keywords: 'estrattore di fotogrammi video, estrattore di fotogrammi online, gratuito da video a immagini, strumento di screenshot video, estrazione batch di fotogrammi, estrattore di fotogrammi locale, estrazione senza upload',
+      description: 'Estrai fotogrammi video online gratuitamente. Estrazione batch e intervalli personalizzabili. Senza registrazione, senza filigrana e senza upload. Elaborazione locale nel browser per proteggere la privacy.',
+      keywords: 'estrattore di fotogrammi video,estrai fotogrammi da un video,estrarre fotogrammi da video,estrazione di fotogrammi video,video in fotogrammi,estrattore di fotogrammi online,estrazione gratuita di fotogrammi,estrazione batch di fotogrammi,strumento di screenshot video,estrattore di fotogrammi locale,estrazione senza upload',
       ogTitle: 'Vidtill | Estrattore di fotogrammi video gratuito',
-      ogDescription: 'Estrai fotogrammi da qualsiasi video online gratuitamente. Veloce, locale, senza registrazione, senza filigrana.',
+      ogDescription: 'Estrai fotogrammi video online gratuitamente. Senza upload, elaborazione locale e tutela della privacy.',
     },
     footer: {
       about: 'Chi siamo',

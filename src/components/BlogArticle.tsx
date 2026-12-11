@@ -413,6 +413,10 @@ const articleContents: Record<string, ArticleContent> = {
           Vidtill is designed to make video frame extraction as simple as possible. This comprehensive guide will walk you through every feature and help you get the most out of this free tool.
         </p>
 
+        <p className="text-zinc-300 leading-relaxed mb-6">
+          Looking specifically for a <a href="/video-to-images" className="text-amber-400 hover:text-amber-300 underline underline-offset-2">video to images converter</a>? We have a dedicated page for JPG, PNG, WebP and video screenshots that walks through the exact workflow.
+        </p>
+
         <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Getting Started</h2>
         <p className="text-zinc-300 leading-relaxed mb-4">
           Vidtill runs entirely in your browser, which means:

@@ -184,7 +184,7 @@ const routes = [
     pathname: '/',
     title: 'Vidtill | Free Online Video Frame Extractor — No Upload, Local Processing',
     description:
-      'Extract frames from any video online for free. 100% local browser processing — no upload, no registration, no watermark. Batch extraction, custom intervals, PNG/JPG/WebP export, storyboards, GIF/WebP animation and smart crop.',
+      'Extract frames from video online for free. 100% local browser processing — no upload, no registration, no watermark. Batch extraction, custom intervals, PNG/JPG/WebP export, storyboards, GIF/WebP animation and smart crop.',
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -195,9 +195,9 @@ const routes = [
       },
     ],
     noscript: {
-      heading: 'Vidtill — Free Online Video Frame Extractor',
+      heading: 'Vidtill — Extract Frames from Video Online Free',
       body:
-        'Extract frames from any video for free, directly in your browser. Your video never leaves your device: all processing happens locally, so there is no upload, no registration and no watermark. Support for MP4, MOV, AVI and WebM, with batch extraction, custom time intervals, PNG/JPG/WebP export, long-image stitching, storyboards, GIF/WebP animation and smart cropping to social media aspect ratios.',
+        'Extract frames from video online for free, directly in your browser. Video frame extraction happens locally on your device, so there is no upload, no registration and no watermark. Support for MP4, MOV, AVI and WebM, with batch extraction, custom time intervals, PNG/JPG/WebP export, long-image stitching, storyboards, GIF/WebP animation and smart cropping to social media aspect ratios.',
     },
   },
   {
@@ -248,7 +248,7 @@ const routes = [
     pathname: '/about',
     title: 'About Vidtill — Free, Private, Browser-Based Frame Extraction',
     description:
-      'Vidtill is a free, browser-based video frame extractor: no uploads, local processing, no watermark, no account, no ads. Learn why we built it and how it works.',
+      'Vidtill is a free, browser-based video frame extractor: no uploads, local processing, no watermark, no account. Learn why we built it and how it works.',
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -270,7 +270,92 @@ const routes = [
     noscript: {
       heading: 'About Vidtill',
       body:
-        'Vidtill is a free, browser-based video frame extractor built on a simple belief: your files are yours. It extracts frames directly in your browser, with no upload, no account, no watermark and no ads. For GIF and animated WebP export it runs an FFmpeg WebAssembly module locally on your device.',
+        'Vidtill is a free, browser-based video frame extractor built on a simple belief: your files are yours. It extracts frames directly in your browser, with no upload, no account and no watermark. For GIF and animated WebP export it runs an FFmpeg WebAssembly module locally on your device.',
+    },
+  },
+  {
+    // 与 src/data/videoToImagesContent.ts 的 en 文案保持一致
+    outPath: '/video-to-images',
+    pathname: '/video-to-images',
+    title: 'Video to Images Converter — Extract JPG, PNG & Screenshots | Vidtill',
+    description:
+      'Convert video to JPG, PNG or WebP images in your browser. Extract frames, take screenshots from video, and download stills or a ZIP — no upload, no watermark, no registration.',
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: 'Video to Images Converter — Extract JPG, PNG & Screenshots | Vidtill',
+        url: `${SITE_URL}/video-to-images`,
+        inLanguage: DEFAULT_LANG,
+        isPartOf: { '@type': 'WebSite', name: 'Vidtill', url: SITE_URL },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Video to Images', item: `${SITE_URL}/video-to-images` },
+        ],
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'How do I convert video to JPG or PNG for free?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Open Vidtill, load your video, choose an extraction mode and pick JPG or PNG in the download dialog. There is no sign-up, and the images are generated locally in your browser.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Can I take a screenshot from a video at an exact time?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. Use the Precise mode to enter a timestamp or frame number. That exact frame is captured and can be saved as an image.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Does my video get uploaded to a server?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'No. Decoding, extraction and export all happen in your browser. Your video never leaves your device, and there is no watermark on the output.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Will converting video to images reduce quality?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'PNG keeps the frame lossless. JPG and WebP are adjustable, so you can raise the quality slider when details matter more than file size.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Can I extract multiple frames at once?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. Choose a time interval, every Nth frame or a fixed FPS, then select the frames you want and download them as a ZIP.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Which video formats are supported?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'MP4, MOV, AVI and WebM. For the most reliable results in the browser, use H.264 MP4 or WebM.',
+            },
+          },
+        ],
+      },
+    ],
+    noscript: {
+      heading: 'Video to Images Converter | Vidtill',
+      body:
+        'Convert video to JPG, PNG or WebP directly in your browser. Extract frames from MP4, MOV, AVI or WebM, take a screenshot at an exact timestamp, and download single images or a numbered ZIP. No upload, no registration, no watermark — all processing stays on your device.',
     },
   },
   {
@@ -391,6 +476,7 @@ ${alternates(pathname)}
   const urls = [
     entry({ pathname: '/', lastmod: today, changefreq: 'weekly', priority: '1.0' }),
     entry({ pathname: '/app', lastmod: today, changefreq: 'weekly', priority: '0.9' }),
+    entry({ pathname: '/video-to-images', lastmod: today, changefreq: 'monthly', priority: '0.8' }),
     entry({ pathname: '/blog', lastmod: today, changefreq: 'weekly', priority: '0.8' }),
     entry({ pathname: '/about', lastmod: today, changefreq: 'monthly', priority: '0.5' }),
     entry({ pathname: '/privacy', lastmod: PRIVACY_LAST_UPDATED, changefreq: 'yearly', priority: '0.3' }),

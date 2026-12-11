@@ -24,6 +24,7 @@ const BlogPage = lazy(() => import('./components/BlogPage').then(m => ({ default
 const BlogArticle = lazy(() => import('./components/BlogArticle').then(m => ({ default: m.BlogArticle })));
 const PrivacyPage = lazy(() => import('./components/PrivacyPage').then(m => ({ default: m.PrivacyPage })));
 const AboutPage = lazy(() => import('./components/AboutPage').then(m => ({ default: m.AboutPage })));
+const VideoToImagesPage = lazy(() => import('./components/VideoToImagesPage').then(m => ({ default: m.VideoToImagesPage })));
 
 // 简单的加载占位符
 const LazyLoadFallback = () => null;
@@ -453,6 +454,14 @@ function AppContent() {
     return (
       <Suspense fallback={<LazyLoadFallback />}>
         <AboutPage onNavigate={handleNavigate} />
+      </Suspense>
+    );
+  }
+
+  if (currentPage === 'videoToImages') {
+    return (
+      <Suspense fallback={<LazyLoadFallback />}>
+        <VideoToImagesPage onNavigate={handleNavigate} />
       </Suspense>
     );
   }

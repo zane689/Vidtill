@@ -4,7 +4,7 @@
  * 与 privacyPolicy.ts 同样需要与实现保持一致。当前事实基线：
  * - 纯前端、无后端（视频相关）；静态文件部署
  * - 视频在浏览器本地用 HTML5 video + Canvas 解码；GIF/WebP 用本地 FFmpeg WebAssembly
- * - 免费、无水印、无账号、无广告、无分析
+ * - 免费、无水印、无账号、无分析
  */
 
 export const ABOUT_CONTACT_EMAIL = 'tongboh@163.com';
@@ -57,7 +57,7 @@ export const aboutContent: Record<string, AboutDoc> = {
           'No accounts, no sign-up, no email required.',
           'No uploading of your videos.',
           'No watermarks on your exports.',
-          'No analytics, tracking pixels or advertising.',
+          'No analytics or tracking pixels.',
           'No selling of personal data — we hold almost none to begin with.',
         ],
       },
@@ -70,7 +70,7 @@ export const aboutContent: Record<string, AboutDoc> = {
       {
         heading: 'How it stays free',
         paragraphs: [
-          'Vidtill is free and carries no advertising. It is an independent project maintained alongside other work. If it saves you time, the most useful thing you can do is tell someone about it — or send us a note about what you would like to see next.',
+          'Vidtill is free. It is an independent project maintained alongside other work. If it saves you time, the most useful thing you can do is tell someone about it — or send us a note about what you would like to see next.',
         ],
       },
     ],
@@ -112,7 +112,7 @@ export const aboutContent: Record<string, AboutDoc> = {
           '不要账号，不要注册，不需要邮箱。',
           '不上传你的视频。',
           '不在导出结果上加任何水印。',
-          '不使用统计分析、追踪像素或广告。',
+          '不使用统计分析或追踪像素。',
           '不出售个人信息 —— 我们本来也几乎没有这类数据。',
         ],
       },
@@ -125,7 +125,7 @@ export const aboutContent: Record<string, AboutDoc> = {
       {
         heading: '为什么它能一直免费',
         paragraphs: [
-          'Vidtill 完全免费，也没有广告。它是一个独立项目，与其他工作并行维护。如果它帮你省下了时间，最有用的回报就是把它告诉你身边的人 —— 或者写信告诉我们你希望接下来看到什么。',
+          'Vidtill 完全免费。它是一个独立项目，与其他工作并行维护。如果它帮你省下了时间，最有用的回报就是把它告诉你身边的人 —— 或者写信告诉我们你希望接下来看到什么。',
         ],
       },
     ],
@@ -166,7 +166,7 @@ export const aboutContent: Record<string, AboutDoc> = {
           '不要帳號，不要註冊，不需要信箱。',
           '不上傳你的影片。',
           '不在匯出結果上加任何浮水印。',
-          '不使用統計分析、追蹤像素或廣告。',
+          '不使用統計分析或追蹤像素。',
           '不出售個人資訊 —— 我們本來也幾乎沒有這類資料。',
         ],
       },
@@ -179,7 +179,7 @@ export const aboutContent: Record<string, AboutDoc> = {
       {
         heading: '為什麼它能一直免費',
         paragraphs: [
-          'Vidtill 完全免費，也沒有廣告。它是一個獨立專案，與其他工作並行維護。如果它幫你省下了時間，最有用的回報就是把它告訴你身邊的人 —— 或者寫信告訴我們你希望接下來看到什麼。',
+          'Vidtill 完全免費。它是一個獨立專案，與其他工作並行維護。如果它幫你省下了時間，最有用的回報就是把它告訴你身邊的人 —— 或者寫信告訴我們你希望接下來看到什麼。',
         ],
       },
     ],
@@ -220,7 +220,7 @@ export const aboutContent: Record<string, AboutDoc> = {
           'アカウント登録もメールアドレスも不要。',
           '動画のアップロードは行いません。',
           '書き出し結果にウォーターマークを付けません。',
-          'アクセス解析・トラッキング・広告を使用しません。',
+          'アクセス解析・トラッキングを使用しません。',
           '個人データを販売しません（そもそもほとんど保有していません）。',
         ],
       },
@@ -233,7 +233,7 @@ export const aboutContent: Record<string, AboutDoc> = {
       {
         heading: '無料で続けられる理由',
         paragraphs: [
-          'Vidtill は無料で、広告もありません。他の仕事と並行して維持している個人プロジェクトです。時間の節約になったら、身近な人に紹介していただくのが一番の支えになります。次に欲しい機能をメールで教えていただくのも歓迎です。',
+          'Vidtill は無料です。他の仕事と並行して維持している個人プロジェクトです。時間の節約になったら、身近な人に紹介していただくのが一番の支えになります。次に欲しい機能をメールで教えていただくのも歓迎です。',
         ],
       },
     ],
@@ -274,7 +274,7 @@ export const aboutContent: Record<string, AboutDoc> = {
           '계정과 가입, 이메일이 필요 없습니다.',
           '동영상을 업로드하지 않습니다.',
           '내보낸 결과에 워터마크를 넣지 않습니다.',
-          '분석, 추적, 광고를 사용하지 않습니다.',
+          '분석, 추적을 사용하지 않습니다.',
           '개인정보를 판매하지 않습니다(애초에 거의 보관하지 않습니다).',
         ],
       },
@@ -287,7 +287,7 @@ export const aboutContent: Record<string, AboutDoc> = {
       {
         heading: '무료로 유지되는 이유',
         paragraphs: [
-          'Vidtill은 무료이며 광고도 없습니다. 다른 일과 병행해 유지하는 개인 프로젝트입니다. 시간을 아껴 주었다면 주변에 알려주시는 것이 가장 큰 도움이 됩니다. 다음에 보고 싶은 기능을 메일로 보내주셔도 좋습니다.',
+          'Vidtill은 무료입니다. 다른 일과 병행해 유지하는 개인 프로젝트입니다. 시간을 아껴 주었다면 주변에 알려주시는 것이 가장 큰 도움이 됩니다. 다음에 보고 싶은 기능을 메일로 보내주셔도 좋습니다.',
         ],
       },
     ],
@@ -328,7 +328,7 @@ export const aboutContent: Record<string, AboutDoc> = {
           'Aucun compte, aucune inscription, aucun e-mail requis.',
           'Aucun téléversement de vos vidéos.',
           'Aucun filigrane sur vos exports.',
-          "Aucune analyse d'audience, aucun pixel de suivi, aucune publicité.",
+          "Aucune analyse d'audience, aucun pixel de suivi.",
           'Aucune vente de données personnelles — nous n’en détenons presque aucune.',
         ],
       },
@@ -341,7 +341,7 @@ export const aboutContent: Record<string, AboutDoc> = {
       {
         heading: 'Pourquoi cela reste gratuit',
         paragraphs: [
-          "Vidtill est gratuit et sans publicité. C'est un projet indépendant, maintenu en parallèle d'autres activités. S'il vous fait gagner du temps, le plus utile est d'en parler autour de vous — ou de nous écrire ce que vous aimeriez voir ensuite.",
+          "Vidtill est gratuit. C’est un projet indépendant, maintenu en parallèle d'autres activités. S'il vous fait gagner du temps, le plus utile est d'en parler autour de vous — ou de nous écrire ce que vous aimeriez voir ensuite.",
         ],
       },
     ],
@@ -383,7 +383,7 @@ export const aboutContent: Record<string, AboutDoc> = {
           'Keine Konten, keine Registrierung, keine E-Mail nötig.',
           'Kein Hochladen Ihrer Videos.',
           'Keine Wasserzeichen auf Ihren Exporten.',
-          'Keine Analyse-Tools, Tracking-Pixel oder Werbung.',
+          'Keine Analyse-Tools oder Tracking-Pixel.',
           'Kein Verkauf personenbezogener Daten — wir besitzen ohnehin kaum welche.',
         ],
       },
@@ -396,7 +396,7 @@ export const aboutContent: Record<string, AboutDoc> = {
       {
         heading: 'Warum es kostenlos bleibt',
         paragraphs: [
-          'Vidtill ist kostenlos und werbefrei. Es ist ein unabhängiges Projekt, das neben anderer Arbeit gepflegt wird. Wenn es Ihnen Zeit spart, hilft am meisten, es weiterzuempfehlen — oder uns zu schreiben, was Sie als Nächstes sehen möchten.',
+          'Vidtill ist kostenlos. Es ist ein unabhängiges Projekt, das neben anderer Arbeit gepflegt wird. Wenn es Ihnen Zeit spart, hilft am meisten, es weiterzuempfehlen — oder uns zu schreiben, was Sie als Nächstes sehen möchten.',
         ],
       },
     ],
@@ -451,7 +451,7 @@ export const aboutContent: Record<string, AboutDoc> = {
       {
         heading: 'Por qué sigue siendo gratis',
         paragraphs: [
-          'Vidtill es gratuito y no tiene publicidad. Es un proyecto independiente que se mantiene junto a otros trabajos. Si te ahorra tiempo, lo más útil es recomendarlo, o escribirnos qué te gustaría ver después.',
+          'Vidtill es gratuito. Es un proyecto independiente que se mantiene junto a otros trabajos. Si te ahorra tiempo, lo más útil es recomendarlo, o escribirnos qué te gustaría ver después.',
         ],
       },
     ],
@@ -506,7 +506,7 @@ export const aboutContent: Record<string, AboutDoc> = {
       {
         heading: 'Por que continua gratuito',
         paragraphs: [
-          'O Vidtill é gratuito e não tem publicidade. É um projeto independente, mantido em paralelo a outros trabalhos. Se ele economiza seu tempo, o mais útil é indicá-lo a alguém — ou escrever contando o que você gostaria de ver em seguida.',
+          'O Vidtill é gratuito. É um projeto independente, mantido em paralelo a outros trabalhos. Se ele economiza seu tempo, o mais útil é indicá-lo a alguém — ou escrever contando o que você gostaria de ver em seguida.',
         ],
       },
     ],
@@ -548,7 +548,7 @@ export const aboutContent: Record<string, AboutDoc> = {
           'Nessun account, nessuna registrazione, nessuna email richiesta.',
           'Nessun caricamento dei tuoi video.',
           'Nessuna filigrana sulle esportazioni.',
-          'Nessuna analisi, pixel di tracciamento o pubblicità.',
+          'Nessuna analisi o pixel di tracciamento.',
           'Nessuna vendita di dati personali — non ne conserviamo quasi nessuno.',
         ],
       },
@@ -561,7 +561,7 @@ export const aboutContent: Record<string, AboutDoc> = {
       {
         heading: 'Perché resta gratuito',
         paragraphs: [
-          'Vidtill è gratuito e senza pubblicità. È un progetto indipendente, mantenuto accanto ad altri lavori. Se ti fa risparmiare tempo, la cosa più utile è parlarne in giro — oppure scriverci cosa vorresti vedere in seguito.',
+          'Vidtill è gratuito. È un progetto indipendente, mantenuto accanto ad altri lavori. Se ti fa risparmiare tempo, la cosa più utile è parlarne in giro — oppure scriverci cosa vorresti vedere in seguito.',
         ],
       },
     ],

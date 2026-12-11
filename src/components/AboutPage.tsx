@@ -23,8 +23,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       path,
       title: seoTitle,
       description: isZh
-        ? 'Vidtill 是一个免费的浏览器端视频抽帧工具：视频不上传、本地处理、无水印、无账号、无广告。了解我们为什么做它，以及它是如何工作的。'
-        : 'Vidtill is a free, browser-based video frame extractor: no uploads, local processing, no watermark, no account, no ads. Learn why we built it and how it works.',
+        ? 'Vidtill 是一个免费的浏览器端视频抽帧工具：视频不上传、本地处理、无水印、无账号。了解我们为什么做它，以及它是如何工作的。'
+        : 'Vidtill is a free, browser-based video frame extractor: no uploads, local processing, no watermark, no account. Learn why we built it and how it works.',
       jsonLd: [
         {
           '@context': 'https://schema.org',

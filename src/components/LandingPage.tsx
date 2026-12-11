@@ -648,6 +648,17 @@ export function LandingPage({ onStart, onNavigate }: LandingPageProps) {
                 Blog
               </a>
               <a
+                href="/video-to-images"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onNavigate?.('videoToImages');
+                }}
+                className="text-sm sm:text-base text-zinc-400 hover:text-amber-400 transition-colors"
+              >
+                Video to Images
+              </a>
+              <a
                 href="/about"
                 onClick={(e) => {
                   if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;

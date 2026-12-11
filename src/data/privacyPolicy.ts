@@ -4,7 +4,7 @@
  * 本文档必须与代码实现保持一致，修改实现后请同步更新。当前事实基线：
  * - 无账号、无注册、无上传；视频通过 HTML5 video + Canvas 本地解码
  * - GIF / WebP 导出使用本地运行的 FFmpeg WebAssembly 模块
- * - 无任何分析、广告、追踪脚本；不使用 Cookie
+ * - 无任何分析、追踪脚本；不使用 Cookie
  * - localStorage 仅 3 个键：vidtill-language / pwa-install-dismissed / vidtill-feedback-queue
  * - Service Worker 缓存应用文件以支持离线
  * - 第三方静态资源：Google Fonts、unpkg（FFmpeg core）、FormSubmit、Web3Forms
@@ -56,9 +56,9 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
         bullets: [
           'We do not collect, store or transmit your videos, images or extracted frames.',
           'We do not require an account, an email address or any kind of sign-up.',
-          'We do not use analytics, tracking pixels, advertising identifiers or device fingerprinting.',
+          'We do not use analytics, tracking pixels or device fingerprinting.',
           'We do not set cookies.',
-          'We do not sell or share personal data with data brokers or advertisers.',
+          'We do not sell or share personal data with data brokers.',
         ],
       },
       {
@@ -103,7 +103,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
       {
         heading: '7. Cookies, analytics and tracking',
         paragraphs: [
-          'We do not use cookies and we do not run any analytics, advertising or behavioural tracking technology. There is no consent banner because there is nothing to consent to.',
+          'We do not use cookies and we do not run any analytics or behavioural tracking technology. There is no consent banner because there is nothing to consent to.',
         ],
       },
       {
@@ -156,9 +156,9 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
         bullets: [
           '我们不收集、不存储、不传输你的视频、图片或提取出的帧。',
           '我们不需要账号、邮箱或任何形式的注册。',
-          '我们不使用统计分析、追踪像素、广告标识符或设备指纹。',
+          '我们不使用统计分析、追踪像素或设备指纹。',
           '我们不设置 Cookie。',
-          '我们不向数据中间商或广告商出售或共享个人信息。',
+          '我们不向数据中间商出售或共享个人信息。',
         ],
       },
       {
@@ -203,7 +203,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
       {
         heading: '七、Cookie、分析与追踪',
         paragraphs: [
-          '我们不使用 Cookie，也不运行任何统计分析、广告或行为追踪技术。本站没有同意弹窗，因为没有什么需要你同意的。',
+          '我们不使用 Cookie，也不运行任何统计分析或行为追踪技术。本站没有同意弹窗，因为没有什么需要你同意的。',
         ],
       },
       {
@@ -256,9 +256,9 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
         bullets: [
           '我們不蒐集、不儲存、不傳輸你的影片、圖片或擷取出的影格。',
           '我們不需要帳號、信箱或任何形式的註冊。',
-          '我們不使用統計分析、追蹤像素、廣告識別碼或裝置指紋。',
+          '我們不使用統計分析、追蹤像素或裝置指紋。',
           '我們不設定 Cookie。',
-          '我們不向資料仲介或廣告商出售或共享個人資訊。',
+          '我們不向資料仲介出售或共享個人資訊。',
         ],
       },
       {
@@ -303,7 +303,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
       {
         heading: '七、Cookie、分析與追蹤',
         paragraphs: [
-          '我們不使用 Cookie，也不執行任何統計分析、廣告或行為追蹤技術。本站沒有同意彈窗，因為沒有什麼需要你同意的。',
+          '我們不使用 Cookie，也不執行任何統計分析或行為追蹤技術。本站沒有同意彈窗，因為沒有什麼需要你同意的。',
         ],
       },
       {
@@ -355,9 +355,9 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
         bullets: [
           '動画、画像、抽出したフレームを収集・保存・送信しません。',
           'アカウント、メールアドレス、その他いかなる登録も必要ありません。',
-          'アクセス解析、トラッキングピクセル、広告 ID、デバイスフィンガープリントを使用しません。',
+          'アクセス解析、トラッキングピクセル、デバイスフィンガープリントを使用しません。',
           'Cookie を設定しません。',
-          '個人データをデータブローカーや広告事業者に販売・共有しません。',
+          '個人データをデータブローカーに販売・共有しません。',
         ],
       },
       {
@@ -402,7 +402,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
       {
         heading: '7. Cookie・解析・トラッキング',
         paragraphs: [
-          'Cookie を使用せず、アクセス解析・広告・行動追跡の技術も一切使用しません。同意いただく対象がないため、同意バナーも表示しません。',
+          'Cookie を使用せず、アクセス解析・行動追跡の技術も一切使用しません。同意いただく対象がないため、同意バナーも表示しません。',
         ],
       },
       {
@@ -455,9 +455,9 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
         bullets: [
           '동영상, 이미지, 추출된 프레임을 수집·저장·전송하지 않습니다.',
           '계정, 이메일 주소 또는 어떤 형태의 가입도 요구하지 않습니다.',
-          '분석 도구, 추적 픽셀, 광고 식별자, 기기 지문을 사용하지 않습니다.',
+          '분석 도구, 추적 픽셀, 기기 지문을 사용하지 않습니다.',
           'Cookie를 설정하지 않습니다.',
-          '개인정보를 데이터 브로커나 광고주에게 판매하거나 공유하지 않습니다.',
+          '개인정보를 데이터 브로커에게 판매하거나 공유하지 않습니다.',
         ],
       },
       {
@@ -502,7 +502,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
       {
         heading: '7. Cookie, 분석 및 추적',
         paragraphs: [
-          'Cookie를 사용하지 않으며 분석, 광고, 행태 추적 기술도 일절 사용하지 않습니다. 동의할 대상이 없으므로 동의 배너도 표시하지 않습니다.',
+          'Cookie를 사용하지 않으며 분석, 행태 추적 기술도 일절 사용하지 않습니다. 동의할 대상이 없으므로 동의 배너도 표시하지 않습니다.',
         ],
       },
       {
@@ -555,9 +555,9 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
         bullets: [
           'Nous ne collectons, ne stockons ni ne transmettons vos vidéos, vos images ou les images extraites.',
           'Nous ne demandons ni compte, ni adresse e-mail, ni aucune inscription.',
-          "Nous n'utilisons ni outil d'analyse, ni pixel de suivi, ni identifiant publicitaire, ni empreinte numérique.",
+          "Nous n'utilisons ni outil d'analyse, ni pixel de suivi, ni empreinte numérique.",
           'Nous ne déposons aucun cookie.',
-          "Nous ne vendons ni ne partageons de données personnelles avec des courtiers en données ou des annonceurs.",
+          "Nous ne vendons ni ne partageons de données personnelles avec des courtiers en données.",
         ],
       },
       {
@@ -602,7 +602,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
       {
         heading: '7. Cookies, analyse et suivi',
         paragraphs: [
-          "Nous n'utilisons pas de cookies et n'exécutons aucune technologie d'analyse, de publicité ou de suivi comportemental. Il n'y a pas de bandeau de consentement, car il n'y a rien à consentir.",
+          "Nous n'utilisons pas de cookies et n'exécutons aucune technologie d'analyse ou de suivi comportemental. Il n'y a pas de bandeau de consentement, car il n'y a rien à consentir.",
         ],
       },
       {
@@ -655,9 +655,9 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
         bullets: [
           'Wir erheben, speichern und übertragen weder Ihre Videos noch Bilder oder extrahierte Frames.',
           'Wir verlangen kein Konto, keine E-Mail-Adresse und keine Registrierung.',
-          'Wir verwenden keine Analyse-Tools, Tracking-Pixel, Werbe-IDs oder Geräte-Fingerprinting.',
+          'Wir verwenden keine Analyse-Tools, Tracking-Pixel oder Geräte-Fingerprinting.',
           'Wir setzen keine Cookies.',
-          'Wir verkaufen oder teilen keine personenbezogenen Daten mit Datenhändlern oder Werbetreibenden.',
+          'Wir verkaufen oder teilen keine personenbezogenen Daten mit Datenhändlern.',
         ],
       },
       {
@@ -702,7 +702,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
       {
         heading: '7. Cookies, Analyse und Tracking',
         paragraphs: [
-          'Wir verwenden keine Cookies und setzen keinerlei Analyse-, Werbe- oder Verhaltens-Tracking-Technologie ein. Es gibt kein Consent-Banner, weil es nichts einzuwilligen gibt.',
+          'Wir verwenden keine Cookies und setzen keinerlei Analyse- oder Verhaltens-Tracking-Technologie ein. Es gibt kein Consent-Banner, weil es nichts einzuwilligen gibt.',
         ],
       },
       {
@@ -755,9 +755,9 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
         bullets: [
           'No recopilamos, almacenamos ni transmitimos tus vídeos, imágenes o fotogramas extraídos.',
           'No requerimos cuenta, correo electrónico ni ningún tipo de registro.',
-          'No usamos analítica, píxeles de seguimiento, identificadores publicitarios ni huellas de dispositivo.',
+          'No usamos analítica, píxeles de seguimiento ni huellas de dispositivo.',
           'No instalamos cookies.',
-          'No vendemos ni compartimos datos personales con intermediarios de datos ni anunciantes.',
+          'No vendemos ni compartimos datos personales con intermediarios de datos.',
         ],
       },
       {
@@ -802,7 +802,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
       {
         heading: '7. Cookies, analítica y seguimiento',
         paragraphs: [
-          'No usamos cookies ni ejecutamos ninguna tecnología de analítica, publicidad o seguimiento conductual. No hay banner de consentimiento porque no hay nada que consentir.',
+          'No usamos cookies ni ejecutamos ninguna tecnología de analítica o seguimiento conductual. No hay banner de consentimiento porque no hay nada que consentir.',
         ],
       },
       {
@@ -855,9 +855,9 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
         bullets: [
           'Não coletamos, armazenamos nem transmitimos seus vídeos, imagens ou quadros extraídos.',
           'Não exigimos conta, e-mail ou qualquer tipo de cadastro.',
-          'Não usamos análise, pixels de rastreamento, identificadores de publicidade ou impressão digital de dispositivo.',
+          'Não usamos análise, pixels de rastreamento ou impressão digital de dispositivo.',
           'Não definimos cookies.',
-          'Não vendemos nem compartilhamos dados pessoais com corretores de dados ou anunciantes.',
+          'Não vendemos nem compartilhamos dados pessoais com corretores de dados.',
         ],
       },
       {
@@ -902,7 +902,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
       {
         heading: '7. Cookies, análise e rastreamento',
         paragraphs: [
-          'Não usamos cookies e não executamos nenhuma tecnologia de análise, publicidade ou rastreamento comportamental. Não há banner de consentimento porque não há nada a consentir.',
+          'Não usamos cookies e não executamos nenhuma tecnologia de análise ou rastreamento comportamental. Não há banner de consentimento porque não há nada a consentir.',
         ],
       },
       {
@@ -955,9 +955,9 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
         bullets: [
           'Non raccogliamo, memorizziamo né trasmettiamo i tuoi video, le immagini o i fotogrammi estratti.',
           'Non richiediamo account, indirizzo e-mail o alcuna forma di registrazione.',
-          "Non utilizziamo analisi, pixel di tracciamento, identificatori pubblicitari o fingerprinting del dispositivo.",
+          "Non utilizziamo analisi, pixel di tracciamento o fingerprinting del dispositivo.",
           'Non impostiamo cookie.',
-          'Non vendiamo né condividiamo dati personali con intermediari di dati o inserzionisti.',
+          'Non vendiamo né condividiamo dati personali con intermediari di dati.',
         ],
       },
       {
@@ -1002,7 +1002,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
       {
         heading: '7. Cookie, analisi e tracciamento',
         paragraphs: [
-          'Non utilizziamo cookie e non eseguiamo alcuna tecnologia di analisi, pubblicità o tracciamento comportamentale. Non c’è un banner di consenso perché non c’è nulla a cui acconsentire.',
+          'Non utilizziamo cookie e non eseguiamo alcuna tecnologia di analisi o tracciamento comportamentale. Non c’è un banner di consenso perché non c’è nulla a cui acconsentire.',
         ],
       },
       {

@@ -1,4 +1,4 @@
 {
   "_comment": "隐私政策的唯一日期数据源。前端（src/data/privacyPolicy.ts）与构建预渲染脚本（scripts/prerender.mjs）都从这里读取，确保页面显示、JSON-LD dateModified、sitemap lastmod 三处永远一致。更新政策内容时只需改这里。",
-  "lastUpdated": "2026-09-10"
+  "lastUpdated": "2026-12-11"
 }

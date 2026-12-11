@@ -584,6 +584,17 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
             </div>
             <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
               <a
+                href="/video-to-images"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onNavigate('videoToImages');
+                }}
+                className="text-sm text-zinc-400 hover:text-amber-400 transition-colors"
+              >
+                Video to Images
+              </a>
+              <a
                 href="/about"
                 onClick={(e) => {
                   if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;

@@ -6,7 +6,7 @@
  * 这里提供路径 ↔ 路由状态的互转，配合 history API 让每个页面都有真实 URL。
  */
 
-export type PageType = 'landing' | 'app' | 'blog' | 'article' | 'privacy' | 'about';
+export type PageType = 'landing' | 'app' | 'blog' | 'article' | 'privacy' | 'about' | 'videoToImages';
 
 export interface Route {
   page: PageType;
@@ -46,6 +46,8 @@ export function parsePath(pathname: string): Route {
 
   if (clean === '/about') return { page: 'about' };
 
+  if (clean === '/video-to-images') return { page: 'videoToImages' };
+
   return { page: 'landing' };
 }
 
@@ -62,6 +64,8 @@ export function buildPath(page: PageType, slug?: string): string {
       return '/privacy';
     case 'about':
       return '/about';
+    case 'videoToImages':
+      return '/video-to-images';
     default:
       return '/';
   }
