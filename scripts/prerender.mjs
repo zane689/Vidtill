@@ -217,7 +217,7 @@ const routes = [
     pathname: '/privacy',
     title: 'Privacy Policy | Vidtill',
     description:
-      'Vidtill privacy policy: no uploads, local-only processing, no analytics and no cookies. Learn how we handle — and how we do not handle — your data.',
+      'Vidtill privacy policy: no uploads, local-only processing, no own analytics; ads on content pages may use third-party cookies. Learn how we handle — and how we do not handle — your data.',
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -240,7 +240,7 @@ const routes = [
     noscript: {
       heading: 'Vidtill Privacy Policy',
       body:
-        'Vidtill runs entirely in your browser. Your videos are never uploaded and never leave your device. We do not use analytics, we do not set cookies, and we do not collect or store your videos, images or extracted frames. The only data we keep is a few preferences in your browser localStorage, plus any feedback message you voluntarily send us.',
+        'Vidtill runs entirely in your browser. Your videos are never uploaded and never leave your device. We do not run our own analytics, and we do not collect or store your videos, images or extracted frames. Advertising on content pages may use third-party cookies set by Google AdSense. The only other data we keep is a few preferences in your browser localStorage, plus any feedback message you voluntarily send us.',
     },
   },
   {

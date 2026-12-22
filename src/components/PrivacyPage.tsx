@@ -25,8 +25,8 @@ export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
       path,
       title: `${doc.title} | Vidtill`,
       description: isZh
-        ? 'Vidtill 隐私政策：视频不上传、本地处理、无分析工具、无 Cookie。了解我们如何处理（以及不处理）你的数据。'
-        : 'Vidtill privacy policy: no uploads, local-only processing, no analytics and no cookies. Learn how we handle — and how we do not handle — your data.',
+        ? 'Vidtill 隐私政策：视频不上传、本地处理、无自有分析工具；内容页广告可能使用第三方 Cookie。了解我们如何处理（以及不处理）你的数据。'
+        : 'Vidtill privacy policy: no uploads, local-only processing, no own analytics; ads on content pages may use third-party cookies. Learn how we handle — and how we do not handle — your data.',
       jsonLd: [
         {
           '@context': 'https://schema.org',

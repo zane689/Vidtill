@@ -4,10 +4,10 @@
  * 本文档必须与代码实现保持一致，修改实现后请同步更新。当前事实基线：
  * - 无账号、无注册、无上传；视频通过 HTML5 video + Canvas 本地解码
  * - GIF / WebP 导出使用本地运行的 FFmpeg WebAssembly 模块
- * - 无任何分析、追踪脚本；不使用 Cookie
+ * - 无自有分析、追踪脚本；内容页通过 Google AdSense 展示广告，可能设置第三方 Cookie（见第 7 节）
  * - localStorage 仅 3 个键：vidtill-language / pwa-install-dismissed / vidtill-feedback-queue
  * - Service Worker 缓存应用文件以支持离线
- * - 第三方静态资源：Google Fonts、unpkg（FFmpeg core）、FormSubmit、Web3Forms
+ * - 第三方静态资源：Google Fonts、unpkg（FFmpeg core）、FormSubmit、Web3Forms、Google AdSense
  * - 反馈邮箱：tongboh@163.com
  *
  * 若上述任何一项发生变化，请更新本文件并在 privacyMeta.json 中修订日期。
@@ -43,7 +43,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
     title: 'Privacy Policy',
     lastUpdatedLabel: 'Last updated',
     intro:
-      'Vidtill is built privacy-first. Your videos never leave your device, we run no analytics, and we set no cookies. This page explains exactly what that means.',
+      'Vidtill is built privacy-first. Your videos never leave your device and we run no analytics of our own. Advertising on content pages may use third-party cookies. This page explains exactly what that means.',
     sections: [
       {
         heading: '1. Our privacy commitment',
@@ -57,7 +57,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
           'We do not collect, store or transmit your videos, images or extracted frames.',
           'We do not require an account, an email address or any kind of sign-up.',
           'We do not use analytics, tracking pixels or device fingerprinting.',
-          'We do not set cookies.',
+          'We do not set cookies for the video processing features. Advertising cookies are covered in section 7.',
           'We do not sell or share personal data with data brokers.',
         ],
       },
@@ -97,13 +97,17 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
           'unpkg (unpkg.com) — delivers the FFmpeg WebAssembly module, and only when you use the GIF or animated WebP export.',
           'FormSubmit (formsubmit.co) — relays feedback messages to our mailbox when you submit the feedback form.',
           'Web3Forms (api.web3forms.com) — an alternative feedback relay, used only if we have configured it.',
+          'Google AdSense (pagead2.googlesyndication.com, googleads.g.doubleclick.net) — serves advertisements on content pages and may set third-party cookies, subject to your consent choices.',
           'None of these services ever receive your video or your extracted frames.',
         ],
       },
       {
-        heading: '7. Cookies, analytics and tracking',
+        heading: '7. Advertising cookies and consent',
         paragraphs: [
-          'We do not use cookies and we do not run any analytics or behavioural tracking technology. There is no consent banner because there is nothing to consent to.',
+          'We use Google AdSense to display advertisements on content pages such as the home page and this blog. AdSense may use cookies and similar technologies to serve ads, measure their performance and, where you have allowed it, personalise advertising. These cookies are set by Google and other third-party advertising providers, not by the video processing features of Vidtill.',
+          'Your video files are never uploaded and are never used for advertising. Advertising cookies have no access to the frames you extract.',
+          'If you are in the EEA, the United Kingdom or another region with similar rules, we ask for your consent before setting advertising cookies. You can accept or reject them in the banner shown on your first visit, and you can change your decision at any time via the "Cookie settings" link in the footer. Rejecting advertising cookies does not affect your ability to use the frame extraction tool.',
+          'You can also opt out of personalised advertising through Google\'s Ad Settings page (https://www.google.com/settings/ads) or, for EEA visitors, through the industry opt-out at https://www.optoutofpersonalizedads.com/.',
         ],
       },
       {
@@ -143,7 +147,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
     title: '隐私政策',
     lastUpdatedLabel: '最后更新',
     intro:
-      'Vidtill 以隐私优先为设计原则。你的视频不会离开你的设备，我们不使用任何分析工具，也不设置任何 Cookie。本页说明这意味着什么。',
+      'Vidtill 以隐私优先为设计原则。你的视频不会离开你的设备，我们也不运行任何自有分析工具。内容页展示的广告可能使用第三方 Cookie。本页说明这意味着什么。',
     sections: [
       {
         heading: '一、我们的隐私承诺',
@@ -157,7 +161,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
           '我们不收集、不存储、不传输你的视频、图片或提取出的帧。',
           '我们不需要账号、邮箱或任何形式的注册。',
           '我们不使用统计分析、追踪像素或设备指纹。',
-          '我们不设置 Cookie。',
+          '我们不为视频处理功能设置 Cookie。广告 Cookie 见第七节。',
           '我们不向数据中间商出售或共享个人信息。',
         ],
       },
@@ -197,13 +201,17 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
           'unpkg（unpkg.com）—— 提供 FFmpeg WebAssembly 模块，仅在你使用 GIF 或动态 WebP 导出时加载。',
           'FormSubmit（formsubmit.co）—— 在你提交反馈表单时，将反馈转发到我们的邮箱。',
           'Web3Forms（api.web3forms.com）—— 备用的反馈转发通道，仅在我们配置后使用。',
+          'Google AdSense（pagead2.googlesyndication.com、googleads.g.doubleclick.net）—— 在内容页展示广告，并可能根据你的同意选择设置第三方 Cookie。',
           '以上任何服务都不会收到你的视频或提取出的帧。',
         ],
       },
       {
-        heading: '七、Cookie、分析与追踪',
+        heading: '七、广告 Cookie 与同意',
         paragraphs: [
-          '我们不使用 Cookie，也不运行任何统计分析或行为追踪技术。本站没有同意弹窗，因为没有什么需要你同意的。',
+          '我们在首页和博客等内容页使用 Google AdSense 展示广告。AdSense 可能使用 Cookie 或类似技术来投放广告、衡量效果，并在你允许的情况下个性化广告。这些 Cookie 由 Google 及其他第三方广告服务商设置，与 Vidtill 的视频处理功能无关。',
+          '你的视频文件不会被上传，也不会用于广告用途。广告 Cookie 无法访问你提取的任何画面。',
+          '如果你位于欧洲经济区、英国或类似管辖区，我们会在设置广告 Cookie 前征求你的同意。你可以在首次访问时显示的横幅中选择接受或拒绝，也可以随时通过页脚的「Cookie 设置」链接修改决定。拒绝广告 Cookie 不影响你使用抽帧工具。',
+          '你也可以通过 Google 的广告设置页面（https://www.google.com/settings/ads）选择退出个性化广告。',
         ],
       },
       {
@@ -243,7 +251,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
     title: '隱私政策',
     lastUpdatedLabel: '最後更新',
     intro:
-      'Vidtill 以隱私優先為設計原則。你的影片不會離開你的裝置，我們不使用任何分析工具，也不設定任何 Cookie。本頁說明這代表什麼。',
+      'Vidtill 以隱私優先為設計原則。你的影片不會離開你的裝置，我們也不執行任何自有分析工具。內容頁展示的廣告可能使用第三方 Cookie。本頁說明這代表什麼。',
     sections: [
       {
         heading: '一、我們的隱私承諾',
@@ -257,7 +265,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
           '我們不蒐集、不儲存、不傳輸你的影片、圖片或擷取出的影格。',
           '我們不需要帳號、信箱或任何形式的註冊。',
           '我們不使用統計分析、追蹤像素或裝置指紋。',
-          '我們不設定 Cookie。',
+          '我們不為影片處理功能設定 Cookie。廣告 Cookie 見第七節。',
           '我們不向資料仲介出售或共享個人資訊。',
         ],
       },
@@ -297,13 +305,17 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
           'unpkg（unpkg.com）—— 提供 FFmpeg WebAssembly 模組，僅在你使用 GIF 或動態 WebP 匯出時載入。',
           'FormSubmit（formsubmit.co）—— 在你提交回饋表單時，將回饋轉送到我們的信箱。',
           'Web3Forms（api.web3forms.com）—— 備用的回饋轉送通道，僅在我們設定後使用。',
+          'Google AdSense（pagead2.googlesyndication.com、googleads.g.doubleclick.net）—— 在內容頁展示廣告，並可能根據你的同意選擇設定第三方 Cookie。',
           '以上任何服務都不會收到你的影片或擷取出的影格。',
         ],
       },
       {
-        heading: '七、Cookie、分析與追蹤',
+        heading: '七、廣告 Cookie 與同意',
         paragraphs: [
-          '我們不使用 Cookie，也不執行任何統計分析或行為追蹤技術。本站沒有同意彈窗，因為沒有什麼需要你同意的。',
+          '我們在首頁和部落格等內容頁使用 Google AdSense 展示廣告。AdSense 可能使用 Cookie 或類似技術來投放廣告、衡量成效，並在你允許的情況下個人化廣告。這些 Cookie 由 Google 及其他第三方廣告服務商設定，與 Vidtill 的影片處理功能無關。',
+          '你的影片檔案不會被上傳，也不會用於廣告用途。廣告 Cookie 無法存取你擷取的任何畫面。',
+          '如果你位於歐洲經濟區、英國或類似管轄區，我們會在設定廣告 Cookie 前徵求你的同意。你可以在首次造訪時顯示的橫幅中選擇接受或拒絕，也可以隨時透過頁尾的「Cookie 設定」連結修改決定。拒絕廣告 Cookie 不影響你使用抽幀工具。',
+          '你也可以透過 Google 的廣告設定頁面（https://www.google.com/settings/ads）選擇退出個人化廣告。',
         ],
       },
       {
@@ -342,7 +354,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
     title: 'プライバシーポリシー',
     lastUpdatedLabel: '最終更新',
     intro:
-      'Vidtill はプライバシーを最優先に設計されています。動画がデバイスの外に出ることはなく、解析ツールも Cookie も使用しません。本ページではその内容を詳しく説明します。',
+      'Vidtill はプライバシーを最優先に設計されています。動画がデバイスの外に出ることはなく、当社自身の解析ツールも使用しません。コンテンツページの広告では、第三者による Cookie が使用される場合があります。本ページではその内容を詳しく説明します。',
     sections: [
       {
         heading: '1. 私たちのプライバシーへの約束',
@@ -356,7 +368,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
           '動画、画像、抽出したフレームを収集・保存・送信しません。',
           'アカウント、メールアドレス、その他いかなる登録も必要ありません。',
           'アクセス解析、トラッキングピクセル、デバイスフィンガープリントを使用しません。',
-          'Cookie を設定しません。',
+          '動画処理機能のために Cookie を設定することはありません。広告 Cookie については第 7 節を参照してください。',
           '個人データをデータブローカーに販売・共有しません。',
         ],
       },
@@ -396,13 +408,17 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
           'unpkg（unpkg.com）— FFmpeg の WebAssembly モジュールを配信。GIF またはアニメーション WebP の書き出し時のみ。',
           'FormSubmit（formsubmit.co）— フィードバック送信時に、内容を私たちのメールボックスへ中継。',
           'Web3Forms（api.web3forms.com）— 代替の中継サービス。私たちが設定した場合のみ使用。',
+          'Google AdSense（pagead2.googlesyndication.com、googleads.g.doubleclick.net）— コンテンツページで広告を配信し、同意状況に応じて第三者 Cookie を設定する場合があります。',
           'これらのサービスのいずれも、動画や抽出したフレームを受け取ることはありません。',
         ],
       },
       {
-        heading: '7. Cookie・解析・トラッキング',
+        heading: '7. 広告 Cookie と同意',
         paragraphs: [
-          'Cookie を使用せず、アクセス解析・行動追跡の技術も一切使用しません。同意いただく対象がないため、同意バナーも表示しません。',
+          'ホームページやブログなどのコンテンツページでは、Google AdSense を使用して広告を表示します。AdSense は広告の配信や効果測定、および許可を得た場合のパーソナライズために Cookie や類似技術を使用する場合があります。これらの Cookie は Google およびその他の第三者広告プロバイダーによって設定され、Vidtill の動画処理機能とは無関係です。',
+          '動画ファイルがアップロードされることはなく、広告目的で使用されることもありません。広告 Cookie が抽出したフレームにアクセスすることはできません。',
+          'EEA、英国、または同様の規則のある地域にいる場合、広告 Cookie を設定する前に同意を求めます。初回訪問時に表示されるバナーで受諾または拒否を選択でき、フッターの「Cookie 設定」リンクからいつでも変更できます。広告 Cookie を拒否してもフレーム抽出ツールは利用できます。',
+          'パーソナライズ広告をオプトアウトするには、Google の広告設定ページ（https://www.google.com/settings/ads）をご利用ください。',
         ],
       },
       {
@@ -442,7 +458,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
     title: '개인정보 처리방침',
     lastUpdatedLabel: '최종 수정',
     intro:
-      'Vidtill은 개인정보 보호를 최우선으로 설계되었습니다. 동영상은 기기를 떠나지 않으며, 분석 도구도 Cookie도 사용하지 않습니다. 이 페이지에서 그 의미를 자세히 설명합니다.',
+      'Vidtill은 개인정보 보호를 최우선으로 설계되었습니다. 동영상은 기기를 떠나지 않으며, 자체 분석 도구도 사용하지 않습니다. 콘텐츠 페이지의 광고에는 제3자 Cookie가 사용될 수 있습니다. 이 페이지에서 그 의미를 자세히 설명합니다.',
     sections: [
       {
         heading: '1. 개인정보 보호 원칙',
@@ -456,7 +472,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
           '동영상, 이미지, 추출된 프레임을 수집·저장·전송하지 않습니다.',
           '계정, 이메일 주소 또는 어떤 형태의 가입도 요구하지 않습니다.',
           '분석 도구, 추적 픽셀, 기기 지문을 사용하지 않습니다.',
-          'Cookie를 설정하지 않습니다.',
+          '동영상 처리 기능을 위해 Cookie를 설정하지 않습니다. 광고 Cookie는 제7절을 참고해 주세요.',
           '개인정보를 데이터 브로커에게 판매하거나 공유하지 않습니다.',
         ],
       },
@@ -496,13 +512,17 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
           'unpkg(unpkg.com) — FFmpeg WebAssembly 모듈 제공. GIF 또는 애니메이션 WebP 내보내기 시에만 사용됩니다.',
           'FormSubmit(formsubmit.co) — 피드백 양식 제출 시 내용을 저희 메일함으로 중계.',
           'Web3Forms(api.web3forms.com) — 대체 중계 서비스로, 저희가 설정한 경우에만 사용됩니다.',
+          'Google AdSense(pagead2.googlesyndication.com, googleads.g.doubleclick.net) — 콘텐츠 페이지에 광고를 게재하며 동의 선택에 따라 제3자 Cookie를 설정할 수 있습니다.',
           '어떤 서비스도 동영상이나 추출된 프레임을 받지 않습니다.',
         ],
       },
       {
-        heading: '7. Cookie, 분석 및 추적',
+        heading: '7. 광고 쿠키 및 동의',
         paragraphs: [
-          'Cookie를 사용하지 않으며 분석, 행태 추적 기술도 일절 사용하지 않습니다. 동의할 대상이 없으므로 동의 배너도 표시하지 않습니다.',
+          '홈페이지와 블로그 등 콘텐츠 페이지에서는 Google AdSense로 광고를 표시합니다. AdSense는 광고 게재, 성과 측정, 그리고 사용자가 허용한 경우 맞춤형 광고를 위해 쿠키나 유사 기술을 사용할 수 있습니다. 이러한 쿠키는 Google 및 기타 제3자 광고 제공업체가 설정하며 Vidtill의 동영상 처리 기능과는 무관합니다.',
+          '동영상 파일은 업로드되지 않으며 광고 목적으로 사용되지도 않습니다. 광고 쿠키는 추출한 프레임에 접근할 수 없습니다.',
+          'EEA, 영국 또는 유사한 규정이 있는 지역에 있다면 광고 쿠키를 설정하기 전에 동의를 요청합니다. 첫 방문 시 표시되는 배너에서 수락 또는 거부를 선택할 수 있으며, 푸터의 "쿠키 설정" 링크를 통해 언제든지 변경할 수 있습니다. 광고 쿠키를 거부해도 프레임 추출 도구는 정상적으로 사용할 수 있습니다.',
+          '맞춤형 광고를 원하지 않으면 Google 광고 설정 페이지(https://www.google.com/settings/ads)에서 opt-out 할 수 있습니다.',
         ],
       },
       {
@@ -542,7 +562,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
     title: 'Politique de confidentialité',
     lastUpdatedLabel: 'Dernière mise à jour',
     intro:
-      "Vidtill est conçu selon le principe de confidentialité d'abord. Vos vidéos ne quittent jamais votre appareil, nous n'utilisons aucun outil d'analyse et nous ne déposons aucun cookie. Cette page explique précisément ce que cela signifie.",
+      "Vidtill est conçu selon le principe de confidentialité d'abord. Vos vidéos ne quittent jamais votre appareil et nous n'utilisons aucun outil d'analyse propre. Les publicités affichées sur les pages de contenu peuvent utiliser des cookies tiers. Cette page explique précisément ce que cela signifie.",
     sections: [
       {
         heading: '1. Notre engagement',
@@ -556,7 +576,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
           'Nous ne collectons, ne stockons ni ne transmettons vos vidéos, vos images ou les images extraites.',
           'Nous ne demandons ni compte, ni adresse e-mail, ni aucune inscription.',
           "Nous n'utilisons ni outil d'analyse, ni pixel de suivi, ni empreinte numérique.",
-          'Nous ne déposons aucun cookie.',
+          'Nous ne déposons aucun cookie pour les fonctions de traitement vidéo. Les cookies publicitaires sont décrits à la section 7.',
           "Nous ne vendons ni ne partageons de données personnelles avec des courtiers en données.",
         ],
       },
@@ -596,13 +616,17 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
           "unpkg (unpkg.com) — fournit le module FFmpeg WebAssembly, uniquement lorsque vous utilisez l'export GIF ou WebP animé.",
           'FormSubmit (formsubmit.co) — relaie les retours vers notre boîte mail lorsque vous envoyez le formulaire.',
           "Web3Forms (api.web3forms.com) — un relais de secours, utilisé uniquement si nous l'avons configuré.",
+          'Google AdSense (pagead2.googlesyndication.com, googleads.g.doubleclick.net) — diffuse des publicités sur les pages de contenu et peut déposer des cookies tiers, sous réserve de vos choix de consentement.',
           'Aucun de ces services ne reçoit votre vidéo ni les images extraites.',
         ],
       },
       {
-        heading: '7. Cookies, analyse et suivi',
+        heading: '7. Cookies publicitaires et consentement',
         paragraphs: [
-          "Nous n'utilisons pas de cookies et n'exécutons aucune technologie d'analyse ou de suivi comportemental. Il n'y a pas de bandeau de consentement, car il n'y a rien à consentir.",
+          'Nous utilisons Google AdSense pour afficher des publicités sur les pages de contenu, comme l\'accueil et ce blog. AdSense peut utiliser des cookies ou des technologies similaires pour diffuser des annonces, en mesurer la performance et, si vous l\'avez autorisé, personnaliser la publicité. Ces cookies sont déposés par Google et d\'autres fournisseurs publicitaires tiers ; ils sont sans rapport avec les fonctions de traitement vidéo de Vidtill.',
+          'Vos fichiers vidéo ne sont jamais téléchargés ni utilisés à des fins publicitaires. Les cookies publicitaires n\'ont aucun accès aux images que vous extrayez.',
+          'Si vous êtes dans l\'EEE, au Royaume-Uni ou dans une région à réglementation similaire, nous demandons votre consentement avant de déposer des cookies publicitaires. Vous pouvez les accepter ou les refuser dans la bannière affichée à votre première visite, et modifier votre choix à tout moment via le lien « Paramètres des cookies » en bas de page. Refuser les cookies publicitaires n\'empêche pas l\'utilisation de l\'outil d\'extraction.',
+          'Vous pouvez également vous désabonner de la publicité personnalisée sur la page des paramètres publicitaires de Google (https://www.google.com/settings/ads).',
         ],
       },
       {
@@ -642,7 +666,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
     title: 'Datenschutzerklärung',
     lastUpdatedLabel: 'Zuletzt aktualisiert',
     intro:
-      'Vidtill ist datenschutzfreundlich gebaut. Ihre Videos verlassen Ihr Gerät nie, wir setzen keine Analyse-Tools ein und verwenden keine Cookies. Diese Seite erklärt genau, was das bedeutet.',
+      'Vidtill ist datenschutzfreundlich gebaut. Ihre Videos verlassen Ihr Gerät nie und wir setzen keine eigenen Analyse-Tools ein. Werbung auf Inhaltsseiten kann Cookies Dritter verwenden. Diese Seite erklärt genau, was das bedeutet.',
     sections: [
       {
         heading: '1. Unser Datenschutzversprechen',
@@ -656,7 +680,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
           'Wir erheben, speichern und übertragen weder Ihre Videos noch Bilder oder extrahierte Frames.',
           'Wir verlangen kein Konto, keine E-Mail-Adresse und keine Registrierung.',
           'Wir verwenden keine Analyse-Tools, Tracking-Pixel oder Geräte-Fingerprinting.',
-          'Wir setzen keine Cookies.',
+          'Wir setzen keine Cookies für die Videoverarbeitungsfunktionen. Werbe-Cookies werden in Abschnitt 7 beschrieben.',
           'Wir verkaufen oder teilen keine personenbezogenen Daten mit Datenhändlern.',
         ],
       },
@@ -696,13 +720,17 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
           'unpkg (unpkg.com) — liefert das FFmpeg-WebAssembly-Modul, und zwar nur beim Export als GIF oder animiertes WebP.',
           'FormSubmit (formsubmit.co) — leitet Feedback-Nachrichten an unser Postfach weiter, wenn Sie das Formular absenden.',
           'Web3Forms (api.web3forms.com) — ein alternativer Weiterleitungsdienst, der nur genutzt wird, wenn wir ihn konfiguriert haben.',
+          'Google AdSense (pagead2.googlesyndication.com, googleads.g.doubleclick.net) — zeigt Werbung auf Inhaltsseiten und kann vorbehaltlich Ihrer Einwilligung Cookies Dritter setzen.',
           'Keiner dieser Dienste erhält Ihr Video oder die extrahierten Frames.',
         ],
       },
       {
-        heading: '7. Cookies, Analyse und Tracking',
+        heading: '7. Werbe-Cookies und Einwilligung',
         paragraphs: [
-          'Wir verwenden keine Cookies und setzen keinerlei Analyse- oder Verhaltens-Tracking-Technologie ein. Es gibt kein Consent-Banner, weil es nichts einzuwilligen gibt.',
+          'Auf Inhaltsseiten wie der Startseite und diesem Blog verwenden wir Google AdSense, um Werbung anzuzeigen. AdSense kann Cookies oder ähnliche Technologien verwenden, um Anzeigen auszuliefern, deren Leistung zu messen und – sofern Sie zugestimmt haben – Werbung zu personalisieren. Diese Cookies werden von Google und anderen Werbeanbietern gesetzt und stehen in keinem Zusammenhang mit den Videoverarbeitungsfunktionen von Vidtill.',
+          'Ihre Videodateien werden niemals hochgeladen und nicht für Werbezwecke verwendet. Werbe-Cookies haben keinen Zugriff auf die von Ihnen extrahierten Frames.',
+          'Wenn Sie sich im EWR, im Vereinigten Königreich oder in einer Region mit vergleichbaren Regeln befinden, holen wir vor dem Setzen von Werbe-Cookies Ihre Einwilligung ein. Sie können diese beim ersten Besuch im angezeigten Banner akzeptieren oder ablehnen und Ihre Entscheidung jederzeit über den Link „Cookie-Einstellungen“ im Fußbereich ändern. Die Ablehnung von Werbe-Cookies schränkt die Nutzung des Frame-Extraktors nicht ein.',
+          'Sie können personalisierte Werbung außerdem über die Google-Anzeigeneinstellungen (https://www.google.com/settings/ads) deaktivieren.',
         ],
       },
       {
@@ -742,7 +770,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
     title: 'Política de privacidad',
     lastUpdatedLabel: 'Última actualización',
     intro:
-      'Vidtill está diseñado con la privacidad como prioridad. Tus vídeos nunca salen de tu dispositivo, no usamos herramientas de analítica y no instalamos cookies. Esta página explica exactamente qué significa eso.',
+      'Vidtill está diseñado con la privacidad como prioridad. Tus vídeos nunca salen de tu dispositivo y no usamos herramientas de analítica propias. Los anuncios en las páginas de contenido pueden utilizar cookies de terceros. Esta página explica exactamente qué significa eso.',
     sections: [
       {
         heading: '1. Nuestro compromiso con la privacidad',
@@ -756,7 +784,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
           'No recopilamos, almacenamos ni transmitimos tus vídeos, imágenes o fotogramas extraídos.',
           'No requerimos cuenta, correo electrónico ni ningún tipo de registro.',
           'No usamos analítica, píxeles de seguimiento ni huellas de dispositivo.',
-          'No instalamos cookies.',
+          'No instalamos cookies para las funciones de procesamiento de vídeo. Las cookies publicitarias se describen en la sección 7.',
           'No vendemos ni compartimos datos personales con intermediarios de datos.',
         ],
       },
@@ -796,13 +824,17 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
           'unpkg (unpkg.com) — entrega el módulo FFmpeg WebAssembly, y solo cuando usas la exportación a GIF o WebP animado.',
           'FormSubmit (formsubmit.co) — retransmite los comentarios a nuestro buzón cuando envías el formulario.',
           'Web3Forms (api.web3forms.com) — un canal alternativo de retransmisión, usado solo si lo hemos configurado.',
+          'Google AdSense (pagead2.googlesyndication.com, googleads.g.doubleclick.net) — muestra anuncios en las páginas de contenido y puede instalar cookies de terceros según tus decisiones de consentimiento.',
           'Ninguno de estos servicios recibe tu vídeo ni los fotogramas extraídos.',
         ],
       },
       {
-        heading: '7. Cookies, analítica y seguimiento',
+        heading: '7. Cookies publicitarias y consentimiento',
         paragraphs: [
-          'No usamos cookies ni ejecutamos ninguna tecnología de analítica o seguimiento conductual. No hay banner de consentimiento porque no hay nada que consentir.',
+          'Utilizamos Google AdSense para mostrar anuncios en páginas de contenido como la página de inicio y este blog. AdSense puede utilizar cookies o tecnologías similares para publicar anuncios, medir su rendimiento y, si usted lo ha permitido, personalizar la publicidad. Estas cookies las establecen Google y otros proveedores publicitarios terceros, y no están relacionadas con las funciones de procesamiento de vídeo de Vidtill.',
+          'Sus archivos de vídeo nunca se suben ni se utilizan con fines publicitarios. Las cookies publicitarias no tienen acceso a los fotogramas que extraiga.',
+          'Si se encuentra en el EEE, el Reino Unido u otra región con normas similares, le pedimos su consentimiento antes de establecer cookies publicitarias. Puede aceptarlas o rechazarlas en el banner que aparece en su primera visita y cambiar su decisión en cualquier momento mediante el enlace «Configuración de cookies» en el pie de página. Rechazar las cookies publicitarias no afecta al uso de la herramienta de extracción.',
+          'También puede optar por no recibir publicidad personalizada en la página de configuración de anuncios de Google (https://www.google.com/settings/ads).',
         ],
       },
       {
@@ -842,7 +874,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
     title: 'Política de Privacidade',
     lastUpdatedLabel: 'Última atualização',
     intro:
-      'O Vidtill foi construído com a privacidade em primeiro lugar. Seus vídeos nunca saem do seu dispositivo, não usamos ferramentas de análise e não definimos cookies. Esta página explica exatamente o que isso significa.',
+      'O Vidtill foi construído com a privacidade em primeiro lugar. Seus vídeos nunca saem do seu dispositivo e não usamos ferramentas de análise próprias. Os anúncios nas páginas de conteúdo podem usar cookies de terceiros. Esta página explica exatamente o que isso significa.',
     sections: [
       {
         heading: '1. Nosso compromisso com a privacidade',
@@ -856,7 +888,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
           'Não coletamos, armazenamos nem transmitimos seus vídeos, imagens ou quadros extraídos.',
           'Não exigimos conta, e-mail ou qualquer tipo de cadastro.',
           'Não usamos análise, pixels de rastreamento ou impressão digital de dispositivo.',
-          'Não definimos cookies.',
+          'Não definimos cookies para os recursos de processamento de vídeo. Os cookies de publicidade são descritos na seção 7.',
           'Não vendemos nem compartilhamos dados pessoais com corretores de dados.',
         ],
       },
@@ -896,13 +928,17 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
           'unpkg (unpkg.com) — entrega o módulo FFmpeg WebAssembly, e somente quando você usa a exportação em GIF ou WebP animado.',
           'FormSubmit (formsubmit.co) — retransmite o feedback para a nossa caixa de entrada quando você envia o formulário.',
           'Web3Forms (api.web3forms.com) — um canal alternativo de retransmissão, usado apenas se o tivermos configurado.',
+          'Google AdSense (pagead2.googlesyndication.com, googleads.g.doubleclick.net) — exibe anúncios em páginas de conteúdo e pode definir cookies de terceiros, conforme suas escolhas de consentimento.',
           'Nenhum desses serviços recebe seu vídeo ou os quadros extraídos.',
         ],
       },
       {
-        heading: '7. Cookies, análise e rastreamento',
+        heading: '7. Cookies de publicidade e consentimento',
         paragraphs: [
-          'Não usamos cookies e não executamos nenhuma tecnologia de análise ou rastreamento comportamental. Não há banner de consentimento porque não há nada a consentir.',
+          'Usamos o Google AdSense para exibir anúncios em páginas de conteúdo, como a página inicial e este blog. O AdSense pode usar cookies ou tecnologias semelhantes para veicular anúncios, medir o desempenho e, se você tiver permitido, personalizar a publicidade. Esses cookies são definidos pelo Google e por outros provedores de publicidade terceirizados e não têm relação com os recursos de processamento de vídeo do Vidtill.',
+          'Seus arquivos de vídeo nunca são enviados nem usados para fins publicitários. Os cookies de publicidade não têm acesso aos quadros que você extrai.',
+          'Se você estiver no EEE, no Reino Unido ou em outra região com regras semelhantes, pedimos seu consentimento antes de definir cookies de publicidade. Você pode aceitá-los ou rejeitá-los no banner exibido na primeira visita e alterar sua decisão a qualquer momento pelo link "Configurações de cookies" no rodapé. Rejeitar os cookies de publicidade não afeta o uso da ferramenta de extração de quadros.',
+          'Você também pode optar por não receber publicidade personalizada na página de configurações de anúncios do Google (https://www.google.com/settings/ads).',
         ],
       },
       {
@@ -942,7 +978,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
     title: 'Informativa sulla privacy',
     lastUpdatedLabel: 'Ultimo aggiornamento',
     intro:
-      "Vidtill è progettato mettendo la privacy al primo posto. I tuoi video non lasciano mai il tuo dispositivo, non usiamo strumenti di analisi e non impostiamo cookie. Questa pagina spiega esattamente cosa significa.",
+      "Vidtill è progettato mettendo la privacy al primo posto. I tuoi video non lasciano mai il tuo dispositivo e non usiamo strumenti di analisi propri. Gli annunci nelle pagine di contenuto possono utilizzare cookie di terze parti. Questa pagina spiega esattamente cosa significa.",
     sections: [
       {
         heading: '1. Il nostro impegno per la privacy',
@@ -956,7 +992,7 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
           'Non raccogliamo, memorizziamo né trasmettiamo i tuoi video, le immagini o i fotogrammi estratti.',
           'Non richiediamo account, indirizzo e-mail o alcuna forma di registrazione.',
           "Non utilizziamo analisi, pixel di tracciamento o fingerprinting del dispositivo.",
-          'Non impostiamo cookie.',
+          'Non impostiamo cookie per le funzioni di elaborazione video. I cookie pubblicitari sono descritti nella sezione 7.',
           'Non vendiamo né condividiamo dati personali con intermediari di dati.',
         ],
       },
@@ -996,13 +1032,17 @@ export const privacyPolicy: Record<string, PolicyDoc> = {
           "unpkg (unpkg.com) — fornisce il modulo FFmpeg WebAssembly, e solo quando usi l'esportazione in GIF o WebP animato.",
           'FormSubmit (formsubmit.co) — inoltra i feedback alla nostra casella quando invii il modulo.',
           "Web3Forms (api.web3forms.com) — un canale di inoltro alternativo, usato solo se lo abbiamo configurato.",
+          'Google AdSense (pagead2.googlesyndication.com, googleads.g.doubleclick.net) — mostra annunci nelle pagine di contenuto e può impostare cookie di terze parti in base alle tue scelte di consenso.',
           'Nessuno di questi servizi riceve il tuo video o i fotogrammi estratti.',
         ],
       },
       {
-        heading: '7. Cookie, analisi e tracciamento',
+        heading: '7. Cookie pubblicitari e consenso',
         paragraphs: [
-          'Non utilizziamo cookie e non eseguiamo alcuna tecnologia di analisi o tracciamento comportamentale. Non c’è un banner di consenso perché non c’è nulla a cui acconsentire.',
+          'Utilizziamo Google AdSense per mostrare annunci nelle pagine di contenuto, come la home page e questo blog. AdSense può utilizzare cookie o tecnologie simili per pubblicare annunci, misurarne le prestazioni e, se lo hai consentito, personalizzare la pubblicità. Questi cookie vengono impostati da Google e da altri fornitori pubblicitari terzi e non sono collegati alle funzioni di elaborazione video di Vidtill.',
+          'I tuoi file video non vengono mai caricati né utilizzati a scopi pubblicitari. I cookie pubblicitari non hanno accesso ai fotogrammi che estrai.',
+          'Se ti trovi nell\'EEE, nel Regno Unito o in una regione con regole simili, chiediamo il tuo consenso prima di impostare i cookie pubblicitari. Puoi accettarli o rifiutarli nel banner mostrato alla prima visita e modificare la decisione in qualsiasi momento tramite il link "Impostazioni cookie" nel footer. Rifiutare i cookie pubblicitari non impedisce l\'uso dello strumento di estrazione dei fotogrammi.',
+          'Puoi anche disattivare la pubblicità personalizzata nella pagina delle impostazioni degli annunci di Google (https://www.google.com/settings/ads).',
         ],
       },
       {
