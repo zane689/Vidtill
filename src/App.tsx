@@ -15,7 +15,7 @@ import { generateCinematicLongImage } from './utils/longImageGenerator';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { yieldToMain } from './hooks/useINPOptimization';
-import { getCurrentRoute, pushRoute, type PageType } from './utils/router';
+import { getCurrentRoute, navigateTo, isDocumentIsolated, type PageType } from './utils/router';
 
 // 懒加载非关键组件
 const PWAInstallPrompt = lazy(() => import('./components/PWAInstallPrompt').then(m => ({ default: m.PWAInstallPrompt })));
@@ -408,22 +408,29 @@ function AppContent() {
   }, [videoUrl]);
 
   // Handle navigation between pages
+  // 跨越 /app 隔离边界时整页跳转（重新请求 HTML 以切换 COOP/COEP 响应头），
+  // 否则走 SPA pushState。返回 true 表示浏览器已开始整页导航，无需再更新本地状态。
   const handleNavigate = useCallback((page: string, articleSlug?: string) => {
     const nextPage = page as PageType;
+    if (navigateTo(nextPage, articleSlug)) return;
     setCurrentPage(nextPage);
     if (articleSlug) {
       setCurrentArticleSlug(articleSlug);
     }
     if (nextPage === 'app') setShowApp(true);
-    // 同步真实 URL，使页面可分享、可被爬虫抓取
-    pushRoute(nextPage, articleSlug);
     window.scrollTo(0, 0);
   }, []);
 
   // 支持浏览器前进/后退
+  // popstate 不会重新请求 HTML；若目标页与当前文档的隔离状态不一致，
+  // 必须整页 reload 才能拿到正确的响应头（否则广告被 COEP 拦截或 FFmpeg 无 SAB）。
   useEffect(() => {
     const onPopState = () => {
       const route = getCurrentRoute();
+      if ((route.page === 'app') !== isDocumentIsolated()) {
+        window.location.reload();
+        return;
+      }
       setCurrentPage(route.page);
       setCurrentArticleSlug(route.slug ?? '');
       if (route.page === 'app') setShowApp(true);
@@ -435,9 +442,9 @@ function AppContent() {
 
   // Handle start from landing page
   const handleStart = useCallback(() => {
+    if (navigateTo('app')) return;
     setShowApp(true);
     setCurrentPage('app');
-    pushRoute('app');
     window.scrollTo(0, 0);
   }, []);
 

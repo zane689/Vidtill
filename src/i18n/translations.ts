@@ -155,6 +155,18 @@ export const translations = {
           title: '用于 AI 数据集和设计的帧提取',
           excerpt: '了解如何为 AI 训练数据集、设计项目和创意工作流程提取和准备视频帧。专业技巧大公开。',
         },
+        'how-to-convert-video-to-gif': {
+          title: '如何将视频转换为 GIF（完整指南 2026）',
+          excerpt: '把任意视频片段变成循环 GIF 的可靠方法：浏览器本地转换、FFmpeg 命令与桌面软件对比，附尺寸、帧率与体积优化技巧。',
+        },
+        'mp4-to-jpg-convert-video-frames-to-images': {
+          title: 'MP4 转 JPG：如何将视频帧转换为图片',
+          excerpt: '从视频中提取静态图片的完整方法：JPG、PNG、WebP 格式如何选择，浏览器、FFmpeg 与 VLC 三种转换方式，以及批量导出技巧。',
+        },
+        'how-to-create-a-video-storyboard': {
+          title: '如何从视频创建故事板',
+          excerpt: '把视频变成一整张分镜网格图：浏览器本地生成故事板与 FFmpeg tile 命令对比，附列数、时间戳和背景等可读性设置技巧。',
+        },
       },
     },
     seo: {
@@ -586,6 +598,18 @@ export const translations = {
         'frame-extraction-for-ai-datasets-design': {
           title: '用於 AI 數據集和設計的幀提取',
           excerpt: '了解如何為 AI 訓練數據集、設計項目和創意工作流程提取和準備視頻幀。專業技巧大公開。',
+        },
+        'how-to-convert-video-to-gif': {
+          title: '如何將視頻轉換為 GIF（完整指南 2026）',
+          excerpt: '把任意視頻片段變成循環 GIF 的可靠方法：瀏覽器本地轉換、FFmpeg 命令與桌面軟體對比，附尺寸、幀率與體積優化技巧。',
+        },
+        'mp4-to-jpg-convert-video-frames-to-images': {
+          title: 'MP4 轉 JPG：如何將視頻幀轉換為圖片',
+          excerpt: '從視頻中提取靜態圖片的完整方法：JPG、PNG、WebP 格式如何選擇，瀏覽器、FFmpeg 與 VLC 三種轉換方式，以及批量導出技巧。',
+        },
+        'how-to-create-a-video-storyboard': {
+          title: '如何從視頻創建故事板',
+          excerpt: '把視頻變成整張分鏡網格圖：瀏覽器本地生成故事板與 FFmpeg tile 命令對比，附列數、時間戳和背景等可讀性設置技巧。',
         },
       },
     },
@@ -1019,6 +1043,18 @@ export const translations = {
           title: 'Frame Extraction for AI Datasets & Design',
           excerpt: 'Learn how to extract and prepare video frames for AI training datasets, design projects, and creative workflows. Professional techniques revealed.',
         },
+        'how-to-convert-video-to-gif': {
+          title: 'How to Convert Video to GIF: The Complete Guide (2026)',
+          excerpt: 'Turn any video clip into a looping GIF. Compare browser-based conversion, FFmpeg, and desktop tools, with tips on size, frame rate, and quality.',
+        },
+        'mp4-to-jpg-convert-video-frames-to-images': {
+          title: 'MP4 to JPG: How to Convert Video Frames to Images',
+          excerpt: 'A complete guide to pulling still images from video: choose between JPG, PNG, and WebP, convert in your browser with FFmpeg or VLC, and export frames in bulk.',
+        },
+        'how-to-create-a-video-storyboard': {
+          title: 'How to Create a Video Storyboard from Any Video',
+          excerpt: 'Turn a video into a single grid of frames. Compare browser-generated storyboards with the FFmpeg tile filter, plus tips on columns, timestamps, and readable backgrounds.',
+        },
       },
     },
     seo: {
@@ -1430,6 +1466,18 @@ export const translations = {
         'frame-extraction-for-ai-datasets-design': {
           title: 'AIデータセットとデザインのフレーム抽出',
           excerpt: 'AIトレーニングデータセット、デザインプロジェクト、クリエイティブワークフロー向けに動画フレームを抽出して準備する方法を学びましょう。',
+        },
+        'how-to-convert-video-to-gif': {
+          title: '動画を GIF に変換する方法（完全ガイド 2026）',
+          excerpt: '任意の動画クリップをループする GIF にする確実な方法。ブラウザでのローカル変換、FFmpeg、デスクトップツールを比較し、サイズやフレームレートの最適化も解説。',
+        },
+        'mp4-to-jpg-convert-video-frames-to-images': {
+          title: 'MP4 を JPG に：動画フレームを画像に変換する方法',
+          excerpt: '動画から静止画を抽出する完全ガイド。JPG・PNG・WebP の選び方、ブラウザ・FFmpeg・VLC での変換、複数フレームの一括書き出しを解説。',
+        },
+        'how-to-create-a-video-storyboard': {
+          title: '動画からストーリーボードを作成する方法',
+          excerpt: '動画をフレームのグリッドにまとめる方法。ブラウザ生成のストーリーボードと FFmpeg の tile フィルタを比較し、列数やタイムスタンプの設定も解説。',
         },
       },
     },
@@ -1843,6 +1891,18 @@ export const translations = {
           title: 'AI 데이터셋 및 디자인을 위한 프레임 추출',
           excerpt: 'AI 교육 데이터셋, 디자인 프로젝트, 크리에이티브 워크플로우를 위해 동영상 프레임을 추출하고 준비하는 방법을 알아보세요.',
         },
+        'how-to-convert-video-to-gif': {
+          title: '동영상을 GIF로 변환하는 방법 (완전 가이드 2026)',
+          excerpt: '어떤 동영상 클립이든 반복 재생되는 GIF로 만드는 방법. 브라우저 로컬 변환, FFmpeg, 데스크톱 도구를 비교하고 크기와 프레임률 최적화 팁을 소개합니다.',
+        },
+        'mp4-to-jpg-convert-video-frames-to-images': {
+          title: 'MP4를 JPG로: 동영상 프레임을 이미지로 변환하는 방법',
+          excerpt: '동영상에서 정지 이미지를 추출하는 완전 가이드. JPG·PNG·WebP 선택법, 브라우저·FFmpeg·VLC 변환, 여러 프레임 일괄 내보내기를 다룹니다.',
+        },
+        'how-to-create-a-video-storyboard': {
+          title: '동영상에서 스토리보드 만드는 방법',
+          excerpt: '동영상을 프레임 그리드로 만드는 방법. 브라우저 스토리보드와 FFmpeg tile 필터를 비교하고 열 개수, 타임스탬프 설정 팁을 소개합니다.',
+        },
       },
     },
     seo: {
@@ -2254,6 +2314,18 @@ export const translations = {
         'frame-extraction-for-ai-datasets-design': {
           title: 'Extraction de frames pour datasets IA et design',
           excerpt: 'Apprenez à extraire et préparer des frames vidéo pour les datasets d\'entraînement IA, les projets de design et les workflows créatifs.',
+        },
+        'how-to-convert-video-to-gif': {
+          title: 'Comment convertir une vidéo en GIF : guide complet (2026)',
+          excerpt: 'Transformez n’importe quel extrait vidéo en GIF en boucle. Comparez la conversion dans le navigateur, FFmpeg et les logiciels de bureau, avec des conseils sur la taille et la qualité.',
+        },
+        'mp4-to-jpg-convert-video-frames-to-images': {
+          title: 'MP4 en JPG : convertir des images de vidéo',
+          excerpt: 'Guide complet pour extraire des images d\'une vidéo : choisir entre JPG, PNG et WebP, convertir dans le navigateur avec FFmpeg ou VLC, et exporter en lot.',
+        },
+        'how-to-create-a-video-storyboard': {
+          title: 'Créer un storyboard vidéo à partir de n\'importe quelle vidéo',
+          excerpt: 'Réunissez les images d\'une vidéo dans une grille. Comparez les storyboards générés dans le navigateur au filtre tile de FFmpeg, avec des conseils sur les colonnes et les horodatages.',
         },
       },
     },
@@ -2667,6 +2739,18 @@ export const translations = {
           title: 'Frame-Extraktion für KI-Datensätze & Design',
           excerpt: 'Lernen Sie, wie Sie Video-Frames für KI-Trainingsdatensätze, Design-Projekte und kreative Workflows extrahieren und vorbereiten.',
         },
+        'how-to-convert-video-to-gif': {
+          title: 'Video in GIF konvertieren: Der vollständige Leitfaden (2026)',
+          excerpt: 'Verwandeln Sie jedes Videoclip in ein loopendes GIF. Vergleichen Sie Browser-Konvertierung, FFmpeg und Desktop-Tools – inklusive Tipps zu Größe, Bildrate und Qualität.',
+        },
+        'mp4-to-jpg-convert-video-frames-to-images': {
+          title: 'MP4 zu JPG: Videoframes in Bilder umwandeln',
+          excerpt: 'Ein vollständiger Leitfaden zum Extrahieren von Standbildern aus Videos: JPG, PNG oder WebP wählen, im Browser mit FFmpeg oder VLC konvertieren und Frames stapelweise exportieren.',
+        },
+        'how-to-create-a-video-storyboard': {
+          title: 'Aus jedem Video ein Storyboard erstellen',
+          excerpt: 'Fassen Sie die Frames eines Videos in einer Übersicht zusammen. Vergleichen Sie browserbasierte Storyboards mit dem FFmpeg-Tile-Filter, inklusive Tipps zu Spalten und Zeitstempeln.',
+        },
       },
     },
     seo: {
@@ -3078,6 +3162,18 @@ export const translations = {
         'frame-extraction-for-ai-datasets-design': {
           title: 'Extracción de fotogramas para datasets de IA y diseño',
           excerpt: 'Aprende a extraer y preparar fotogramas de video para datasets de entrenamiento de IA, proyectos de diseño y flujos de trabajo creativos.',
+        },
+        'how-to-convert-video-to-gif': {
+          title: 'Cómo convertir un video a GIF: guía completa (2026)',
+          excerpt: 'Convierte cualquier clip en un GIF en bucle. Compara la conversión en el navegador, FFmpeg y las herramientas de escritorio, con consejos sobre tamaño y calidad.',
+        },
+        'mp4-to-jpg-convert-video-frames-to-images': {
+          title: 'MP4 a JPG: cómo convertir fotogramas de video a imágenes',
+          excerpt: 'Guía completa para extraer imágenes fijas de un video: elige entre JPG, PNG y WebP, convierte en el navegador con FFmpeg o VLC y exporta fotogramas en lote.',
+        },
+        'how-to-create-a-video-storyboard': {
+          title: 'Cómo crear un storyboard de video desde cualquier vídeo',
+          excerpt: 'Reúne los fotogramas de un vídeo en una cuadrícula. Compara los storyboards generados en el navegador con el filtro tile de FFmpeg y consejos sobre columnas y marcas de tiempo.',
         },
       },
     },
@@ -3491,6 +3587,18 @@ export const translations = {
           title: 'Extração de quadros para datasets de IA e design',
           excerpt: 'Aprenda a extrair e preparar quadros de vídeo para datasets de treinamento de IA, projetos de design e fluxos de trabalho criativos.',
         },
+        'how-to-convert-video-to-gif': {
+          title: 'Como converter vídeo em GIF: guia completo (2026)',
+          excerpt: 'Transforme qualquer clipe em um GIF em loop. Compare a conversão no navegador, o FFmpeg e ferramentas de desktop, com dicas de tamanho, taxa de quadros e qualidade.',
+        },
+        'mp4-to-jpg-convert-video-frames-to-images': {
+          title: 'MP4 para JPG: como converter quadros de vídeo em imagens',
+          excerpt: 'Guia completo para extrair imagens estáticas de um vídeo: escolha entre JPG, PNG e WebP, converta no navegador com FFmpeg ou VLC e exporte quadros em lote.',
+        },
+        'how-to-create-a-video-storyboard': {
+          title: 'Como criar um storyboard de vídeo a partir de qualquer vídeo',
+          excerpt: 'Reúna os quadros de um vídeo em uma grade. Compare storyboards gerados no navegador com o filtro tile do FFmpeg, além de dicas sobre colunas e carimbos de data/hora.',
+        },
       },
     },
     seo: {
@@ -3898,6 +4006,18 @@ export const translations = {
         'frame-extraction-for-ai-datasets-design': {
           title: 'Estrazione di fotogrammi per dataset AI e design',
           excerpt: 'Impara come estrarre e preparare fotogrammi video per dataset di training AI, progetti di design e flussi di lavoro creativi.',
+        },
+        'how-to-convert-video-to-gif': {
+          title: 'Come convertire un video in GIF: guida completa (2026)',
+          excerpt: 'Trasforma qualsiasi clip in un GIF in loop. Confronta la conversione nel browser, FFmpeg e i programmi desktop, con consigli su dimensioni e qualità.',
+        },
+        'mp4-to-jpg-convert-video-frames-to-images': {
+          title: 'MP4 in JPG: come convertire i fotogrammi video in immagini',
+          excerpt: 'Guida completa per estrarre immagini fisse da un video: scegli tra JPG, PNG e WebP, converti nel browser con FFmpeg o VLC ed esporta i fotogrammi in blocco.',
+        },
+        'how-to-create-a-video-storyboard': {
+          title: 'Come creare uno storyboard video da qualsiasi video',
+          excerpt: 'Raggruppa i fotogrammi di un video in una griglia. Confronta gli storyboard generati nel browser con il filtro tile di FFmpeg e i consigli su colonne e timestamp.',
         },
       },
     },

@@ -845,7 +845,401 @@ const articleContents: Record<string, ArticleContent> = {
         </div>
       </>
     )
-  }
+  },
+
+  'how-to-convert-video-to-gif': {
+    slug: 'how-to-convert-video-to-gif',
+    title: 'How to Convert Video to GIF: The Complete Guide (2026)',
+    date: '2026-12-18',
+    readTime: '11 min read',
+    category: 'Tutorial',
+    keywords: ['video to gif', 'convert video to gif', 'gif maker from video', 'mp4 to gif'],
+    content: (
+      <>
+        <p className="text-lg text-zinc-300 leading-relaxed mb-6">
+          GIFs are still everywhere — in Slack threads, GitHub issues, product docs, and social media replies. They loop automatically, need no player, and say in two seconds what a paragraph cannot. If you have a video clip and want to turn it into a GIF, this guide walks through every reliable method in 2026, including the fastest one that never uploads your file anywhere.
+        </p>
+
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Why Convert a Video to a GIF at All?</h2>
+        <p className="text-zinc-300 leading-relaxed mb-4">
+          A short MP4 and a GIF may look identical, but they behave very differently. Understanding the tradeoff helps you pick the right format before you spend time converting.
+        </p>
+        <ul className="space-y-3 mb-6">
+          {[
+            'Autoplay everywhere: GIFs animate in browsers, chat apps, and forums without a video player or a click.',
+            'Universal support: they work in almost every messaging app, ticket system, and markdown renderer.',
+            'No audio needed: GIFs drop sound entirely, which is exactly what you want for a quick visual demo.',
+            'Easy to embed: a single image URL is all it takes — no hosting a media file or dealing with codecs.'
+          ].map((item, i) => (
+            <li key={i} className="flex items-start gap-3 text-zinc-300">
+              <CheckCircle2 className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="text-zinc-300 leading-relaxed mb-6">
+          The cost is file size. A GIF can be many times larger than an equivalent MP4, and its color palette is limited to 256 colors. For short clips under a few seconds, that tradeoff is usually fine.
+        </p>
+
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Method 1: Convert Video to GIF in Your Browser with Vidtill</h2>
+        <p className="text-zinc-300 leading-relaxed mb-4">
+          This is the quickest route and the only one here that keeps your clip on your own machine. Everything runs inside the browser — the video is decoded locally, so nothing is uploaded to a server.
+        </p>
+        <div className="bg-zinc-900/50 rounded-xl p-6 border border-zinc-700 mb-6">
+          <ol className="space-y-4">
+            {[
+              'Open Vidtill and load your MP4, MOV, AVI, or WebM file.',
+              'Choose the frame interval or time range that covers the moment you want to animate.',
+              'Extract the frames, then preview and select the ones to include. You need at least two frames.',
+              'Open the GIF / animated WebP export, pick your output width (240, 360, 480, or 720 px), and set the loop.',
+              'Encode and download the finished animation.'
+            ].map((step, i) => (
+              <li key={i} className="flex items-start gap-3 text-zinc-300">
+                <span className="w-6 h-6 bg-amber-500/20 rounded-full flex items-center justify-center text-amber-400 text-sm font-bold flex-shrink-0">{i + 1}</span>
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <p className="text-zinc-300 leading-relaxed mb-6">
+          Two honest caveats worth knowing up front. First, GIF output width tops out at 720 px, which is ample for chat and docs but not for full-screen playback. Second, the encoder is powered by FFmpeg compiled to WebAssembly: the first time you use it, the browser downloads roughly 30 MB of engine code. Later exports are instant because it is cached.
+        </p>
+
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Method 2: FFmpeg from the Command Line</h2>
+        <p className="text-zinc-300 leading-relaxed mb-4">
+          If you are comfortable in a terminal, FFmpeg gives you the best control over palette and dithering. The two-pass palette approach produces noticeably cleaner colors than a single-pass conversion:
+        </p>
+        <div className="bg-zinc-950 rounded-xl p-4 border border-zinc-800 mb-3 font-mono text-sm overflow-x-auto">
+          <code className="text-amber-400 block whitespace-pre">{'ffmpeg -i input.mp4 -vf "fps=12,scale=480:-1:flags=lanczos,palettegen" palette.png\nffmpeg -i input.mp4 -i palette.png -filter_complex "fps=12,scale=480:-1:flags=lanczos[x];[x][1:v]paletteuse" output.gif'}</code>
+        </div>
+        <p className="text-zinc-500 text-xs mb-6">Change fps to control smoothness and scale to control width. Higher values mean larger files.</p>
+
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Method 3: Desktop Software</h2>
+        <p className="text-zinc-300 leading-relaxed mb-6">
+          VLC can export a video to GIF through Media → Convert/Save, though quality control is limited. Photoshop offers frame-by-frame control if you already own it. Both are fine for occasional use, but neither is as fast as a browser tool for a one-off conversion.
+        </p>
+
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Choosing the Right GIF Settings</h2>
+        <p className="text-zinc-300 leading-relaxed mb-4">
+          Three settings do almost all the work. Use this as a starting point and adjust by eye:
+        </p>
+        <div className="overflow-x-auto mb-6">
+          <table className="w-full text-sm text-left border border-zinc-700 rounded-xl overflow-hidden">
+            <thead className="bg-zinc-800/80 text-zinc-200">
+              <tr><th className="p-3 font-semibold">Goal</th><th className="p-3 font-semibold">Width</th><th className="p-3 font-semibold">Frames / sec</th><th className="p-3 font-semibold">Result</th></tr>
+            </thead>
+            <tbody className="text-zinc-300 divide-y divide-zinc-800">
+              <tr><td className="p-3">Chat reaction</td><td className="p-3">240–360 px</td><td className="p-3">8–12</td><td className="p-3">Tiny, loads instantly</td></tr>
+              <tr><td className="p-3">Bug demo in an issue</td><td className="p-3">480 px</td><td className="p-3">10–15</td><td className="p-3">Readable UI text</td></tr>
+              <tr><td className="p-3">Doc illustration</td><td className="p-3">720 px</td><td className="p-3">12–20</td><td className="p-3">Sharp but heavier</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Common Problems and How to Fix Them</h2>
+        <ul className="space-y-3 mb-6">
+          {[
+            'GIF is too large: trim the clip shorter, drop the frame rate, or reduce width before encoding.',
+            'Colors look banded: convert with a generated palette (the two-pass FFmpeg method above) instead of a direct conversion.',
+            'Animation stutters: your source frame rate was below the GIF frame rate. Record at a higher FPS or extract more frames.',
+            'Loop feels too fast: add duplicate frames or lower the playback speed in your editor before export.'
+          ].map((item, i) => (
+            <li key={i} className="flex items-start gap-3 text-zinc-300">
+              <Sparkles className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">When a GIF Is the Wrong Choice</h2>
+        <p className="text-zinc-300 leading-relaxed mb-6">
+          If your clip is longer than about ten seconds, contains smooth camera motion, or needs sound, use an MP4 or an animated WebP instead. Animated WebP keeps similar visual quality at a fraction of the size and is supported by all modern browsers. Vidtill can export either format from the same extracted frames, so it is worth trying both before you settle.
+        </p>
+
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">FAQ</h2>
+        <div className="space-y-4 mb-6">
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">Can I convert a video to GIF without uploading it?</h3>
+            <p className="text-zinc-400 text-sm">Yes. Browser-based tools like Vidtill decode and encode locally, so your video never leaves your device.</p>
+          </div>
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">What is the maximum GIF width?</h3>
+            <p className="text-zinc-400 text-sm">Vidtill offers up to 720 px, which covers chat, email, and documentation use cases.</p>
+          </div>
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">Why does the first export take longer?</h3>
+            <p className="text-zinc-400 text-sm">The FFmpeg WebAssembly engine (~30 MB) is downloaded and compiled once, then cached for future exports.</p>
+          </div>
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">How many frames do I need?</h3>
+            <p className="text-zinc-400 text-sm">At least two. For a smooth loop, aim for 10–20 frames per second of animation.</p>
+          </div>
+        </div>
+
+        <div className="bg-gradient-to-r from-amber-500/10 to-orange-500/10 rounded-xl p-6 border border-amber-500/20 mt-8">
+          <h3 className="text-xl font-bold text-white mb-3">Turn Your Clip into a GIF</h3>
+          <p className="text-zinc-300 mb-4">
+            Extract the frames you need and export them as a looping GIF or animated WebP — entirely in your browser, with no upload and no watermark.
+          </p>
+          <a href="/app" className="inline-flex items-center gap-2 text-amber-400 font-semibold hover:text-amber-300 transition-colors">
+            <Camera className="w-5 h-5" />
+            <span>Open Vidtill →</span>
+          </a>
+        </div>
+      </>
+    )
+  },
+
+  'mp4-to-jpg-convert-video-frames-to-images': {
+    slug: 'mp4-to-jpg-convert-video-frames-to-images',
+    title: 'MP4 to JPG: How to Convert Video Frames to Images',
+    date: '2026-12-17',
+    readTime: '9 min read',
+    category: 'Guide',
+    keywords: ['mp4 to jpg', 'mp4 to png', 'video to jpg', 'video to images'],
+    content: (
+      <>
+        <p className="text-lg text-zinc-300 leading-relaxed mb-6">
+          Need a still image from a video? Whether you are pulling a thumbnail, capturing a frame for a slide deck, or turning a clip into a set of screenshots, converting MP4 to JPG or PNG is a common job. Here are the reliable ways to do it in 2026, with no quality guesswork.
+        </p>
+
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">JPG, PNG, or WebP: Pick First</h2>
+        <p className="text-zinc-300 leading-relaxed mb-4">
+          The format you choose affects quality and file size more than the conversion method does:
+        </p>
+        <ul className="space-y-3 mb-6">
+          {[
+            'JPG — smallest files, ideal for photos, thumbnails, and anything you email or upload in bulk. Lossy compression.',
+            'PNG — lossless, preserves sharp text and flat colors. Best for UI screenshots and images you will edit later.',
+            'WebP — modern compression, smaller than JPG at similar quality. Supported by all current browsers.'
+          ].map((item, i) => (
+            <li key={i} className="flex items-start gap-3 text-zinc-300">
+              <CheckCircle2 className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="text-zinc-300 leading-relaxed mb-6">
+          A practical rule: use JPG for photorealistic frames, PNG when text or line art must stay crisp, and WebP when you want the best size-to-quality ratio.
+        </p>
+
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Method 1: Convert MP4 to JPG in the Browser</h2>
+        <p className="text-zinc-300 leading-relaxed mb-4">
+          For most people this is the fastest path. Vidtill runs entirely in your browser, so your video is decoded locally and never uploaded.
+        </p>
+        <div className="bg-zinc-900/50 rounded-xl p-6 border border-zinc-700 mb-6">
+          <ol className="space-y-4">
+            {[
+              'Load your MP4, MOV, AVI, or WebM file.',
+              'Pick an extraction mode: time interval, frame interval, fixed FPS, keyframes, a time range, or precise timestamps.',
+              'Preview the extracted frames and keep the ones you want.',
+              'Choose JPG, PNG, or WebP as the output format.',
+              'Download a single image or the whole selection as a ZIP archive.'
+            ].map((step, i) => (
+              <li key={i} className="flex items-start gap-3 text-zinc-300">
+                <span className="w-6 h-6 bg-amber-500/20 rounded-full flex items-center justify-center text-amber-400 text-sm font-bold flex-shrink-0">{i + 1}</span>
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <p className="text-zinc-300 leading-relaxed mb-6">
+          The part that saves time is precision. Instead of scrubbing a player and screenshotting by hand, you can ask for one frame every second, or name the exact timestamps you need. Frames come out numbered in order, which matters when they feed into a workflow. If this is all you need, the dedicated <a href="/video-to-images" className="text-amber-400 hover:text-amber-300">video to images page</a> goes straight to the point.
+        </p>
+
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Method 2: FFmpeg (One Frame or Many)</h2>
+        <p className="text-zinc-300 leading-relaxed mb-4">
+          For a single frame at a known timestamp:
+        </p>
+        <div className="bg-zinc-950 rounded-xl p-4 border border-zinc-800 mb-3 font-mono text-sm overflow-x-auto">
+          <code className="text-amber-400 block whitespace-pre">{'ffmpeg -ss 00:00:12 -i input.mp4 -frames:v 1 frame.jpg'}</code>
+        </div>
+        <p className="text-zinc-300 leading-relaxed mb-3">For a batch of frames at one per second:</p>
+        <div className="bg-zinc-950 rounded-xl p-4 border border-zinc-800 mb-6 font-mono text-sm overflow-x-auto">
+          <code className="text-amber-400 block whitespace-pre">{'ffmpeg -i input.mp4 -vf "fps=1" frame_%04d.png'}</code>
+        </div>
+        <p className="text-zinc-500 text-xs mb-6">Put -ss before -i for fast seeking. Swap the extension to .png for lossless output.</p>
+
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Method 3: VLC Snapshot</h2>
+        <p className="text-zinc-300 leading-relaxed mb-6">
+          VLC can save the current frame with Shift+S (Windows/Linux) or Cmd+Alt+S (macOS). Snapshots land in your configured picture folder. It is fine for a handful of stills, but there is no batch mode and no timestamp control, so it gets tedious quickly.
+        </p>
+
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Getting Quality and File Size Right</h2>
+        <ul className="space-y-3 mb-6">
+          {[
+            'Extract from the highest-resolution source you have — you cannot add detail later.',
+            'For JPG, a quality setting around 85–90 is the sweet spot for most frames.',
+            'Keep PNG for anything with text; JPG compression makes small labels look fuzzy.',
+            'Do not upscale frames after extraction. The result is a bigger file with no extra information.',
+            'Download a ZIP when working with dozens of frames to keep them organized.'
+          ].map((item, i) => (
+            <li key={i} className="flex items-start gap-3 text-zinc-300">
+              <Sparkles className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Common Use Cases</h2>
+        <p className="text-zinc-300 leading-relaxed mb-6">
+          Content creators pull thumbnails from their own footage. Teachers turn tutorial videos into step-by-step handouts. Designers grab reference frames for mood boards. Developers capture a bug from a screen recording to attach to a ticket. In each case the workflow is the same: extract the exact frame, export in a sensible format, and move on.
+        </p>
+
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">FAQ</h2>
+        <div className="space-y-4 mb-6">
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">What video formats can I convert to JPG?</h3>
+            <p className="text-zinc-400 text-sm">MP4, MOV, AVI, and WebM are supported in most modern tools, including Vidtill.</p>
+          </div>
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">Is there a file size limit?</h3>
+            <p className="text-zinc-400 text-sm">Browser-based tools typically handle files up to around 2 GB, depending on your device memory.</p>
+          </div>
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">Will my video be uploaded?</h3>
+            <p className="text-zinc-400 text-sm">Not with a local, browser-based tool. Decoding and export happen on your device.</p>
+          </div>
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">Can I extract many frames at once?</h3>
+            <p className="text-zinc-400 text-sm">Yes — use an interval or FPS mode and download the selection as a ZIP.</p>
+          </div>
+        </div>
+
+        <div className="bg-gradient-to-r from-amber-500/10 to-orange-500/10 rounded-xl p-6 border border-amber-500/20 mt-8">
+          <h3 className="text-xl font-bold text-white mb-3">Convert MP4 to Images Now</h3>
+          <p className="text-zinc-300 mb-4">
+            Pull frames at exact timestamps and export them as JPG, PNG, or WebP — locally in your browser, with no upload.
+          </p>
+          <a href="/video-to-images" className="inline-flex items-center gap-2 text-amber-400 font-semibold hover:text-amber-300 transition-colors">
+            <Camera className="w-5 h-5" />
+            <span>Try video to images →</span>
+          </a>
+        </div>
+      </>
+    )
+  },
+
+  'how-to-create-a-video-storyboard': {
+    slug: 'how-to-create-a-video-storyboard',
+    title: 'How to Create a Video Storyboard from Any Video',
+    date: '2026-12-16',
+    readTime: '8 min read',
+    category: 'Tutorial',
+    keywords: ['video storyboard', 'storyboard maker', 'video contact sheet', 'film storyboard'],
+    content: (
+      <>
+        <p className="text-lg text-zinc-300 leading-relaxed mb-6">
+          A storyboard turns a moving video into a single grid of still frames — a contact sheet you can scan at a glance. Filmmakers use them to plan shots, editors use them to review a rough cut, and marketers use them to map out a social series. Here is how to make one from any video, without installing software.
+        </p>
+
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">What Is a Video Storyboard?</h2>
+        <p className="text-zinc-300 leading-relaxed mb-4">
+          Traditionally a storyboard is a sequence of hand-drawn panels showing each shot. The modern version is generated from the video itself: a tool samples frames at even intervals and arranges them into a grid, often with timestamps. That grid is also called a contact sheet — a term borrowed from film editing.
+        </p>
+        <p className="text-zinc-300 leading-relaxed mb-6">
+          The result is one image that answers "what happens in this video?" in seconds. It is far easier to share in a document or chat than a clip the recipient has to watch.
+        </p>
+
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Who Actually Needs One?</h2>
+        <ul className="space-y-3 mb-6">
+          {[
+            'Directors and planners who want to see the rhythm of a sequence before final editing.',
+            'Editors reviewing a rough cut with a client who cannot comment on a video file.',
+            'Educators building a visual outline from a lecture recording.',
+            'Social media teams mapping every beat of a short clip into a single preview image.',
+            'Anyone auditing a long recording who needs to find a section fast.'
+          ].map((item, i) => (
+            <li key={i} className="flex items-start gap-3 text-zinc-300">
+              <CheckCircle2 className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Method 1: Generate a Storyboard in the Browser</h2>
+        <p className="text-zinc-300 leading-relaxed mb-4">
+          Vidtill extracts frames from your video and then assembles them into a film-style storyboard. Your file stays on your device throughout.
+        </p>
+        <div className="bg-zinc-900/50 rounded-xl p-6 border border-zinc-700 mb-6">
+          <ol className="space-y-4">
+            {[
+              'Load your video (MP4, MOV, AVI, or WebM).',
+              'Extract frames at an interval that gives you one panel per beat — one every few seconds is a good start.',
+              'Select the frames you want in the storyboard and open the storyboard tool.',
+              'Set the number of columns, choose a background, and toggle the title header and timestamps.',
+              'Preview, refresh, and download the finished contact sheet.'
+            ].map((step, i) => (
+              <li key={i} className="flex items-start gap-3 text-zinc-300">
+                <span className="w-6 h-6 bg-amber-500/20 rounded-full flex items-center justify-center text-amber-400 text-sm font-bold flex-shrink-0">{i + 1}</span>
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <p className="text-zinc-300 leading-relaxed mb-6">
+          You need at least two frames. Timestamps are worth switching on — they turn a nice-looking grid into a practical index that tells you exactly where to jump in the timeline.
+        </p>
+
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Method 2: FFmpeg Tile Filter</h2>
+        <p className="text-zinc-300 leading-relaxed mb-4">
+          If you prefer the command line, FFmpeg can build a contact sheet in one pass:
+        </p>
+        <div className="bg-zinc-950 rounded-xl p-4 border border-zinc-800 mb-3 font-mono text-sm overflow-x-auto">
+          <code className="text-amber-400 block whitespace-pre">{'ffmpeg -i input.mp4 -vf "fps=1/5,scale=320:-1,tile=4x4" -frames:v 1 storyboard.jpg'}</code>
+        </div>
+        <p className="text-zinc-500 text-xs mb-6">One frame every 5 seconds, scaled to 320 px, arranged in a 4×4 grid.</p>
+
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Design Tips for a Readable Storyboard</h2>
+        <ul className="space-y-3 mb-6">
+          {[
+            'Keep columns between 3 and 5. More than that and the individual frames get too small to read.',
+            'Use a light background for dark footage and a dark background for bright footage.',
+            'Include timestamps if the sheet will be used for navigation or review.',
+            'Sample evenly rather than randomly — a regular rhythm makes the sequence easier to understand.',
+            'Add a title header when the sheet will be shared outside your team.'
+          ].map((item, i) => (
+            <li key={i} className="flex items-start gap-3 text-zinc-300">
+              <Sparkles className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Storyboard vs. Long Image</h2>
+        <p className="text-zinc-300 leading-relaxed mb-6">
+          A storyboard is a grid; a long image stitches frames into one vertical strip. Use a grid when you want an overview of the whole video. Use a long image when the sequence itself is the point — for example a step-by-step tutorial or a cinematic breakdown. Vidtill supports both from the same set of extracted frames.
+        </p>
+
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">FAQ</h2>
+        <div className="space-y-4 mb-6">
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">How many frames do I need for a storyboard?</h3>
+            <p className="text-zinc-400 text-sm">At least two. For a short clip, 8–16 evenly spaced frames usually tell the story.</p>
+          </div>
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">Can I add timestamps to each panel?</h3>
+            <p className="text-zinc-400 text-sm">Yes. The storyboard tool can print each frame's timestamp beneath it.</p>
+          </div>
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">Is a storyboard the same as a contact sheet?</h3>
+            <p className="text-zinc-400 text-sm">Essentially yes — both are grids of sampled frames. "Storyboard" is the planning term; "contact sheet" comes from editing.</p>
+          </div>
+        </div>
+
+        <div className="bg-gradient-to-r from-amber-500/10 to-orange-500/10 rounded-xl p-6 border border-amber-500/20 mt-8">
+          <h3 className="text-xl font-bold text-white mb-3">Make a Storyboard from Your Video</h3>
+          <p className="text-zinc-300 mb-4">
+            Extract frames at even intervals and arrange them into a clean, shareable contact sheet — right in your browser.
+          </p>
+          <a href="/app" className="inline-flex items-center gap-2 text-amber-400 font-semibold hover:text-amber-300 transition-colors">
+            <Camera className="w-5 h-5" />
+            <span>Open Vidtill →</span>
+          </a>
+        </div>
+      </>
+    )
+  },
 };
 
 export function BlogArticle({ slug, onNavigate }: BlogArticleProps) {

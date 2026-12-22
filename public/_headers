@@ -3,23 +3,34 @@
 # 文档：https://docs.cloudflare.com/workers/static-assets/headers/
 
 # ---------------------------------------------------------------------------
-# 跨域隔离（关键）
-#
-# Vidtill 的 GIF / 动态 WebP 导出依赖 FFmpeg.wasm，而它需要 SharedArrayBuffer。
-# 浏览器只在「跨域隔离」的页面里暴露 SharedArrayBuffer，这要求同时具备下面两个头。
-# 缺失时 window.crossOriginIsolated 为 false，FFmpeg 无法初始化，GIF 导出直接报错。
-#
-# 之所以能给全站加 COEP require-corp，是因为所有跨域资源都已确认可用：
-#   - fonts.googleapis.com / fonts.gstatic.com → Cross-Origin-Resource-Policy: cross-origin
-#   - unpkg.com（FFmpeg core）                 → Cross-Origin-Resource-Policy: cross-origin
-#   - formsubmit.co（反馈表单）                 → 走 CORS 模式 fetch（Access-Control-Allow-Origin: *）
-# 新增任何跨域资源前，请先确认它带 CORP 头或支持 CORS，否则会被 COEP 拦下。
+# 全局安全头（所有页面）
 # ---------------------------------------------------------------------------
 /*
-  Cross-Origin-Opener-Policy: same-origin
-  Cross-Origin-Embedder-Policy: require-corp
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+# ---------------------------------------------------------------------------
+# 跨域隔离：仅 /app 工具页需要（关键）
+#
+# GIF / 动态 WebP 导出依赖 FFmpeg.wasm，需要 SharedArrayBuffer，
+# 浏览器只在跨域隔离页面暴露它 —— 所以 /app 必须带下面两个头。
+#
+# 其他页面（首页、博客、落地页、关于、隐私）绝不能带 COEP：
+# Google AdSense 等广告的跨域 iframe / 脚本没有 CORP 头，
+# COEP require-corp 会直接拦截它们，导致广告位空白、零收益。
+# Google 官方文档明确表示 GPT/AdSense 不支持 COEP 页面。
+#
+# 工具页已确认可用的跨域资源：
+#   - fonts.googleapis.com / fonts.gstatic.com → CORP: cross-origin
+#   - unpkg.com（FFmpeg core）                 → CORP: cross-origin
+# ---------------------------------------------------------------------------
+/app
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+
+/app/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
 
 # Vite 产物带内容哈希，文件名一变内容即变，可以放心长期缓存
 /assets/*

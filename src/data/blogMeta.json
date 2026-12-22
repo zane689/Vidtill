@@ -65,6 +65,45 @@
         "title": "用于 AI 数据集和设计的帧提取",
         "excerpt": "了解如何为 AI 训练数据集、设计项目和创意工作流程提取和准备视频帧。专业技巧大公开。"
       }
+    },
+    {
+      "slug": "how-to-convert-video-to-gif",
+      "date": "2026-12-18",
+      "readingTime": 11,
+      "en": {
+        "title": "How to Convert Video to GIF: The Complete Guide (2026)",
+        "excerpt": "Turn any video clip into a looping GIF. Compare browser-based conversion, FFmpeg, and desktop tools, with tips on size, frame rate, and quality."
+      },
+      "zh-CN": {
+        "title": "如何将视频转换为 GIF（完整指南 2026）",
+        "excerpt": "把任意视频片段变成循环 GIF 的可靠方法：浏览器本地转换、FFmpeg 命令与桌面软件对比，附尺寸、帧率与体积优化技巧。"
+      }
+    },
+    {
+      "slug": "mp4-to-jpg-convert-video-frames-to-images",
+      "date": "2026-12-17",
+      "readingTime": 9,
+      "en": {
+        "title": "MP4 to JPG: How to Convert Video Frames to Images",
+        "excerpt": "A complete guide to pulling still images from video: choose between JPG, PNG, and WebP, convert in your browser with FFmpeg or VLC, and export frames in bulk."
+      },
+      "zh-CN": {
+        "title": "MP4 转 JPG：如何将视频帧转换为图片",
+        "excerpt": "从视频中提取静态图片的完整方法：JPG、PNG、WebP 格式如何选择，浏览器、FFmpeg 与 VLC 三种转换方式，以及批量导出技巧。"
+      }
+    },
+    {
+      "slug": "how-to-create-a-video-storyboard",
+      "date": "2026-12-16",
+      "readingTime": 8,
+      "en": {
+        "title": "How to Create a Video Storyboard from Any Video",
+        "excerpt": "Turn a video into a single grid of frames. Compare browser-generated storyboards with the FFmpeg tile filter, plus tips on columns, timestamps, and readable backgrounds."
+      },
+      "zh-CN": {
+        "title": "如何从视频创建故事板",
+        "excerpt": "把视频变成一整张分镜网格图：浏览器本地生成故事板与 FFmpeg tile 命令对比，附列数、时间戳和背景等可读性设置技巧。"
+      }
     }
   ]
 }

@@ -20,6 +20,9 @@ export const BLOG_SLUGS = [
   'how-to-use-vidtill-for-video-screenshots',
   'why-local-processing-better-for-privacy',
   'frame-extraction-for-ai-datasets-design',
+  'how-to-convert-video-to-gif',
+  'mp4-to-jpg-convert-video-frames-to-images',
+  'how-to-create-a-video-storyboard',
 ] as const;
 
 export function isKnownSlug(slug: string): boolean {
@@ -71,6 +74,28 @@ export function buildPath(page: PageType, slug?: string): string {
   }
 }
 
+/**
+ * 跨域隔离边界：只有 /app 需要 COOP/COEP（FFmpeg.wasm 依赖 SharedArrayBuffer）。
+ * 其他页面必须不带 COEP，否则 Google AdSense 等广告的跨域 iframe 会被浏览器拦截。
+ *
+ * 注意：文档是否处于隔离状态由「本次 HTML 请求」的响应头决定，SPA 的 pushState
+ * 不会重新请求 HTML，因此整个文档生命周期内这个值不变。整页导航后模块重新求值。
+ */
+const documentIsolated = parsePath(
+  typeof window === 'undefined' ? '/' : window.location.pathname
+).page === 'app';
+
+/** 当前 HTML 文档是否处于跨域隔离（决定广告能否加载） */
+export function isDocumentIsolated(): boolean {
+  return documentIsolated;
+}
+
+/** 目标页面与当前文档的隔离状态是否冲突，冲突则必须整页导航 */
+export function needsFullReload(targetPage: PageType): boolean {
+  if (typeof window === 'undefined') return false;
+  return (targetPage === 'app') !== documentIsolated;
+}
+
 /** 推送一条历史记录（切换页面时用），保留当前 lang 参数 */
 export function pushRoute(page: PageType, slug?: string): void {
   if (typeof window === 'undefined' || !window.history?.pushState) return;
@@ -78,6 +103,23 @@ export function pushRoute(page: PageType, slug?: string): void {
   const query = url.searchParams.toString();
   const path = buildPath(page, slug);
   window.history.pushState({ page, slug }, '', `${path}${query ? `?${query}` : ''}`);
+}
+
+/**
+ * 统一导航入口：跨越 /app 隔离边界时整页跳转，让浏览器重新请求 HTML 并切换响应头；
+ * 同一隔离域内走 SPA pushState，保持无刷新体验。
+ * 返回 true 表示已触发整页跳转，调用方不应再做 SPA 状态更新。
+ */
+export function navigateTo(page: PageType, slug?: string): boolean {
+  if (typeof window === 'undefined') return false;
+  const url = new URL(window.location.href);
+  const target = `${buildPath(page, slug)}${url.search}`;
+  if (needsFullReload(page)) {
+    window.location.assign(target);
+    return true;
+  }
+  window.history.pushState({ page, slug }, '', target);
+  return false;
 }
 
 /** 读取当前生效的路由（用于初始化） */
