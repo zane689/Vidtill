@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://vidtill.com</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com?lang=zh-CN"/>
@@ -21,7 +21,7 @@
 
   <url>
     <loc>https://vidtill.com/app</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com/app?lang=zh-CN"/>
@@ -39,7 +39,7 @@
 
   <url>
     <loc>https://vidtill.com/video-to-images</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com/video-to-images?lang=zh-CN"/>
@@ -57,7 +57,7 @@
 
   <url>
     <loc>https://vidtill.com/blog</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com/blog?lang=zh-CN"/>
@@ -75,7 +75,7 @@
 
   <url>
     <loc>https://vidtill.com/about</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com/about?lang=zh-CN"/>
