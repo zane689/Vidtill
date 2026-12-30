@@ -6,13 +6,14 @@
       "date": "2025-01-15",
       "readingTime": 8,
       "en": {
-        "title": "How to Extract Frames from Video for Free (2025)",
-        "excerpt": "Learn the easiest ways to extract frames from any video without spending a dime. Discover free tools, step-by-step guides, and expert tips for 2025."
+        "title": "How to Extract Frames from Video for Free",
+        "excerpt": "Learn the easiest ways to extract frames from any video without spending a dime. Discover free tools, step-by-step guides, and expert tips for 2026."
       },
       "zh-CN": {
-        "title": "如何免费从视频中提取帧 (2025)",
-        "excerpt": "了解从任何视频中提取帧的最简单方法，无需花费一分钱。探索2025年的免费工具、分步指南和专家技巧。"
-      }
+        "title": "如何免费从视频中提取帧",
+        "excerpt": "了解从任何视频中提取帧的最简单方法，无需花费一分钱。探索2026年的免费工具、分步指南和专家技巧。"
+      },
+      "updated": "2026-12-30"
     },
     {
       "slug": "best-free-video-frame-extractor-tools",
@@ -20,12 +21,13 @@
       "readingTime": 10,
       "en": {
         "title": "Best Free Video Frame Extractor Tools",
-        "excerpt": "Compare the top free video frame extraction tools available in 2025. From browser-based solutions to desktop apps, find the perfect tool for your needs."
+        "excerpt": "Compare the top free video frame extraction tools available in 2026. From browser-based solutions to desktop apps, find the perfect tool for your needs."
       },
       "zh-CN": {
         "title": "最佳免费视频帧提取工具",
-        "excerpt": "比较2025年可用的最佳免费视频帧提取工具。从基于浏览器的解决方案到桌面应用，找到适合您需求的完美工具。"
-      }
+        "excerpt": "比较2026年可用的最佳免费视频帧提取工具。从基于浏览器的解决方案到桌面应用，找到适合您需求的完美工具。"
+      },
+      "updated": "2026-12-28"
     },
     {
       "slug": "how-to-use-vidtill-for-video-screenshots",
@@ -38,7 +40,8 @@
       "zh-CN": {
         "title": "如何使用 Vidtill 进行视频截图",
         "excerpt": "使用 Vidtill 从视频中提取高质量帧的综合指南。学习所有功能、技巧和诀窍，获得最佳效果。"
-      }
+      },
+      "updated": "2026-12-26"
     },
     {
       "slug": "why-local-processing-better-for-privacy",
@@ -51,7 +54,8 @@
       "zh-CN": {
         "title": "为什么本地处理对隐私更好",
         "excerpt": "了解为什么基于浏览器的本地视频处理比云端解决方案更好地保护您的隐私。确保您的视频安全私密。"
-      }
+      },
+      "updated": "2026-12-24"
     },
     {
       "slug": "frame-extraction-for-ai-datasets-design",
@@ -64,7 +68,8 @@
       "zh-CN": {
         "title": "用于 AI 数据集和设计的帧提取",
         "excerpt": "了解如何为 AI 训练数据集、设计项目和创意工作流程提取和准备视频帧。专业技巧大公开。"
-      }
+      },
+      "updated": "2026-12-22"
     },
     {
       "slug": "how-to-convert-video-to-gif",

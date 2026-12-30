@@ -133,15 +133,16 @@ export const translations = {
       tableOfContents: '目录',
       relatedArticles: '相关文章',
       allArticles: '所有文章',
+      updatedLabel: '更新于',
       languageNotice: '本文目前仅提供英文版本。我们正在努力添加更多语言支持。',
       articles: {
         'how-to-extract-frames-from-video-free-2025': {
-          title: '如何免费从视频中提取帧 (2025)',
-          excerpt: '了解从任何视频中提取帧的最简单方法，无需花费一分钱。探索2025年的免费工具、分步指南和专家技巧。',
+          title: '如何免费从视频中提取帧',
+          excerpt: '了解从任何视频中提取帧的最简单方法，无需花费一分钱。探索2026年的免费工具、分步指南和专家技巧。',
         },
         'best-free-video-frame-extractor-tools': {
           title: '最佳免费视频帧提取工具',
-          excerpt: '比较2025年可用的最佳免费视频帧提取工具。从基于浏览器的解决方案到桌面应用，找到适合您需求的完美工具。',
+          excerpt: '比较2026年可用的最佳免费视频帧提取工具。从基于浏览器的解决方案到桌面应用，找到适合您需求的完美工具。',
         },
         'how-to-use-vidtill-for-video-screenshots': {
           title: '如何使用 Vidtill 进行视频截图',
@@ -577,15 +578,16 @@ export const translations = {
       tableOfContents: '目錄',
       relatedArticles: '相關文章',
       allArticles: '所有文章',
+      updatedLabel: '更新於',
       languageNotice: '本文目前僅提供英文版本。我們正在努力添加更多語言支持。',
       articles: {
         'how-to-extract-frames-from-video-free-2025': {
-          title: '如何免費從視頻中提取幀 (2025)',
-          excerpt: '了解從任何視頻中提取幀的最簡單方法，無需花費一分錢。探索2025年的免費工具、分步指南和專家技巧。',
+          title: '如何免費從視頻中提取幀',
+          excerpt: '了解從任何視頻中提取幀的最簡單方法，無需花費一分錢。探索2026年的免費工具、分步指南和專家技巧。',
         },
         'best-free-video-frame-extractor-tools': {
           title: '最佳免費視頻幀提取工具',
-          excerpt: '比較2025年可用的最佳免費視頻幀提取工具。從基於瀏覽器的解決方案到桌面應用，找到適合您需求的完美工具。',
+          excerpt: '比較2026年可用的最佳免費視頻幀提取工具。從基於瀏覽器的解決方案到桌面應用，找到適合您需求的完美工具。',
         },
         'how-to-use-vidtill-for-video-screenshots': {
           title: '如何使用 Vidtill 進行視頻截圖',
@@ -1021,15 +1023,16 @@ export const translations = {
       tableOfContents: 'Table of Contents',
       relatedArticles: 'Related Articles',
       allArticles: 'All Articles',
+      updatedLabel: 'Updated',
       languageNotice: 'This article is currently available in English only. We are working to add support for more languages.',
       articles: {
         'how-to-extract-frames-from-video-free-2025': {
-          title: 'How to Extract Frames from Video for Free (2025)',
-          excerpt: 'Learn the easiest ways to extract frames from any video without spending a dime. Discover free tools, step-by-step guides, and expert tips for 2025.',
+          title: 'How to Extract Frames from Video for Free',
+          excerpt: 'Learn the easiest ways to extract frames from any video without spending a dime. Discover free tools, step-by-step guides, and expert tips for 2026.',
         },
         'best-free-video-frame-extractor-tools': {
           title: 'Best Free Video Frame Extractor Tools',
-          excerpt: 'Compare the top free video frame extraction tools available in 2025. From browser-based solutions to desktop apps, find the perfect tool for your needs.',
+          excerpt: 'Compare the top free video frame extraction tools available in 2026. From browser-based solutions to desktop apps, find the perfect tool for your needs.',
         },
         'how-to-use-vidtill-for-video-screenshots': {
           title: 'How to Use Vidtill for Video Screenshots',
@@ -1445,15 +1448,16 @@ export const translations = {
       tableOfContents: '目次',
       relatedArticles: '関連記事',
       allArticles: 'すべての記事',
+      updatedLabel: '更新日',
       languageNotice: 'この記事は現在英語のみで提供されています。より多くの言語サポートを追加するために努力しています。',
       articles: {
         'how-to-extract-frames-from-video-free-2025': {
-          title: '動画を無料でフレーム抽出する方法 (2025)',
-          excerpt: 'お金をかけずに任意の動画からフレームを抽出する最も簡単な方法を学びましょう。2025年の無料ツール、ステップバイステップガイド、専門家のヒントを発見してください。',
+          title: '動画を無料でフレーム抽出する方法',
+          excerpt: 'お金をかけずに任意の動画からフレームを抽出する最も簡単な方法を学びましょう。2026年の無料ツール、ステップバイステップガイド、専門家のヒントを発見してください。',
         },
         'best-free-video-frame-extractor-tools': {
           title: '最高の無料動画フレーム抽出ツール',
-          excerpt: '2025年利用可能な最高の無料動画フレーム抽出ツールを比較。ブラウザベースのソリューションからデスクトップアプリまで、ニーズに合った完璧なツールを見つけましょう。',
+          excerpt: '2026年利用可能な最高の無料動画フレーム抽出ツールを比較。ブラウザベースのソリューションからデスクトップアプリまで、ニーズに合った完璧なツールを見つけましょう。',
         },
         'how-to-use-vidtill-for-video-screenshots': {
           title: 'Vidtillで動画スクリーンショットを使用する方法',
@@ -1869,15 +1873,16 @@ export const translations = {
       tableOfContents: '목차',
       relatedArticles: '관련 아티클',
       allArticles: '모든 아티클',
+      updatedLabel: '업데이트',
       languageNotice: '이 아티클은 현재 영어로만 제공됩니다. 더 많은 언어 지원을 추가하기 위해 노력하고 있습니다.',
       articles: {
         'how-to-extract-frames-from-video-free-2025': {
-          title: '동영상에서 프레임을 무료 추출하는 방법 (2025)',
-          excerpt: '돈을 쓰지 않고도 모든 동영상에서 프레임을 추출하는 가장 쉬운 방법을 알아보세요. 2025년 무료 도구, 단계별 가이드, 전문가 팁을 발견하세요.',
+          title: '동영상에서 프레임을 무료 추출하는 방법',
+          excerpt: '돈을 쓰지 않고도 모든 동영상에서 프레임을 추출하는 가장 쉬운 방법을 알아보세요. 2026년 무료 도구, 단계별 가이드, 전문가 팁을 발견하세요.',
         },
         'best-free-video-frame-extractor-tools': {
           title: '최고의 무료 동영상 프레임 추출 도구',
-          excerpt: '2025년 사용 가능한 최고의 무료 동영상 프레임 추출 도구를 비교하세요. 브라우저 기반 솔루션부터 데스크톱 앱까지, 필요에 맞는 완벽한 도구를 찾으세요.',
+          excerpt: '2026년 사용 가능한 최고의 무료 동영상 프레임 추출 도구를 비교하세요. 브라우저 기반 솔루션부터 데스크톱 앱까지, 필요에 맞는 완벽한 도구를 찾으세요.',
         },
         'how-to-use-vidtill-for-video-screenshots': {
           title: 'Vidtill을 사용하여 동영상 스크린샷을 만드는 방법',
@@ -2293,15 +2298,16 @@ export const translations = {
       tableOfContents: 'Table des matières',
       relatedArticles: 'Articles connexes',
       allArticles: 'Tous les articles',
+      updatedLabel: 'Mis à jour',
       languageNotice: 'Cet article est actuellement disponible uniquement en anglais. Nous travaillons à ajouter le support pour plus de langues.',
       articles: {
         'how-to-extract-frames-from-video-free-2025': {
-          title: 'Comment extraire des frames de vidéo gratuitement (2025)',
-          excerpt: 'Apprenez les moyens les plus simples d\'extraire des frames de n\'importe quelle vidéo sans dépenser un centime. Découvrez les outils gratuits, les guides étape par étape et les conseils d\'experts pour 2025.',
+          title: 'Comment extraire des frames de vidéo gratuitement',
+          excerpt: 'Apprenez les moyens les plus simples d\'extraire des frames de n\'importe quelle vidéo sans dépenser un centime. Découvrez les outils gratuits, les guides étape par étape et les conseils d\'experts pour 2026.',
         },
         'best-free-video-frame-extractor-tools': {
           title: 'Meilleurs outils gratuits d\'extraction de frames',
-          excerpt: 'Comparez les meilleurs outils gratuits d\'extraction de frames vidéo disponibles en 2025. Des solutions basées sur le navigateur aux applications de bureau, trouvez l\'outil parfait pour vos besoins.',
+          excerpt: 'Comparez les meilleurs outils gratuits d\'extraction de frames vidéo disponibles en 2026. Des solutions basées sur le navigateur aux applications de bureau, trouvez l\'outil parfait pour vos besoins.',
         },
         'how-to-use-vidtill-for-video-screenshots': {
           title: 'Comment utiliser Vidtill pour les captures d\'écran vidéo',
@@ -2717,15 +2723,16 @@ export const translations = {
       tableOfContents: 'Inhaltsverzeichnis',
       relatedArticles: 'Verwandte Artikel',
       allArticles: 'Alle Artikel',
+      updatedLabel: 'Aktualisiert',
       languageNotice: 'Dieser Artikel ist derzeit nur auf Englisch verfügbar. Wir arbeiten daran, Unterstützung für weitere Sprachen hinzuzufügen.',
       articles: {
         'how-to-extract-frames-from-video-free-2025': {
-          title: 'So extrahieren Sie Frames kostenlos aus Videos (2025)',
-          excerpt: 'Lernen Sie die einfachsten Methoden, Frames aus jedem Video kostenlos zu extrahieren. Entdecken Sie kostenlose Tools, Schritt-für-Schritt-Anleitungen und Expertentipps für 2025.',
+          title: 'So extrahieren Sie Frames kostenlos aus Videos',
+          excerpt: 'Lernen Sie die einfachsten Methoden, Frames aus jedem Video kostenlos zu extrahieren. Entdecken Sie kostenlose Tools, Schritt-für-Schritt-Anleitungen und Expertentipps für 2026.',
         },
         'best-free-video-frame-extractor-tools': {
           title: 'Beste kostenlose Video-Frame-Extraktoren',
-          excerpt: 'Vergleichen Sie die besten kostenlosen Video-Frame-Extraktionstools von 2025. Von browserbasierten Lösungen bis zu Desktop-Apps, finden Sie das perfekte Tool für Ihre Bedürfnisse.',
+          excerpt: 'Vergleichen Sie die besten kostenlosen Video-Frame-Extraktionstools von 2026. Von browserbasierten Lösungen bis zu Desktop-Apps, finden Sie das perfekte Tool für Ihre Bedürfnisse.',
         },
         'how-to-use-vidtill-for-video-screenshots': {
           title: 'So verwenden Sie Vidtill für Video-Screenshots',
@@ -3141,15 +3148,16 @@ export const translations = {
       tableOfContents: 'Tabla de contenidos',
       relatedArticles: 'Artículos relacionados',
       allArticles: 'Todos los artículos',
+      updatedLabel: 'Actualizado',
       languageNotice: 'Este artículo está disponible actualmente solo en inglés. Estamos trabajando para agregar soporte para más idiomas.',
       articles: {
         'how-to-extract-frames-from-video-free-2025': {
-          title: 'Cómo extraer fotogramas de video gratis (2025)',
-          excerpt: 'Aprende las formas más fáciles de extraer fotogramas de cualquier video sin gastar dinero. Descubre herramientas gratuitas, guías paso a paso y consejos de expertos para 2025.',
+          title: 'Cómo extraer fotogramas de video gratis',
+          excerpt: 'Aprende las formas más fáciles de extraer fotogramas de cualquier video sin gastar dinero. Descubre herramientas gratuitas, guías paso a paso y consejos de expertos para 2026.',
         },
         'best-free-video-frame-extractor-tools': {
           title: 'Mejores herramientas gratuitas de extracción de fotogramas',
-          excerpt: 'Compara las mejores herramientas gratuitas de extracción de fotogramas de video disponibles en 2025. Desde soluciones basadas en navegador hasta aplicaciones de escritorio, encuentra la herramienta perfecta para tus necesidades.',
+          excerpt: 'Compara las mejores herramientas gratuitas de extracción de fotogramas de video disponibles en 2026. Desde soluciones basadas en navegador hasta aplicaciones de escritorio, encuentra la herramienta perfecta para tus necesidades.',
         },
         'how-to-use-vidtill-for-video-screenshots': {
           title: 'Cómo usar Vidtill para capturas de pantalla de video',
@@ -3565,15 +3573,16 @@ export const translations = {
       tableOfContents: 'Índice',
       relatedArticles: 'Artigos relacionados',
       allArticles: 'Todos os artigos',
+      updatedLabel: 'Atualizado',
       languageNotice: 'Este artigo está disponível atualmente apenas em inglês. Estamos trabalhando para adicionar suporte para mais idiomas.',
       articles: {
         'how-to-extract-frames-from-video-free-2025': {
-          title: 'Como extrair quadros de vídeo gratuitamente (2025)',
-          excerpt: 'Aprenda as maneiras mais fáceis de extrair quadros de qualquer vídeo sem gastar dinheiro. Descubra ferramentas gratuitas, guias passo a passo e dicas de especialistas para 2025.',
+          title: 'Como extrair quadros de vídeo gratuitamente',
+          excerpt: 'Aprenda as maneiras mais fáceis de extrair quadros de qualquer vídeo sem gastar dinheiro. Descubra ferramentas gratuitas, guias passo a passo e dicas de especialistas para 2026.',
         },
         'best-free-video-frame-extractor-tools': {
           title: 'Melhores ferramentas gratuitas de extração de quadros',
-          excerpt: 'Compare as melhores ferramentas gratuitas de extração de quadros de vídeo disponíveis em 2025. De soluções baseadas em navegador a aplicativos de desktop, encontre a ferramenta perfeita para suas necessidades.',
+          excerpt: 'Compare as melhores ferramentas gratuitas de extração de quadros de vídeo disponíveis em 2026. De soluções baseadas em navegador a aplicativos de desktop, encontre a ferramenta perfeita para suas necessidades.',
         },
         'how-to-use-vidtill-for-video-screenshots': {
           title: 'Como usar o Vidtill para capturas de tela de vídeo',
@@ -3985,15 +3994,16 @@ export const translations = {
       tableOfContents: 'Indice',
       relatedArticles: 'Articoli correlati',
       allArticles: 'Tutti gli articoli',
+      updatedLabel: 'Aggiornato',
       languageNotice: 'Questo articolo è attualmente disponibile solo in inglese. Stiamo lavorando per aggiungere il supporto per più lingue.',
       articles: {
         'how-to-extract-frames-from-video-free-2025': {
-          title: 'Come estrarre fotogrammi da video gratuitamente (2025)',
-          excerpt: 'Impara i modi più semplici per estrarre fotogrammi da qualsiasi video senza spendere soldi. Scopri strumenti gratuiti, guide passo dopo passo e consigli di esperti per il 2025.',
+          title: 'Come estrarre fotogrammi da video gratuitamente',
+          excerpt: 'Impara i modi più semplici per estrarre fotogrammi da qualsiasi video senza spendere soldi. Scopri strumenti gratuiti, guide passo dopo passo e consigli di esperti per il 2026.',
         },
         'best-free-video-frame-extractor-tools': {
           title: 'Migliori strumenti gratuiti per l\'estrazione di fotogrammi',
-          excerpt: 'Confronta i migliori strumenti gratuiti per l\'estrazione di fotogrammi video disponibili nel 2025. Da soluzioni basate su browser ad applicazioni desktop, trova lo strumento perfetto per le tue esigenze.',
+          excerpt: 'Confronta i migliori strumenti gratuiti per l\'estrazione di fotogrammi video disponibili nel 2026. Da soluzioni basate su browser ad applicazioni desktop, trova lo strumento perfetto per le tue esigenze.',
         },
         'how-to-use-vidtill-for-video-screenshots': {
           title: 'Come usare Vidtill per gli screenshot video',

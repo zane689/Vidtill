@@ -73,6 +73,13 @@ export const aboutContent: Record<string, AboutDoc> = {
           'Vidtill is free. It is an independent project maintained alongside other work. If it saves you time, the most useful thing you can do is tell someone about it — or send us a note about what you would like to see next.',
         ],
       },
+      {
+        heading: 'Who built Vidtill',
+        paragraphs: [
+          'Vidtill is designed and maintained by Zeng Xianbo (曾宪波), an independent developer who built it to solve a simple problem: getting clean frames out of a video without uploading the file anywhere.',
+          'You can reach the author directly at tongboh@163.com for bug reports, feature requests, or anything else about the project.',
+        ],
+      },
     ],
     contactLabel: 'Get in touch',
     contactText:
@@ -126,6 +133,13 @@ export const aboutContent: Record<string, AboutDoc> = {
         heading: '为什么它能一直免费',
         paragraphs: [
           'Vidtill 完全免费。它是一个独立项目，与其他工作并行维护。如果它帮你省下了时间，最有用的回报就是把它告诉你身边的人 —— 或者写信告诉我们你希望接下来看到什么。',
+        ],
+      },
+      {
+        heading: '关于作者',
+        paragraphs: [
+          'Vidtill 由独立开发者曾宪波（Zeng Xianbo）设计并维护。最初做这个工具，是为了解决一个很具体的问题：不上传文件，也能干净地从视频里取出想要的帧。',
+          '如果你遇到 Bug、有功能建议，或想聊聊这个项目，可以直接发邮件到 tongboh@163.com 联系作者。',
         ],
       },
     ],
@@ -182,6 +196,13 @@ export const aboutContent: Record<string, AboutDoc> = {
           'Vidtill 完全免費。它是一個獨立專案，與其他工作並行維護。如果它幫你省下了時間，最有用的回報就是把它告訴你身邊的人 —— 或者寫信告訴我們你希望接下來看到什麼。',
         ],
       },
+      {
+        heading: '關於作者',
+        paragraphs: [
+          'Vidtill 由獨立開發者曾憲波（Zeng Xianbo）設計並維護。最初做這個工具，是為了解決一個很具體的問題：不上傳檔案，也能乾淨地從影片中取出想要的影格。',
+          '如果你遇到 Bug、有功能建議，或想聊聊這個專案，可以直接寄信到 tongboh@163.com 聯絡作者。',
+        ],
+      },
     ],
     contactLabel: '聯絡我們',
     contactText: '歡迎提問、回報問題或提出功能建議，每一封我們都會看。',
@@ -234,6 +255,13 @@ export const aboutContent: Record<string, AboutDoc> = {
         heading: '無料で続けられる理由',
         paragraphs: [
           'Vidtill は無料です。他の仕事と並行して維持している個人プロジェクトです。時間の節約になったら、身近な人に紹介していただくのが一番の支えになります。次に欲しい機能をメールで教えていただくのも歓迎です。',
+        ],
+      },
+      {
+        heading: '制作者について',
+        paragraphs: [
+          'Vidtill は独立開発者 Zeng Xianbo（曾憲波）が設計・保守しています。ファイルをアップロードせずに動画からきれいなフレームを取り出したい、という自身の課題を解決するために作られました。',
+          '不具合の報告や機能リクエストなどは、tongboh@163.com まで直接ご連絡ください。',
         ],
       },
     ],
@@ -290,6 +318,13 @@ export const aboutContent: Record<string, AboutDoc> = {
           'Vidtill은 무료입니다. 다른 일과 병행해 유지하는 개인 프로젝트입니다. 시간을 아껴 주었다면 주변에 알려주시는 것이 가장 큰 도움이 됩니다. 다음에 보고 싶은 기능을 메일로 보내주셔도 좋습니다.',
         ],
       },
+      {
+        heading: '제작자 소개',
+        paragraphs: [
+          'Vidtill은 독립 개발자 Zeng Xianbo(曾宪波)가 설계하고 유지 관리합니다. 파일을 업로드하지 않고도 동영상에서 깨끗한 프레임을 추출하고 싶다는 문제를 해결하기 위해 만들었습니다.',
+          '버그 제보나 기능 제안은 tongboh@163.com으로 직접 연락해 주세요.',
+        ],
+      },
     ],
     contactLabel: '문의하기',
     contactText: '질문, 버그 신고, 기능 제안 모두 환영합니다. 들어온 메시지는 전부 읽습니다.',
@@ -342,6 +377,13 @@ export const aboutContent: Record<string, AboutDoc> = {
         heading: 'Pourquoi cela reste gratuit',
         paragraphs: [
           "Vidtill est gratuit. C’est un projet indépendant, maintenu en parallèle d'autres activités. S'il vous fait gagner du temps, le plus utile est d'en parler autour de vous — ou de nous écrire ce que vous aimeriez voir ensuite.",
+        ],
+      },
+      {
+        heading: 'Qui a créé Vidtill',
+        paragraphs: [
+          'Vidtill est conçu et maintenu par Zeng Xianbo (曾宪波), développeur indépendant. Il l’a créé pour résoudre un problème concret : extraire des images propres d’une vidéo sans jamais téléverser le fichier.',
+          'Pour signaler un bug, proposer une fonctionnalité ou discuter du projet, écrivez directement à tongboh@163.com.',
         ],
       },
     ],
@@ -399,6 +441,13 @@ export const aboutContent: Record<string, AboutDoc> = {
           'Vidtill ist kostenlos. Es ist ein unabhängiges Projekt, das neben anderer Arbeit gepflegt wird. Wenn es Ihnen Zeit spart, hilft am meisten, es weiterzuempfehlen — oder uns zu schreiben, was Sie als Nächstes sehen möchten.',
         ],
       },
+      {
+        heading: 'Wer Vidtill entwickelt',
+        paragraphs: [
+          'Vidtill wird von Zeng Xianbo (曾宪波), einem unabhängigen Entwickler, entworfen und gepflegt. Entstanden ist es aus einem konkreten Bedürfnis: saubere Frames aus einem Video zu holen, ohne die Datei hochzuladen.',
+          'Für Fehlerberichte, Funktionswünsche oder Fragen zum Projekt schreiben Sie bitte direkt an tongboh@163.com.',
+        ],
+      },
     ],
     contactLabel: 'Kontakt',
     contactText:
@@ -452,6 +501,13 @@ export const aboutContent: Record<string, AboutDoc> = {
         heading: 'Por qué sigue siendo gratis',
         paragraphs: [
           'Vidtill es gratuito. Es un proyecto independiente que se mantiene junto a otros trabajos. Si te ahorra tiempo, lo más útil es recomendarlo, o escribirnos qué te gustaría ver después.',
+        ],
+      },
+      {
+        heading: 'Quién creó Vidtill',
+        paragraphs: [
+          'Vidtill está diseñado y mantenido por Zeng Xianbo (曾宪波), un desarrollador independiente, para resolver una necesidad concreta: obtener fotogramas limpios de un vídeo sin subir el archivo a ningún servidor.',
+          'Para informar de errores, sugerir mejoras o hablar del proyecto, escríbele directamente a tongboh@163.com.',
         ],
       },
     ],
@@ -509,6 +565,13 @@ export const aboutContent: Record<string, AboutDoc> = {
           'O Vidtill é gratuito. É um projeto independente, mantido em paralelo a outros trabalhos. Se ele economiza seu tempo, o mais útil é indicá-lo a alguém — ou escrever contando o que você gostaria de ver em seguida.',
         ],
       },
+      {
+        heading: 'Quem criou o Vidtill',
+        paragraphs: [
+          'O Vidtill foi projetado e é mantido por Zeng Xianbo (曾宪波), um desenvolvedor independente, para resolver um problema específico: extrair quadros nítidos de um vídeo sem enviar o arquivo para lugar algum.',
+          'Para relatar bugs, sugerir recursos ou falar sobre o projeto, escreva diretamente para tongboh@163.com.',
+        ],
+      },
     ],
     contactLabel: 'Fale conosco',
     contactText:
@@ -562,6 +625,13 @@ export const aboutContent: Record<string, AboutDoc> = {
         heading: 'Perché resta gratuito',
         paragraphs: [
           'Vidtill è gratuito. È un progetto indipendente, mantenuto accanto ad altri lavori. Se ti fa risparmiare tempo, la cosa più utile è parlarne in giro — oppure scriverci cosa vorresti vedere in seguito.',
+        ],
+      },
+      {
+        heading: 'Chi ha creato Vidtill',
+        paragraphs: [
+          'Vidtill è progettato e mantenuto da Zeng Xianbo (曾宪波), uno sviluppatore indipendente, per risolvere un problema concreto: ottenere fotogrammi nitidi da un video senza caricare il file su alcun server.',
+          'Per segnalare bug, proporre funzionalità o parlare del progetto, scrivi direttamente a tongboh@163.com.',
         ],
       },
     ],

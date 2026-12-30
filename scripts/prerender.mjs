@@ -321,6 +321,8 @@ const routes = [
       heading: 'About Vidtill',
       body:
         'Vidtill is a free, browser-based video frame extractor built on a simple belief: your files are yours. It extracts frames directly in your browser, with no upload, no account and no watermark. For GIF and animated WebP export it runs an FFmpeg WebAssembly module locally on your device.',
+      extra:
+        '<p style="line-height:1.7">Designed and maintained by Zeng Xianbo (曾宪波), an independent developer. Contact: <a href="mailto:tongboh@163.com" style="color:#f59e0b">tongboh@163.com</a>.</p>',
     },
   },
   {
@@ -427,7 +429,8 @@ const routes = [
           description: a.en.excerpt,
           url: `${SITE_URL}/blog/${a.slug}`,
           datePublished: a.date,
-          author: { '@type': 'Organization', name: 'Vidtill' },
+          dateModified: a.updated || a.date,
+          author: { '@type': 'Person', name: 'Zeng Xianbo', url: `${SITE_URL}/about` },
         })),
       },
       {
@@ -466,10 +469,10 @@ const routes = [
         description: a.en.excerpt,
         url: `${SITE_URL}/blog/${a.slug}`,
         datePublished: a.date,
-        dateModified: a.date,
+        dateModified: a.updated || a.date,
         inLanguage: DEFAULT_LANG,
         mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/blog/${a.slug}` },
-        author: { '@type': 'Organization', name: 'Vidtill', url: SITE_URL },
+        author: { '@type': 'Person', name: 'Zeng Xianbo', url: `${SITE_URL}/about` },
         publisher: {
           '@type': 'Organization',
           name: 'Vidtill',
@@ -494,6 +497,7 @@ const routes = [
     noscript: {
       heading: a.en.title,
       body: a.en.excerpt,
+      extra: `<p style="font-size:.875rem;color:#a1a1aa">By Zeng Xianbo · Published ${a.date}${a.updated && a.updated !== a.date ? ` · Updated ${a.updated}` : ''}</p>`,
     },
     staticBody: ARTICLE_BODIES[a.slug],
   })),
@@ -534,7 +538,7 @@ ${alternates(pathname)}
     ...articles.map((a) =>
       entry({
         pathname: `/blog/${a.slug}`,
-        lastmod: a.date,
+        lastmod: a.updated || a.date,
         changefreq: 'monthly',
         priority: '0.7',
       })

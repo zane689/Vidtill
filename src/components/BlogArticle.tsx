@@ -24,6 +24,7 @@ interface ArticleContent {
   slug: string;
   title: string;
   date: string;
+  updated?: string;
   readTime: string;
   category: string;
   keywords: string[];
@@ -33,15 +34,16 @@ interface ArticleContent {
 const articleContents: Record<string, ArticleContent> = {
   'how-to-extract-frames-from-video-free-2025': {
     slug: 'how-to-extract-frames-from-video-free-2025',
-    title: 'How to Extract Frames from Video for Free (2025)',
+    title: 'How to Extract Frames from Video for Free',
     date: '2025-01-15',
+    updated: '2026-12-30',
     readTime: '8 min read',
     category: 'Tutorial',
     keywords: ['video frame extraction', 'free tools', 'screenshots', 'video to images'],
     content: (
       <>
         <p className="text-lg text-zinc-300 leading-relaxed mb-6">
-          Extracting frames from videos has become an essential skill for content creators, designers, and anyone working with visual media. Whether you need a perfect screenshot from a movie, frames for AI training data, or images for your design projects, this comprehensive guide will show you exactly how to extract frames from any video for free in 2025.
+          Extracting frames from videos has become an essential skill for content creators, designers, and anyone working with visual media. Whether you need a perfect screenshot from a movie, frames for AI training data, or images for your design projects, this comprehensive guide will show you exactly how to extract frames from any video for free in 2026.
         </p>
 
         <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Why Extract Frames from Videos?</h2>
@@ -160,13 +162,14 @@ const articleContents: Record<string, ArticleContent> = {
     slug: 'best-free-video-frame-extractor-tools',
     title: 'Best Free Video Frame Extractor Tools',
     date: '2025-01-12',
+    updated: '2026-12-28',
     readTime: '10 min read',
     category: 'Comparison',
     keywords: ['frame extractor', 'video tools', 'free software', 'comparison'],
     content: (
       <>
         <p className="text-lg text-zinc-300 leading-relaxed mb-6">
-          With so many video frame extraction tools available, choosing the right one can be overwhelming. We've tested and compared the best free options for 2025 to help you find the perfect tool for your needs.
+          With so many video frame extraction tools available, choosing the right one can be overwhelming. We've tested and compared the best free options available today to help you find the perfect tool for your needs.
         </p>
 
         <h2 className="text-xl sm:text-2xl font-bold text-white mt-8 mb-4">Top 5 Free Video Frame Extractors</h2>
@@ -404,6 +407,7 @@ const articleContents: Record<string, ArticleContent> = {
     slug: 'how-to-use-vidtill-for-video-screenshots',
     title: 'How to Use Vidtill for Video Screenshots',
     date: '2025-01-10',
+    updated: '2026-12-26',
     readTime: '6 min read',
     category: 'Guide',
     keywords: ['Vidtill', 'video screenshots', 'tutorial', 'how-to'],
@@ -527,6 +531,7 @@ const articleContents: Record<string, ArticleContent> = {
     slug: 'why-local-processing-better-for-privacy',
     title: 'Why Local Processing Is Better for Privacy',
     date: '2025-01-08',
+    updated: '2026-12-24',
     readTime: '7 min read',
     category: 'Privacy',
     keywords: ['privacy', 'local processing', 'security', 'data protection'],
@@ -672,6 +677,7 @@ const articleContents: Record<string, ArticleContent> = {
     slug: 'frame-extraction-for-ai-datasets-design',
     title: 'Frame Extraction for AI Datasets & Design',
     date: '2025-01-05',
+    updated: '2026-12-22',
     readTime: '9 min read',
     category: 'Professional',
     keywords: ['AI datasets', 'machine learning', 'design', 'frame extraction'],
@@ -1242,6 +1248,32 @@ const articleContents: Record<string, ArticleContent> = {
   },
 };
 
+/** 作者署名：与 AdSense 收款人、W-8BEN 及关于页保持一致的真实身份 */
+const AUTHOR_BY_LABEL: Record<string, string> = {
+  'zh-CN': '作者',
+  'zh-TW': '作者',
+  en: 'By',
+  ja: '著者',
+  ko: '작성자',
+  fr: 'Par',
+  de: 'Von',
+  es: 'Por',
+  pt: 'Por',
+  it: 'Di',
+};
+const AUTHOR_NAME: Record<string, string> = {
+  'zh-CN': '曾宪波',
+  'zh-TW': '曾憲波',
+  en: 'Zeng Xianbo',
+  ja: 'Zeng Xianbo（曾憲波）',
+  ko: 'Zeng Xianbo',
+  fr: 'Zeng Xianbo',
+  de: 'Zeng Xianbo',
+  es: 'Zeng Xianbo',
+  pt: 'Zeng Xianbo',
+  it: 'Zeng Xianbo',
+};
+
 export function BlogArticle({ slug, onNavigate }: BlogArticleProps) {
   const { currentLanguage, applyPageSEO } = useLanguage();
   const [isVisible, setIsVisible] = useState(false);
@@ -1287,12 +1319,18 @@ export function BlogArticle({ slug, onNavigate }: BlogArticleProps) {
           headline: title,
           description,
           url: `https://vidtill.com/blog/${slug}`,
+          datePublished: article?.date,
+          dateModified: article?.updated || article?.date,
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': `https://vidtill.com/blog/${slug}`,
           },
           inLanguage: currentLanguage,
-          author: { '@type': 'Organization', name: 'Vidtill', url: 'https://vidtill.com' },
+          author: {
+            '@type': 'Person',
+            name: 'Zeng Xianbo',
+            url: 'https://vidtill.com/about',
+          },
           publisher: {
             '@type': 'Organization',
             name: 'Vidtill',
@@ -1425,8 +1463,22 @@ export function BlogArticle({ slug, onNavigate }: BlogArticleProps) {
             {/* Meta Info */}
             <div className="flex flex-wrap items-center gap-4 text-sm text-zinc-400 mb-6">
               <div className="flex items-center gap-1.5">
+                <span className="text-zinc-500">{AUTHOR_BY_LABEL[currentLanguage] || 'By'}</span>
+                <a
+                  href="/about"
+                  className="text-amber-400 hover:text-amber-300 transition-colors font-medium"
+                >
+                  {AUTHOR_NAME[currentLanguage] || 'Zeng Xianbo'}
+                </a>
+              </div>
+              <div className="flex items-center gap-1.5">
                 <Calendar className="w-4 h-4" />
-                <span>{article.date}</span>
+                <span>
+                  {article.date}
+                  {article.updated && article.updated !== article.date
+                    ? ` · ${t('updatedLabel')} ${article.updated}`
+                    : ''}
+                </span>
               </div>
               <div className="flex items-center gap-1.5">
                 <Clock className="w-4 h-4" />
