@@ -23,6 +23,11 @@ export const BLOG_SLUGS = [
   'how-to-convert-video-to-gif',
   'mp4-to-jpg-convert-video-frames-to-images',
   'how-to-create-a-video-storyboard',
+  'jpeg-vs-png-vs-webp-video-frames',
+  'why-video-to-gif-files-get-huge',
+  'browser-local-video-frame-extraction-architecture',
+  'ffmpeg-extract-frames-exact-timestamp',
+  'video-screenshot-vs-frame-extraction',
 ] as const;
 
 export function isKnownSlug(slug: string): boolean {

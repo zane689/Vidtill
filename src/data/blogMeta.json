@@ -109,6 +109,71 @@
         "title": "如何从视频创建故事板",
         "excerpt": "把视频变成一整张分镜网格图：浏览器本地生成故事板与 FFmpeg tile 命令对比，附列数、时间戳和背景等可读性设置技巧。"
       }
+    },
+    {
+      "slug": "jpeg-vs-png-vs-webp-video-frames",
+      "date": "2026-12-27",
+      "readingTime": 10,
+      "en": {
+        "title": "JPG vs PNG vs WebP for Video Frames: Measured File Sizes and When to Use Each",
+        "excerpt": "A reproducible sips benchmark on a 1200×630 frame: JPEG q50 was 72,854 bytes while q100 hit 490,822. Real numbers, resolution crossover, and a format decision table."
+      },
+      "zh-CN": {
+        "title": "视频帧存 JPG、PNG 还是 WebP：实测体积与选择指南",
+        "excerpt": "用 sips 对 1200×630 帧做可复现实测：JPEG q50 仅 72,854 字节，q100 却达 490,822 字节。附分辨率交叉点、数据表与格式决策表。"
+      }
+    },
+    {
+      "slug": "why-video-to-gif-files-get-huge",
+      "date": "2026-12-26",
+      "readingTime": 11,
+      "en": {
+        "title": "Why Video-to-GIF Files Get Huge: A Measured Breakdown of Palette, Resolution, and Frame Rate",
+        "excerpt": "Real GIF89a encoding tests: 960×540 weighed 2,038,918 bytes; 480×270 at 5 fps dropped to 303,865 (−85.1%). The structural reasons and the order to cut size."
+      },
+      "zh-CN": {
+        "title": "视频转 GIF 为什么体积爆炸：调色板、分辨率与帧率实测拆解",
+        "excerpt": "真实 GIF89a 编码实测：960×540 达 2,038,918 字节，480×270 @5fps 降至 303,865（−85.1%）。拆解结构性原因与减体积的正确顺序。"
+      }
+    },
+    {
+      "slug": "browser-local-video-frame-extraction-architecture",
+      "date": "2026-12-25",
+      "readingTime": 12,
+      "en": {
+        "title": "How Browser-Only Video Frame Extraction Works: WebCodecs, FFmpeg.wasm, and the COEP Trade-off",
+        "excerpt": "Inside a no-upload frame extractor: native decode vs WebCodecs vs FFmpeg.wasm, measured page sizes, and why COOP/COEP is scoped to /app instead of the whole site."
+      },
+      "zh-CN": {
+        "title": "纯浏览器视频抽帧如何工作：WebCodecs、FFmpeg.wasm 与 COEP 取舍",
+        "excerpt": "拆解不上传的抽帧架构：原生解码、WebCodecs 与 FFmpeg.wasm 对比，实测页面体积，以及为何 COOP/COEP 只加在 /app 而非全站。"
+      }
+    },
+    {
+      "slug": "ffmpeg-extract-frames-exact-timestamp",
+      "date": "2026-12-24",
+      "readingTime": 10,
+      "en": {
+        "title": "Extracting an Exact Frame from Video: Timestamps, GOPs, and Why -ss Placement Matters",
+        "excerpt": "PTS vs DTS, keyframe seeking, -ss before or after -i, select=eq(n,...) and -vsync 0 — reproducible FFmpeg commands plus a symptom-to-fix checklist."
+      },
+      "zh-CN": {
+        "title": "精确提取视频某一帧：时间戳、GOP 与 -ss 位置的影响",
+        "excerpt": "PTS 与 DTS、关键帧定位、-ss 放在 -i 前后、select=eq(n,...) 与 -vsync 0：可复现 FFmpeg 命令与症状排查表。"
+      }
+    },
+    {
+      "slug": "video-screenshot-vs-frame-extraction",
+      "date": "2026-12-23",
+      "readingTime": 9,
+      "en": {
+        "title": "Video Screenshot vs. Frame Extraction: What Actually Differs and Which One to Use",
+        "excerpt": "A screenshot captures the composited screen; frame extraction decodes the native bitstream. Compare resolution, overlays, color pipeline, DRM, and the decision rules."
+      },
+      "zh-CN": {
+        "title": "视频截图与提取帧有什么区别？该用哪一个",
+        "excerpt": "截图捕获的是合成后的屏幕，抽帧解码的是原始码流。逐项对比分辨率、播放器控件、色彩管线、DRM 与适用场景。"
+      }
     }
   ]
 }

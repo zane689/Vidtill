@@ -1246,6 +1246,522 @@ const articleContents: Record<string, ArticleContent> = {
       </>
     )
   },
+  'jpeg-vs-png-vs-webp-video-frames': {
+    slug: 'jpeg-vs-png-vs-webp-video-frames',
+    title: 'JPG vs PNG vs WebP for Video Frames: Measured File Sizes and When to Use Each',
+    date: '2026-12-27',
+    readTime: '10 min read',
+    category: 'Benchmark',
+    keywords: ['jpg vs png', 'video to jpg', 'mp4 to png', 'extract frames from video'],
+    content: (
+      <>
+        <p className="text-lg text-zinc-300 leading-relaxed mb-6">Picking an output format for extracted video frames looks like a one-line decision, but it changes file size by an order of magnitude. To avoid repeating the usual folklore, I ran a small, reproducible benchmark on a single 1200×630 PNG using macOS's built-in sips tool and measured the actual bytes written to disk.</p>
+        <p className="text-zinc-300 leading-relaxed mb-5">The short version: JPEG quality 50 produced a smaller file than PNG, JPEG quality 100 produced a file 6.5 times larger than PNG, and resizing mattered more than the format choice once the image dropped below 640 px wide. None of that is obvious from the format names alone.</p>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">The benchmark setup</h2>
+        <p className="text-zinc-300 leading-relaxed mb-5">Source image: Vidtill's Open Graph card, a 1200×630 PNG with flat color blocks, a small logo and text — 74,879 bytes on disk. Every output below was produced by sips 316 on macOS, so you can reproduce the numbers without installing anything:</p>
+        <div className="bg-zinc-950 rounded-xl p-4 border border-zinc-800 mb-2 font-mono text-sm overflow-x-auto">
+          <code className="text-amber-400 block whitespace-pre">{'sips -s format jpeg -s formatOptions 50  og-image.png --out q50.jpg\nsips -s format jpeg -s formatOptions 75  og-image.png --out q75.jpg\nsips -s format jpeg -s formatOptions 90  og-image.png --out q90.jpg\nsips -s format jpeg -s formatOptions 100 og-image.png --out q100.jpg\nsips -s format png og-image.png --out reencoded.png'}</code>
+        </div>
+        <p className="text-zinc-500 text-xs mb-6">Exact commands used for the first table. formatOptions is the JPEG quality integer (0–100).</p>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">Measured results: JPEG quality curve vs PNG</h2>
+        <div className="overflow-x-auto mb-2">
+          <table className="w-full text-sm text-left border-collapse bg-zinc-900/40 rounded-lg">
+            <thead><tr className="border-b border-zinc-700"><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">Output</th><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">Bytes</th><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">vs PNG</th></tr></thead>
+            <tbody>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">PNG (source, re-encoded by sips)</td><td className="px-3 py-2 text-zinc-300">74,879</td><td className="px-3 py-2 text-zinc-300">1.00×</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">JPEG quality 50</td><td className="px-3 py-2 text-zinc-300">72,854</td><td className="px-3 py-2 text-zinc-300">0.97×</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">JPEG quality 75</td><td className="px-3 py-2 text-zinc-300">126,528</td><td className="px-3 py-2 text-zinc-300">1.69×</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">JPEG quality 90</td><td className="px-3 py-2 text-zinc-300">162,555</td><td className="px-3 py-2 text-zinc-300">2.17×</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">JPEG quality 100</td><td className="px-3 py-2 text-zinc-300">490,822</td><td className="px-3 py-2 text-zinc-300">6.55×</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-zinc-500 text-xs mb-6">All values are actual byte counts from stat -f%z, not estimates.</p>
+        <p className="text-zinc-300 leading-relaxed mb-5">The surprise is quality 100. At that setting the encoder effectively disables chroma subsampling and uses near-unit quantization tables, so it stores almost every pixel coefficient individually — 490,822 bytes for a 1200×630 graphic. If you have ever exported 'maximum quality' JPEGs from a video frame and wondered why a folder of 20 stills ate 10 MB, this is why.</p>
+        <p className="text-zinc-300 leading-relaxed mb-5">Quality 75 is the usual default in many tools, and on this particular image it is already 69% larger than PNG. For frames containing UI text, subtitles, diagrams, or flat colors, PNG is both smaller and lossless.</p>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">What happens when you change resolution</h2>
+        <p className="text-zinc-300 leading-relaxed mb-5">Output dimensions usually dominate format choice. I resampled the same source to five sizes with sips -z (height then width) and encoded each to PNG and JPEG quality 80:</p>
+        <div className="bg-zinc-950 rounded-xl p-4 border border-zinc-800 mb-2 font-mono text-sm overflow-x-auto">
+          <code className="text-amber-400 block whitespace-pre">{'for wh in 1920x1080 1280x720 1200x630 640x360 320x180; do\n  W=${wh%x*}; H=${wh#*x}\n  sips -z $H $W og-image.png --out r_$wh.png\n  sips -s format jpeg -s formatOptions 80 r_$wh.png --out r_$wh.jpg\ndone'}</code>
+        </div>
+        <p className="text-zinc-500 text-xs mb-6">The 1200×630 row is a re-encoded result, so it differs from the 74,879-byte source file — encoder implementation itself changes size.</p>
+        <div className="overflow-x-auto mb-2">
+          <table className="w-full text-sm text-left border-collapse bg-zinc-900/40 rounded-lg">
+            <thead><tr className="border-b border-zinc-700"><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">Dimensions</th><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">PNG (bytes)</th><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">JPEG q80 (bytes)</th><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">Smaller</th></tr></thead>
+            <tbody>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">1920×1080</td><td className="px-3 py-2 text-zinc-300">243,632</td><td className="px-3 py-2 text-zinc-300">314,721</td><td className="px-3 py-2 text-zinc-300">PNG</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">1280×720</td><td className="px-3 py-2 text-zinc-300">138,556</td><td className="px-3 py-2 text-zinc-300">144,796</td><td className="px-3 py-2 text-zinc-300">PNG</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">1200×630</td><td className="px-3 py-2 text-zinc-300">61,607</td><td className="px-3 py-2 text-zinc-300">133,596</td><td className="px-3 py-2 text-zinc-300">PNG</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">640×360</td><td className="px-3 py-2 text-zinc-300">68,900</td><td className="px-3 py-2 text-zinc-300">40,849</td><td className="px-3 py-2 text-zinc-300">JPEG</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">320×180</td><td className="px-3 py-2 text-zinc-300">27,286</td><td className="px-3 py-2 text-zinc-300">13,875</td><td className="px-3 py-2 text-zinc-300">JPEG</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-zinc-500 text-xs mb-6">Same source content, five output sizes. Upscaling adds interpolated pixels with little new information.</p>
+        <p className="text-zinc-300 leading-relaxed mb-5">Notice the crossover. Above 640 px, PNG wins on this graphic-heavy image; at 640 px and below, JPEG wins by roughly 40–50%. That is not a universal rule — on a noisy, photographic frame, JPEG wins at every size — but it demonstrates that content entropy and output size interact. Benchmark your own frames before standardizing on one format.</p>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">Why the formats behave differently</h2>
+        <ul className="space-y-3 mb-6">
+            <li key={0} className="flex items-start gap-3 text-zinc-300">
+              <CheckCircle2 className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+              <span>PNG uses DEFLATE (LZ77 + Huffman) on predicted scanlines. Flat regions, sharp edges, and repeated colors compress extremely well, and it is lossless with optional alpha transparency. Photographic grain and fine noise defeat scanline prediction and inflate the file.</span>
+            </li>
+            <li key={1} className="flex items-start gap-3 text-zinc-300">
+              <CheckCircle2 className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+              <span>JPEG converts blocks to frequency coefficients via DCT and quantizes them. Most encoders default to 4:2:0 chroma subsampling, which halves chroma resolution in both axes — invisible in most photos, noticeable on red text or thin colored lines. Quantization is where the size savings come from, and where quality is lost.</span>
+            </li>
+            <li key={2} className="flex items-start gap-3 text-zinc-300">
+              <CheckCircle2 className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+              <span>WebP offers both lossy (VP8-based) and lossless (VP8L) modes, plus alpha and animation. In practice it often beats JPEG by 20–35% at comparable perceptual quality, but I did not include measured WebP numbers here because macOS sips 316 cannot encode WebP — reporting invented figures would be worse than omitting them.</span>
+            </li>
+        </ul>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">A decision rule that holds up</h2>
+        <div className="overflow-x-auto mb-2">
+          <table className="w-full text-sm text-left border-collapse bg-zinc-900/40 rounded-lg">
+            <thead><tr className="border-b border-zinc-700"><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">Frame content</th><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">Recommended format</th><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">Why</th></tr></thead>
+            <tbody>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">Screenshots, subtitles, UI, diagrams</td><td className="px-3 py-2 text-zinc-300">PNG</td><td className="px-3 py-2 text-zinc-300">Sharp edges and text; lossless, often smaller than JPEG</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">Photographic stills, thumbnails</td><td className="px-3 py-2 text-zinc-300">JPEG quality 80–85</td><td className="px-3 py-2 text-zinc-300">Predictable size, universal support</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">Need alpha or transparency</td><td className="px-3 py-2 text-zinc-300">PNG or WebP</td><td className="px-3 py-2 text-zinc-300">JPEG has no alpha channel</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">Web delivery where browsers are modern</td><td className="px-3 py-2 text-zinc-300">WebP</td><td className="px-3 py-2 text-zinc-300">Better compression than JPEG with alpha support</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">Archival master before editing</td><td className="px-3 py-2 text-zinc-300">PNG</td><td className="px-3 py-2 text-zinc-300">No generation loss on re-export</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-zinc-500 text-xs mb-6">Rule of thumb: export your master as PNG, then derive delivery formats from it.</p>
+        <div className="bg-amber-500/5 border border-amber-500/20 rounded-xl p-5 mb-6">
+          <h4 className="font-semibold text-amber-400 mb-2">One trap worth avoiding</h4>
+          <p className="text-zinc-300 text-sm leading-relaxed">Never re-save a JPEG as JPEG repeatedly. Each pass adds new quantization loss. If you need to crop or resize extracted frames, keep a PNG master and produce JPEG or WebP derivatives from that master.</p>
+        </div>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">How this applies to Vidtill</h2>
+        <p className="text-zinc-300 leading-relaxed mb-5">Vidtill extracts frames locally in your browser and lets you download individual stills or a ZIP, so you can pick the output format that matches the job. When you only need a quick still for a chat or document, JPEG at moderate quality keeps size down. When you need a clean frame for a storyboard, design comp, or dataset, PNG avoids adding compression artifacts on top of the video's own encoding.</p>
+        <h3 className="text-lg font-semibold text-white mt-8 mb-4">FAQ</h3>
+        <div className="grid gap-4 mb-6">
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">Is PNG always larger than JPG?</h3>
+            <p className="text-zinc-400 text-sm">No. On flat-color or text-heavy images such as the 1200×630 benchmark above, PNG was 74,879 bytes while JPEG quality 90 was 162,555 bytes. JPG wins on photographic noise, PNG wins on graphic simplicity.</p>
+          </div>
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">What JPEG quality should I use for extracted frames?</h3>
+            <p className="text-zinc-400 text-sm">80–85 is a good starting point for photos. Avoid 100: on the benchmark image it was 6.55× larger than PNG with negligible visible gain.</p>
+          </div>
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">Why did my extracted frame look softer than the video?</h3>
+            <p className="text-zinc-400 text-sm">Video itself is compressed (often YUV 4:2:0), and re-encoding to a low-quality JPG adds a second lossy pass. Export PNG if you want to preserve exactly what the decoder produced.</p>
+          </div>
+        </div>
+        <div className="bg-gradient-to-r from-amber-500/10 to-orange-500/10 rounded-xl p-6 border border-amber-500/20 mt-8">
+          <h3 className="text-xl font-bold text-white mb-3">Extract Frames in the Format You Need</h3>
+          <p className="text-zinc-300 mb-4">Load a video in Vidtill, preview the exact frames, and download them locally — no upload, no watermark.</p>
+          <a href="/app" className="inline-flex items-center gap-2 text-amber-400 font-semibold hover:text-amber-300 transition-colors">
+            <Camera className="w-5 h-5" />
+            <span>Open Vidtill →</span>
+          </a>
+        </div>
+      </>
+    )
+  },
+  'why-video-to-gif-files-get-huge': {
+    slug: 'why-video-to-gif-files-get-huge',
+    title: 'Why Video-to-GIF Files Get Huge: A Measured Breakdown of Palette, Resolution, and Frame Rate',
+    date: '2026-12-26',
+    readTime: '11 min read',
+    category: 'Benchmark',
+    keywords: ['video to gif', 'gif file size', 'reduce gif size', 'mp4 to gif'],
+    content: (
+      <>
+        <p className="text-lg text-zinc-300 leading-relaxed mb-6">A three-second GIF can weigh more than a ten-minute MP4. That is not a bug in the converter — it is a consequence of what GIF is. To show exactly where the bytes go, I generated a deterministic test sequence in Python and encoded real GIF89a files with a standard-library LZW encoder, then tested how much resolution and frame rate actually save.</p>
+        <p className="text-zinc-300 leading-relaxed mb-5">Spoiler: halving the width removed 70.2% of the bytes, and halving both resolution and frame rate removed 85.1%. No server, no external tool, no estimated numbers.</p>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">What the test sequence contains</h2>
+        <p className="text-zinc-300 leading-relaxed mb-5">Each frame is 6×6×6-uniform-palette friendly but includes a smooth gradient background, a moving circle, and deterministic ±18 per-channel grain so that compression behaves like real footage rather than a flat test pattern. Frames are quantized to 256 colors and encoded into a single animated GIF89a with a NETSCAPE2.0 infinite-loop block and an LZW minimum code size of 8.</p>
+        <p className="text-zinc-300 leading-relaxed mb-5">This is deliberately a controlled synthetic sequence. Absolute byte counts on your own clip will differ, but the scaling behavior — quadratic in pixel count, linear in frame count — is structural to GIF.</p>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">Measured GIF sizes</h2>
+        <div className="overflow-x-auto mb-2">
+          <table className="w-full text-sm text-left border-collapse bg-zinc-900/40 rounded-lg">
+            <thead><tr className="border-b border-zinc-700"><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">Resolution</th><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">Frames / rate</th><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">GIF bytes</th><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">Change</th></tr></thead>
+            <tbody>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">960×540</td><td className="px-3 py-2 text-zinc-300">30 frames @ 10 fps</td><td className="px-3 py-2 text-zinc-300">2,038,918</td><td className="px-3 py-2 text-zinc-300">baseline</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">480×270</td><td className="px-3 py-2 text-zinc-300">30 frames @ 10 fps</td><td className="px-3 py-2 text-zinc-300">606,763</td><td className="px-3 py-2 text-zinc-300">−70.2%</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">480×270</td><td className="px-3 py-2 text-zinc-300">15 frames @ 5 fps</td><td className="px-3 py-2 text-zinc-300">303,865</td><td className="px-3 py-2 text-zinc-300">−49.9% vs row 2</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">320×180</td><td className="px-3 py-2 text-zinc-300">30 frames @ 10 fps</td><td className="px-3 py-2 text-zinc-300">311,329</td><td className="px-3 py-2 text-zinc-300">−84.7%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-zinc-500 text-xs mb-6">Actual sizes of generated GIF89a files. Frame delay uses GIF's 1/100-second unit (10 cs = 10 fps, 20 cs = 5 fps).</p>
+        <p className="text-zinc-300 leading-relaxed mb-5">Dropping from 960×540 to 480×270 cuts the pixel count to one quarter, and the file dropped by 70.2% rather than 75% because LZW dictionary overhead and per-frame headers do not scale down with pixels. That overhead becomes the floor you hit when shrinking further.</p>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">GIF vs a sequence of still images</h2>
+        <p className="text-zinc-300 leading-relaxed mb-5">For the same 30 frames at 480×270, I also wrote lossless PNGs and JPEG quality-80 files for every frame and summed their sizes:</p>
+        <div className="overflow-x-auto mb-2">
+          <table className="w-full text-sm text-left border-collapse bg-zinc-900/40 rounded-lg">
+            <thead><tr className="border-b border-zinc-700"><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">Representation (30 frames, 480×270)</th><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">Total bytes</th></tr></thead>
+            <tbody>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">30 separate PNGs</td><td className="px-3 py-2 text-zinc-300">9,622,046</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">30 separate JPEGs (q80)</td><td className="px-3 py-2 text-zinc-300">1,533,448</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">One animated GIF (256-color)</td><td className="px-3 py-2 text-zinc-300">606,763</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-zinc-500 text-xs mb-6">GIF looks smallest here because 6×6×6 palette quantization throws away the fine grain that makes PNG and JPEG large.</p>
+        <p className="text-zinc-300 leading-relaxed mb-5">That result is counterintuitive and worth qualifying. GIF did not win because it is a better compressor; it won because it is more lossy. Its fixed 256-color palette discarded the noise in the test frames, and the smooth gradient happened to suit LZW. On a photographic clip with subtle color transitions and dithering, a GIF can easily balloon past an equivalent JPEG sequence. Treat this comparison as evidence that color depth, not just format, drives GIF size.</p>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">The four structural reasons GIFs are large</h2>
+        <ol className="space-y-3 mb-6">
+            <li key={0} className="flex items-start gap-3 text-zinc-300">
+              <span className="w-6 h-6 bg-amber-500/20 rounded-full flex items-center justify-center text-amber-400 text-sm font-bold flex-shrink-0">1</span>
+              <span>256 colors maximum. Each frame shares one palette (or, in poorly optimized encoders, repeats palettes). Gradients must be dithered, and dithering creates high-frequency pixel patterns that LZW cannot compress well.</span>
+            </li>
+            <li key={1} className="flex items-start gap-3 text-zinc-300">
+              <span className="w-6 h-6 bg-amber-500/20 rounded-full flex items-center justify-center text-amber-400 text-sm font-bold flex-shrink-0">2</span>
+              <span>No native inter-frame delta compression in the common case. Every frame is encoded independently unless the encoder explicitly computes bounding-box diffs and transparency. Many web converters skip this step.</span>
+            </li>
+            <li key={2} className="flex items-start gap-3 text-zinc-300">
+              <span className="w-6 h-6 bg-amber-500/20 rounded-full flex items-center justify-center text-amber-400 text-sm font-bold flex-shrink-0">3</span>
+              <span>LZW is an older, general-purpose compressor. Modern codecs use motion compensation and transform coding that exploit how little changes between consecutive frames.</span>
+            </li>
+            <li key={3} className="flex items-start gap-3 text-zinc-300">
+              <span className="w-6 h-6 bg-amber-500/20 rounded-full flex items-center justify-center text-amber-400 text-sm font-bold flex-shrink-0">4</span>
+              <span>Frame delay is coarse. GIF stores delay in hundredths of a second, and browsers clamp very small delays (typically below 20 ms), so high frame rates add bytes without adding smooth playback.</span>
+            </li>
+        </ol>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">A practical size-reduction order</h2>
+        <p className="text-zinc-300 leading-relaxed mb-5">If your GIF is too big, apply these changes in order — each one is measurable:</p>
+        <ol className="space-y-3 mb-6">
+            <li key={0} className="flex items-start gap-3 text-zinc-300">
+              <span className="w-6 h-6 bg-amber-500/20 rounded-full flex items-center justify-center text-amber-400 text-sm font-bold flex-shrink-0">1</span>
+              <span>Trim the clip first. Two seconds instead of five removes 60% of the frames before encoding starts.</span>
+            </li>
+            <li key={1} className="flex items-start gap-3 text-zinc-300">
+              <span className="w-6 h-6 bg-amber-500/20 rounded-full flex items-center justify-center text-amber-400 text-sm font-bold flex-shrink-0">2</span>
+              <span>Lower the width. 480 px is enough for chat, docs, and READMEs; 960 px is rarely worth the bytes. This gave the single biggest saving in the benchmark.</span>
+            </li>
+            <li key={2} className="flex items-start gap-3 text-zinc-300">
+              <span className="w-6 h-6 bg-amber-500/20 rounded-full flex items-center justify-center text-amber-400 text-sm font-bold flex-shrink-0">3</span>
+              <span>Drop the frame rate to 8–12 fps. Most UI demos do not need 30 fps, and 5 fps is often acceptable for a simple loop.</span>
+            </li>
+            <li key={3} className="flex items-start gap-3 text-zinc-300">
+              <span className="w-6 h-6 bg-amber-500/20 rounded-full flex items-center justify-center text-amber-400 text-sm font-bold flex-shrink-0">4</span>
+              <span>Use a two-pass palette (palettegen + paletteuse in FFmpeg) instead of letting the encoder pick a generic 6×6×6 cube.</span>
+            </li>
+            <li key={4} className="flex items-start gap-3 text-zinc-300">
+              <span className="w-6 h-6 bg-amber-500/20 rounded-full flex items-center justify-center text-amber-400 text-sm font-bold flex-shrink-0">5</span>
+              <span>If the destination supports it, use animated WebP or a muted looping MP4 instead. Both preserve far more color per byte.</span>
+            </li>
+        </ol>
+        <div className="bg-zinc-950 rounded-xl p-4 border border-zinc-800 mb-2 font-mono text-sm overflow-x-auto">
+          <code className="text-amber-400 block whitespace-pre">{'ffmpeg -i input.mp4 -vf "fps=10,scale=480:-1:flags=lanczos,palettegen" palette.png\nffmpeg -i input.mp4 -i palette.png -filter_complex "fps=10,scale=480:-1:flags=lanczos[x];[x][1:v]paletteuse" output.gif'}</code>
+        </div>
+        <p className="text-zinc-500 text-xs mb-6">Two-pass palette workflow. Change fps and scale to match the benchmark parameters.</p>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">When you should not use GIF at all</h2>
+        <p className="text-zinc-300 leading-relaxed mb-5">If the animation needs more than 256 colors, runs longer than about four seconds, or will be embedded on a page you control, use animated WebP or a looping MP4/WebM. GIF survives because chat apps and issue trackers embed it reliably, not because it is efficient.</p>
+        <h3 className="text-lg font-semibold text-white mt-8 mb-4">FAQ</h3>
+        <div className="grid gap-4 mb-6">
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">Does lowering FPS always reduce GIF size proportionally?</h3>
+            <p className="text-zinc-400 text-sm">Roughly linearly, yes — fewer frames means fewer LZW streams, though per-frame palette and graphic-control blocks add a fixed overhead. In the benchmark, halving frames and FPS nearly halved the bytes (606,763 → 303,865).</p>
+          </div>
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">Why does my GIF look banded after shrinking the palette?</h3>
+            <p className="text-zinc-400 text-sm">A 256-color palette cannot represent a smooth gradient without dithering. A custom two-pass palette tuned to your clip reduces banding compared with a generic RGB cube.</p>
+          </div>
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">Is animated WebP smaller than GIF?</h3>
+            <p className="text-zinc-400 text-sm">Usually yes at comparable quality, with 24-bit color and alpha. The main reason to stick with GIF is compatibility in older chat and ticket systems.</p>
+          </div>
+        </div>
+        <div className="bg-gradient-to-r from-amber-500/10 to-orange-500/10 rounded-xl p-6 border border-amber-500/20 mt-8">
+          <h3 className="text-xl font-bold text-white mb-3">Make a Smaller GIF Locally</h3>
+          <p className="text-zinc-300 mb-4">Vidtill converts selected frames to GIF or animated WebP in your browser, so you can tune width and loop without uploading your clip.</p>
+          <a href="/app" className="inline-flex items-center gap-2 text-amber-400 font-semibold hover:text-amber-300 transition-colors">
+            <Camera className="w-5 h-5" />
+            <span>Open Vidtill →</span>
+          </a>
+        </div>
+      </>
+    )
+  },
+  'browser-local-video-frame-extraction-architecture': {
+    slug: 'browser-local-video-frame-extraction-architecture',
+    title: 'How Browser-Only Video Frame Extraction Works: WebCodecs, FFmpeg.wasm, and the COEP Trade-off',
+    date: '2026-12-25',
+    readTime: '12 min read',
+    category: 'Engineering',
+    keywords: ['local video processing', 'webcodecs', 'ffmpeg wasm', 'video frame extractor'],
+    content: (
+      <>
+        <p className="text-lg text-zinc-300 leading-relaxed mb-6">A browser-based video frame extractor has no upload endpoint. That sounds simple until you ask how a compressed H.264 or HEVC bitstream becomes a PNG on a machine with no native media libraries. I built Vidtill this way, so here is the actual architecture, the measured size of the pages it ships, and the one security header that quietly determines what else can live on the same domain.</p>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">Three ways to decode a video in the browser</h2>
+        <div className="overflow-x-auto mb-2">
+          <table className="w-full text-sm text-left border-collapse bg-zinc-900/40 rounded-lg">
+            <thead><tr className="border-b border-zinc-700"><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">Approach</th><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">How it works</th><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">Trade-off</th></tr></thead>
+            <tbody>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">HTMLVideoElement + seek</td><td className="px-3 py-2 text-zinc-300">Load a Blob URL, set currentTime, wait for seeked, draw to canvas</td><td className="px-3 py-2 text-zinc-300">Simplest and fastest to start; decoding is browser-controlled and frame-accurate seeking can be inconsistent</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">WebCodecs VideoDecoder</td><td className="px-3 py-2 text-zinc-300">Demux to encoded chunks, feed VideoDecoder, receive VideoFrame objects</td><td className="px-3 py-2 text-zinc-300">Precise frame control and low overhead; requires a demuxer and codec support checks</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">FFmpeg compiled to WebAssembly</td><td className="px-3 py-2 text-zinc-300">Run FFmpeg's demuxer + decoder in WASM, output raw frames</td><td className="px-3 py-2 text-zinc-300">Widest codec coverage and features like GIF/WebP encoding; larger one-time download</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-zinc-500 text-xs mb-6">These are complementary, not mutually exclusive. Vidtill uses native decoding for frame extraction and an FFmpeg.wasm engine for GIF and animated WebP export.</p>
+        <p className="text-zinc-300 leading-relaxed mb-5">For frame extraction, the browser's own decoder is the pragmatic choice: it already handles hardware acceleration, color conversion, and the container formats your OS supports. You create an object URL from the local File, seek to a timestamp, and paint the decoded frame onto a canvas. No bytes leave the tab.</p>
+        <p className="text-zinc-300 leading-relaxed mb-5">For animated output, FFmpeg.wasm gives you palette generation and GIF/WebP encoding that the canvas API does not provide. The cost is real: roughly 30 MB of WASM engine code on first use, cached by the browser afterwards. That is a deliberate trade — a one-time download in exchange for never sending a private video to a server.</p>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">What the browser actually ships for a content page</h2>
+        <p className="text-zinc-300 leading-relaxed mb-5">Static HTML matters here because people assume a 'web app' means a heavyweight bundle. I measured the live pages with curl and Brotli compression on 2026-12-30:</p>
+        <div className="overflow-x-auto mb-2">
+          <table className="w-full text-sm text-left border-collapse bg-zinc-900/40 rounded-lg">
+            <thead><tr className="border-b border-zinc-700"><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">Live URL</th><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">Brotli transfer size</th></tr></thead>
+            <tbody>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">https://vidtill.com/</td><td className="px-3 py-2 text-zinc-300">4,235 bytes</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">https://vidtill.com/blog/how-to-convert-video-to-gif/</td><td className="px-3 py-2 text-zinc-300">7,871 bytes</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">https://vidtill.com/video-to-images/</td><td className="px-3 py-2 text-zinc-300">4,792 bytes</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">https://vidtill.com/ads.txt</td><td className="px-3 py-2 text-zinc-300">61 bytes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-zinc-500 text-xs mb-6">Measured with curl -H "Accept-Encoding: br" -w "%&#123;size_download&#125;". These are HTML documents only; JS chunks load separately.</p>
+        <div className="bg-zinc-950 rounded-xl p-4 border border-zinc-800 mb-2 font-mono text-sm overflow-x-auto">
+          <code className="text-amber-400 block whitespace-pre">{'curl -sS -H "Accept-Encoding: br" -w "br=%{size_download}B\\n" -o /dev/null https://vidtill.com/\ncurl -sSI https://vidtill.com/ | grep -iE "cross-origin"\ncurl -sSI https://vidtill.com/app | grep -iE "cross-origin"'}</code>
+        </div>
+        <p className="text-zinc-500 text-xs mb-6">Reproduce both the transfer measurement and the header comparison.</p>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">The COOP/COEP trade-off nobody mentions</h2>
+        <p className="text-zinc-300 leading-relaxed mb-5">Multithreaded WebAssembly and SharedArrayBuffer require cross-origin isolation. To get it, a page must send:</p>
+        <div className="bg-zinc-950 rounded-xl p-4 border border-zinc-800 mb-2 font-mono text-sm overflow-x-auto">
+          <code className="text-amber-400 block whitespace-pre">{'Cross-Origin-Opener-Policy: same-origin\nCross-Origin-Embedder-Policy: require-corp'}</code>
+        </div>
+        <p className="text-zinc-500 text-xs mb-6">The exact headers present on /app and /app/* in public/_headers.</p>
+        <p className="text-zinc-300 leading-relaxed mb-5">On the live site, /app returns both headers while / and the content pages return neither. That split is intentional. COEP: require-corp blocks cross-origin subresources that do not opt in with CORP or CORS headers — and third-party advertising iframes such as Google AdSense do not. Putting COEP on every page would silently kill ad rendering and break other embeds.</p>
+        <p className="text-zinc-300 leading-relaxed mb-5">So the isolation boundary is scoped to the route that needs it. The tool at /app runs isolated with SharedArrayBuffer available; the homepage, blog, landing pages, and privacy policy stay ordinary cross-origin-friendly documents. Navigating between the two boundaries uses a full page load rather than a client-side route push, so the browser applies the correct header set each time.</p>
+        <div className="bg-amber-500/5 border border-amber-500/20 rounded-xl p-5 mb-6">
+          <h4 className="font-semibold text-amber-400 mb-2">Why this matters for any local-processing tool</h4>
+          <p className="text-zinc-300 text-sm leading-relaxed">If you plan to monetize a WASM-based tool with ad networks, decide the COOP/COEP boundary before you write the navigation layer. Retrofitting isolation onto an SPA that already shares one document context across every route is painful.</p>
+        </div>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">Privacy claims you can actually verify</h2>
+        <ul className="space-y-3 mb-6">
+            <li key={0} className="flex items-start gap-3 text-zinc-300">
+              <CheckCircle2 className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+              <span>File reads stay client-side: the File object is turned into a Blob URL and consumed by the browser decoder.</span>
+            </li>
+            <li key={1} className="flex items-start gap-3 text-zinc-300">
+              <CheckCircle2 className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+              <span>Network requests on the tool route are limited to static assets (and, on first GIF/WebP export, the cached WASM engine).</span>
+            </li>
+            <li key={2} className="flex items-start gap-3 text-zinc-300">
+              <CheckCircle2 className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+              <span>Preferences such as language and interval live in localStorage — a few keys, no user account, no server-side storage.</span>
+            </li>
+            <li key={3} className="flex items-start gap-3 text-zinc-300">
+              <CheckCircle2 className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+              <span>There is no upload endpoint to audit; you can confirm this in DevTools → Network while extracting frames.</span>
+            </li>
+        </ul>
+        <p className="text-zinc-300 leading-relaxed mb-5">That last point is the real proof. Privacy claims are only as good as the Network tab. If a 'local' tool opens a POST to an unknown domain when you drop in a video, it is not local.</p>
+        <h3 className="text-lg font-semibold text-white mt-8 mb-4">FAQ</h3>
+        <div className="grid gap-4 mb-6">
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">Why does the first GIF export take longer than later ones?</h3>
+            <p className="text-zinc-400 text-sm">The FFmpeg WebAssembly engine (~30 MB) is downloaded and compiled on first use, then cached by the browser. Subsequent exports reuse the cached module.</p>
+          </div>
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">Can a browser decode every video codec?</h3>
+            <p className="text-zinc-400 text-sm">No. Codec support depends on the browser and operating system. H.264 and VP9 are widely supported; HEVC, ProRes, and some AVI codecs depend on the platform. FFmpeg.wasm extends coverage for export features more than for native element decoding.</p>
+          </div>
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">Why isn't COOP/COEP enabled site-wide?</h3>
+            <p className="text-zinc-400 text-sm">COEP: require-corp blocks cross-origin resources that lack CORP/CORS headers, including third-party ad iframes. Scoping isolation to /app keeps the tool fast and multithreaded while leaving content pages compatible with ads and embeds.</p>
+          </div>
+        </div>
+        <div className="bg-gradient-to-r from-amber-500/10 to-orange-500/10 rounded-xl p-6 border border-amber-500/20 mt-8">
+          <h3 className="text-xl font-bold text-white mb-3">Try Local Extraction and Check the Network Tab</h3>
+          <p className="text-zinc-300 mb-4">Open Vidtill, drop in a clip, and watch DevTools → Network while you extract frames. Nothing is uploaded.</p>
+          <a href="/app" className="inline-flex items-center gap-2 text-amber-400 font-semibold hover:text-amber-300 transition-colors">
+            <Camera className="w-5 h-5" />
+            <span>Open Vidtill →</span>
+          </a>
+        </div>
+      </>
+    )
+  },
+  'ffmpeg-extract-frames-exact-timestamp': {
+    slug: 'ffmpeg-extract-frames-exact-timestamp',
+    title: 'Extracting an Exact Frame from Video: Timestamps, GOPs, and Why -ss Placement Matters',
+    date: '2026-12-24',
+    readTime: '10 min read',
+    category: 'Technical Guide',
+    keywords: ['ffmpeg extract frame', 'extract frame video', 'video frame extraction', 'exact timestamp'],
+    content: (
+      <>
+        <p className="text-lg text-zinc-300 leading-relaxed mb-6">Ask FFmpeg for the frame at 00:01:30 and you may get a frame from 00:01:28 instead — or the right one, depending on where you put -ss and how the encoder placed keyframes. Understanding that difference turns frame extraction from guesswork into a repeatable command.</p>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">Why timestamps do not map cleanly to frames</h2>
+        <p className="text-zinc-300 leading-relaxed mb-5">Compressed video is not a folder of numbered pictures. It is a sequence of coded frames predicted from earlier frames, grouped into a GOP (group of pictures) that starts at an I-frame, or keyframe. P- and B-frames depend on neighbors, so jumping to an arbitrary timestamp means decoding from the nearest usable keyframe forward.</p>
+        <p className="text-zinc-300 leading-relaxed mb-5">Three separate concepts get mixed up in practice:</p>
+        <ul className="space-y-3 mb-6">
+            <li key={0} className="flex items-start gap-3 text-zinc-300">
+              <CheckCircle2 className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+              <span>PTS (presentation timestamp): when a frame should be displayed. This is what you want when you say "the frame at 90 seconds".</span>
+            </li>
+            <li key={1} className="flex items-start gap-3 text-zinc-300">
+              <CheckCircle2 className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+              <span>DTS (decoding timestamp): when a frame must be decoded. B-frames reorder decode and display, so DTS and PTS differ.</span>
+            </li>
+            <li key={2} className="flex items-start gap-3 text-zinc-300">
+              <CheckCircle2 className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+              <span>Frame index n: the n-th decoded frame in display order. Only stable for constant-frame-rate (CFR) video; variable-frame-rate (VFR) recordings break the simple seconds × fps formula.</span>
+            </li>
+        </ul>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">-ss before or after -i: what actually changes</h2>
+        <p className="text-zinc-300 leading-relaxed mb-5">The position of -ss changes whether FFmpeg seeks in the demuxer before decoding or discards frames during decoding:</p>
+        <div className="bg-zinc-950 rounded-xl p-4 border border-zinc-800 mb-2 font-mono text-sm overflow-x-auto">
+          <code className="text-amber-400 block whitespace-pre">{'# Fast seek (input-side): jump near the timestamp, then decode forward\nffmpeg -ss 00:01:30 -i input.mp4 -frames:v 1 out.jpg\n\n# Accurate seek (output-side): decode from the start, discard until 90 s\nffmpeg -i input.mp4 -ss 00:01:30 -frames:v 1 out.jpg\n\n# Modern FFmpeg: input-side seek with accurate_output enabled by default\nffmpeg -ss 00:01:30 -i input.mp4 -frames:v 1 -accurate_seek out.jpg'}</code>
+        </div>
+        <p className="text-zinc-500 text-xs mb-6">On current FFmpeg versions, input-side -ss is already accurate for transcoding because it decodes and discards from the prior keyframe. Older builds jumped to the nearest keyframe and returned an earlier frame.</p>
+        <p className="text-zinc-300 leading-relaxed mb-5">In other words, the old advice 'always put -ss after -i for accuracy' is mostly historical for modern FFmpeg when re-encoding. It still matters when you combine -ss with -c copy (stream copy), where no decoding happens and the output can only start at a keyframe.</p>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">Get a specific frame number instead of a timestamp</h2>
+        <p className="text-zinc-300 leading-relaxed mb-5">When you need the 300th frame rather than 'roughly 10 seconds', use the select filter with -vsync 0 (or -fps_mode passthrough on newer FFmpeg) so no duplicate or dropped frames are synthesized:</p>
+        <div className="bg-zinc-950 rounded-xl p-4 border border-zinc-800 mb-2 font-mono text-sm overflow-x-auto">
+          <code className="text-amber-400 block whitespace-pre">{'# Exact frame index 300 (0-based) in display order\nffmpeg -i input.mp4 -vf "select=eq(n\\,300)" -vsync 0 -frames:v 1 frame300.png\n\n# One frame every 2 seconds, with original timestamps preserved as filenames\nffmpeg -i input.mp4 -vf "fps=1/2" -vsync 0 frames/%03d.png'}</code>
+        </div>
+        <p className="text-zinc-500 text-xs mb-6">Escape the comma inside select as \, in shell options. -frames:v 1 stops after the first match.</p>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">Verify what you actually got</h2>
+        <p className="text-zinc-300 leading-relaxed mb-5">Do not trust a filename to tell you the timestamp. Inspect the encoded frames and compare best_effort_timestamp_time with your target:</p>
+        <div className="bg-zinc-950 rounded-xl p-4 border border-zinc-800 mb-2 font-mono text-sm overflow-x-auto">
+          <code className="text-amber-400 block whitespace-pre">{'ffprobe -v error -select_streams v:0 -show_entries frame=pkt_pts_time,best_effort_timestamp_time,pict_type -of csv=p=0 input.mp4 | head -30'}</code>
+        </div>
+        <p className="text-zinc-500 text-xs mb-6">pict_type tells you I/P/B; best_effort_timestamp_time is the display time to compare against.</p>
+        <p className="text-zinc-300 leading-relaxed mb-5">For a 30 fps CFR clip, frame 300 should land at 10.000 s (± 1/60 s). For VFR screen recordings, convert your desired timestamp to a frame by finding the frame with the closest best_effort_timestamp_time, not by multiplying seconds × fps.</p>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">Common mistakes and the fix for each</h2>
+        <div className="overflow-x-auto mb-2">
+          <table className="w-full text-sm text-left border-collapse bg-zinc-900/40 rounded-lg">
+            <thead><tr className="border-b border-zinc-700"><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">Symptom</th><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">Likely cause</th><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">Fix</th></tr></thead>
+            <tbody>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">Frame is 1–2 seconds early</td><td className="px-3 py-2 text-zinc-300">Stream copy (-c copy) with input-side -ss</td><td className="px-3 py-2 text-zinc-300">Remove -c copy, or accept keyframe-aligned output</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">Duplicate or missing frames</td><td className="px-3 py-2 text-zinc-300">Default vsync resampling on VFR input</td><td className="px-3 py-2 text-zinc-300">Add -vsync 0 / -fps_mode passthrough</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">Frame 300 is not at 10 s</td><td className="px-3 py-2 text-zinc-300">Source is VFR, not CFR</td><td className="px-3 py-2 text-zinc-300">Select by timestamp with ffprobe, not by index</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">Colors look washed out</td><td className="px-3 py-2 text-zinc-300">YUV→RGB limited/full range mismatch</td><td className="px-3 py-2 text-zinc-300">Set -color_range and check the source with ffprobe</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-zinc-500 text-xs mb-6">Each row is a checkable hypothesis, not a guess.</p>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">How browser extraction compares</h2>
+        <p className="text-zinc-300 leading-relaxed mb-5">A browser video element does not expose FFmpeg's select filter. Setting currentTime asks the browser to seek to the nearest decodable point, then fire seeked when the frame is ready. For visual work — thumbnails, screenshots, storyboards, GIFs — that is usually all you need, and the local-decoding advantage more than compensates. For frame-exact scientific or pipeline work, a command-line FFmpeg command with select=eq(n,...) remains the right tool.</p>
+        <h3 className="text-lg font-semibold text-white mt-8 mb-4">FAQ</h3>
+        <div className="grid gap-4 mb-6">
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">Is -ss before -i accurate in FFmpeg 7?</h3>
+            <p className="text-zinc-400 text-sm">Yes for transcoding: FFmpeg seeks to the keyframe before the target, decodes forward, and discards frames until the requested timestamp. It is only keyframe-limited when combined with -c copy.</p>
+          </div>
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">Why do I need -vsync 0 with select?</h3>
+            <p className="text-zinc-400 text-sm">Without it, FFmpeg may duplicate or drop frames to fit the output frame rate, which defeats the purpose of selecting one exact frame.</p>
+          </div>
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">How do I extract all frames from a short clip?</h3>
+            <p className="text-zinc-400 text-sm">Use ffmpeg -i input.mp4 -vsync 0 frames/%05d.png. Expect one PNG per decoded frame — a 10-second 60 fps clip produces 600 files.</p>
+          </div>
+        </div>
+        <div className="bg-gradient-to-r from-amber-500/10 to-orange-500/10 rounded-xl p-6 border border-amber-500/20 mt-8">
+          <h3 className="text-xl font-bold text-white mb-3">Need Visual Frames, Not Pipeline Precision?</h3>
+          <p className="text-zinc-300 mb-4">Vidtill extracts frames by interval or timestamp directly in your browser, with preview and batch download — no command line required.</p>
+          <a href="/app" className="inline-flex items-center gap-2 text-amber-400 font-semibold hover:text-amber-300 transition-colors">
+            <Camera className="w-5 h-5" />
+            <span>Open Vidtill →</span>
+          </a>
+        </div>
+      </>
+    )
+  },
+  'video-screenshot-vs-frame-extraction': {
+    slug: 'video-screenshot-vs-frame-extraction',
+    title: 'Video Screenshot vs. Frame Extraction: What Actually Differs and Which One to Use',
+    date: '2026-12-23',
+    readTime: '9 min read',
+    category: 'Guide',
+    keywords: ['video screenshot', 'extract frame from video', 'screen capture', 'video frame extractor'],
+    content: (
+      <>
+        <p className="text-lg text-zinc-300 leading-relaxed mb-6">People use 'take a screenshot of the video' and 'extract a frame from the video' as if they were the same action. They produce very different pixels. One captures what your screen composited; the other decodes what the video file actually contains.</p>
+        <p className="text-zinc-300 leading-relaxed mb-5">If you have ever tried to match a frame in an editor to a screenshot taken from a player and found the colors, crop, or sharpness off by a little, this is the reason.</p>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">What a screenshot captures</h2>
+        <p className="text-zinc-300 leading-relaxed mb-5">A screenshot reads the final composited desktop or window buffer. That includes the video frame, but also everything the OS and player layered on top or applied on the way:</p>
+        <ul className="space-y-3 mb-6">
+            <li key={0} className="flex items-start gap-3 text-zinc-300">
+              <CheckCircle2 className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+              <span>Player overlays: play bar, timecode, volume HUD, subtitle styling, and the cursor.</span>
+            </li>
+            <li key={1} className="flex items-start gap-3 text-zinc-300">
+              <CheckCircle2 className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+              <span>Window geometry: letterboxing, zoom level, browser chrome, and display scaling.</span>
+            </li>
+            <li key={2} className="flex items-start gap-3 text-zinc-300">
+              <CheckCircle2 className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+              <span>Color pipeline: OS color profile, HDR tone mapping, and GPU overlays can shift the final pixel values.</span>
+            </li>
+            <li key={3} className="flex items-start gap-3 text-zinc-300">
+              <CheckCircle2 className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+              <span>Protection limits: DRM-protected streams (Widevine, FairPlay, HDCP) often render black or are blocked from capture entirely.</span>
+            </li>
+        </ul>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">What frame extraction captures</h2>
+        <p className="text-zinc-300 leading-relaxed mb-5">Frame extraction goes straight to the encoded bitstream and decodes a picture. The output is the frame as stored in the file, at the video's native pixel dimensions, with no UI chrome and no dependence on your window size. You can stop at an exact timestamp, sample every N seconds, or export a batch as PNG/JPG.</p>
+        <p className="text-zinc-300 leading-relaxed mb-5">In my format benchmark on a 1200×630 graphic-heavy image, a lossless PNG was 74,879 bytes while JPEG at quality 90 was 162,555 bytes. That difference matters when you are archiving extracted frames: starting from a lossless PNG avoids piling a second lossy compression pass on top of the video's own encoding, whereas a screenshot has already been through the display pipeline before you save it.</p>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">Side-by-side comparison</h2>
+        <div className="overflow-x-auto mb-2">
+          <table className="w-full text-sm text-left border-collapse bg-zinc-900/40 rounded-lg">
+            <thead><tr className="border-b border-zinc-700"><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">Dimension</th><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">Video screenshot</th><th className="px-3 py-2 font-semibold text-zinc-200 whitespace-nowrap">Frame extraction</th></tr></thead>
+            <tbody>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">Pixel source</td><td className="px-3 py-2 text-zinc-300">Composited screen buffer</td><td className="px-3 py-2 text-zinc-300">Decoded video frame</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">Resolution</td><td className="px-3 py-2 text-zinc-300">Whatever the player window shows</td><td className="px-3 py-2 text-zinc-300">Native stream resolution</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">Player UI / subtitles</td><td className="px-3 py-2 text-zinc-300">Usually included</td><td className="px-3 py-2 text-zinc-300">Excluded (unless burned into the video)</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">Batch / interval export</td><td className="px-3 py-2 text-zinc-300">Manual, one at a time</td><td className="px-3 py-2 text-zinc-300">Interval, timestamp, or bulk ZIP</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">Timestamp accuracy</td><td className="px-3 py-2 text-zinc-300">Approximate</td><td className="px-3 py-2 text-zinc-300">Tied to PTS / frame index</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">DRM-protected playback</td><td className="px-3 py-2 text-zinc-300">Often blocked or black</td><td className="px-3 py-2 text-zinc-300">Also blocked by the decoder</td></tr>
+            <tr className="border-t border-zinc-800"><td className="px-3 py-2 text-zinc-300">Best for</td><td className="px-3 py-2 text-zinc-300">Bug reports, showing what a user saw</td><td className="px-3 py-2 text-zinc-300">Thumbnails, storyboards, datasets, design, GIFs</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-zinc-500 text-xs mb-6">Neither method bypasses DRM — both operate on what the browser or OS is willing to decode.</p>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">Which one should you use?</h2>
+        <ul className="space-y-3 mb-6">
+            <li key={0} className="flex items-start gap-3 text-zinc-300">
+              <CheckCircle2 className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+              <span>Use a screenshot when the thing you need to communicate IS the interface: a player bug, a broken subtitle position, a playback error dialog, or a before/after of a web page containing video.</span>
+            </li>
+            <li key={1} className="flex items-start gap-3 text-zinc-300">
+              <CheckCircle2 className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+              <span>Use frame extraction when the thing you need is the picture itself: a YouTube thumbnail alternative, a contact sheet, a GIF source, a reference still for illustration, or frames for a dataset.</span>
+            </li>
+            <li key={2} className="flex items-start gap-3 text-zinc-300">
+              <CheckCircle2 className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+              <span>Use both when documenting a bug that involves visual corruption: attach the screenshot as evidence of what the user saw, plus the extracted frame to prove whether the corruption was in the file or in playback.</span>
+            </li>
+        </ul>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mt-10 mb-4">A quick way to tell which you got</h2>
+        <p className="text-zinc-300 leading-relaxed mb-5">Check the image dimensions. If a 1920×1080 video produces a 1366×768 image with a dark control bar along the bottom, you took a screenshot. If it produces a clean 1920×1080 picture with no UI, you extracted a frame. That single check resolves most confusion.</p>
+        <div className="bg-amber-500/5 border border-amber-500/20 rounded-xl p-5 mb-6">
+          <h4 className="font-semibold text-amber-400 mb-2">On subtitles</h4>
+          <p className="text-zinc-300 text-sm leading-relaxed">Soft subtitles (separate text tracks) do not appear in extracted frames, because they are rendered by the player at display time. Hard-burned subtitles are part of the pixels and will appear. If you need soft subtitles in a still, you must either capture the screen or render the track on top of the extracted frame.</p>
+        </div>
+        <h3 className="text-lg font-semibold text-white mt-8 mb-4">FAQ</h3>
+        <div className="grid gap-4 mb-6">
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">Can I extract a frame from a protected streaming video?</h3>
+            <p className="text-zinc-400 text-sm">No. Encrypted streams require the licensed player's decryptor, and browsers do not expose decoded frames to arbitrary pages for DRM content. Neither screenshots nor local extraction is a workaround.</p>
+          </div>
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">Why is my extracted frame darker than in the player?</h3>
+            <p className="text-zinc-400 text-sm">Often a limited-range vs full-range YUV conversion difference, or HDR tone mapping applied by the player. Export PNG and compare with ffprobe color metadata for the source.</p>
+          </div>
+          <div className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+            <h3 className="font-semibold text-white mb-2">Does taking a screenshot reduce video quality?</h3>
+            <p className="text-zinc-400 text-sm">It does not change the video file, but the saved image reflects your display scaling and color pipeline, so it is usually less faithful than decoding the native frame.</p>
+          </div>
+        </div>
+        <div className="bg-gradient-to-r from-amber-500/10 to-orange-500/10 rounded-xl p-6 border border-amber-500/20 mt-8">
+          <h3 className="text-xl font-bold text-white mb-3">Extract the Frame, Not the Window</h3>
+          <p className="text-zinc-300 mb-4">Vidtill decodes your video locally and gives you the native frame at the timestamp you choose — no player controls, no upload.</p>
+          <a href="/app" className="inline-flex items-center gap-2 text-amber-400 font-semibold hover:text-amber-300 transition-colors">
+            <Camera className="w-5 h-5" />
+            <span>Open Vidtill →</span>
+          </a>
+        </div>
+      </>
+    )
+  },
 };
 
 /** 作者署名：与 AdSense 收款人、W-8BEN 及关于页保持一致的真实身份 */

@@ -168,6 +168,26 @@ export const translations = {
           title: '如何从视频创建故事板',
           excerpt: '把视频变成一整张分镜网格图：浏览器本地生成故事板与 FFmpeg tile 命令对比，附列数、时间戳和背景等可读性设置技巧。',
         },
+        'jpeg-vs-png-vs-webp-video-frames': {
+          title: '视频帧存 JPG、PNG 还是 WebP：实测体积与选择指南',
+          excerpt: '用 sips 对 1200×630 帧做可复现实测：JPEG q50 仅 72,854 字节，q100 却达 490,822 字节。附分辨率交叉点、数据表与格式决策表。',
+        },
+        'why-video-to-gif-files-get-huge': {
+          title: '视频转 GIF 为什么体积爆炸：调色板、分辨率与帧率实测拆解',
+          excerpt: '真实 GIF89a 编码实测：960×540 达 2,038,918 字节，480×270 @5fps 降至 303,865（−85.1%）。拆解结构性原因与减体积的正确顺序。',
+        },
+        'browser-local-video-frame-extraction-architecture': {
+          title: '纯浏览器视频抽帧如何工作：WebCodecs、FFmpeg.wasm 与 COEP 取舍',
+          excerpt: '拆解不上传的抽帧架构：原生解码、WebCodecs 与 FFmpeg.wasm 对比，实测页面体积，以及为何 COOP/COEP 只加在 /app 而非全站。',
+        },
+        'ffmpeg-extract-frames-exact-timestamp': {
+          title: '精确提取视频某一帧：时间戳、GOP 与 -ss 位置的影响',
+          excerpt: 'PTS 与 DTS、关键帧定位、-ss 放在 -i 前后、select=eq(n,...) 与 -vsync 0：可复现 FFmpeg 命令与症状排查表。',
+        },
+        'video-screenshot-vs-frame-extraction': {
+          title: '视频截图与提取帧有什么区别？该用哪一个',
+          excerpt: '截图捕获的是合成后的屏幕，抽帧解码的是原始码流。逐项对比分辨率、播放器控件、色彩管线、DRM 与适用场景。',
+        },
       },
     },
     seo: {
@@ -612,6 +632,26 @@ export const translations = {
         'how-to-create-a-video-storyboard': {
           title: '如何從視頻創建故事板',
           excerpt: '把視頻變成整張分鏡網格圖：瀏覽器本地生成故事板與 FFmpeg tile 命令對比，附列數、時間戳和背景等可讀性設置技巧。',
+        },
+        'jpeg-vs-png-vs-webp-video-frames': {
+          title: '影片影格存 JPG、PNG 還是 WebP：實測體積與選擇指南',
+          excerpt: '以 sips 對 1200×630 影格做可重現實測：JPEG q50 僅 72,854 位元組，q100 卻達 490,822 位元組。附解析度交叉點、數據表與格式決策表。',
+        },
+        'why-video-to-gif-files-get-huge': {
+          title: '影片轉 GIF 為何體積爆量：調色板、解析度與幀率實測拆解',
+          excerpt: '真實 GIF89a 編碼實測：960×540 達 2,038,918 位元組，480×270 @5fps 降至 303,865（−85.1%）。拆解結構性原因與減肥順序。',
+        },
+        'browser-local-video-frame-extraction-architecture': {
+          title: '純瀏覽器影片抽幀如何運作：WebCodecs、FFmpeg.wasm 與 COEP 取捨',
+          excerpt: '拆解不上傳的抽幀架構：原生解碼、WebCodecs 與 FFmpeg.wasm 對比，實測頁面體積，以及為何 COOP/COEP 只套用在 /app。',
+        },
+        'ffmpeg-extract-frames-exact-timestamp': {
+          title: '精確擷取影片某一影格：時間戳、GOP 與 -ss 位置影響',
+          excerpt: 'PTS 與 DTS、關鍵影格定位、-ss 置於 -i 前後、select=eq(n,...) 與 -vsync 0：可重現指令與症狀排查表。',
+        },
+        'video-screenshot-vs-frame-extraction': {
+          title: '影片截圖與擷取影格有什麼區別？該用哪一個',
+          excerpt: '截圖擷取的是合成後的畫面，抽幀解碼的是原始碼流。逐項對比解析度、播放器介面、色彩管線、DRM 與適用場景。',
         },
       },
     },
@@ -1058,6 +1098,26 @@ export const translations = {
           title: 'How to Create a Video Storyboard from Any Video',
           excerpt: 'Turn a video into a single grid of frames. Compare browser-generated storyboards with the FFmpeg tile filter, plus tips on columns, timestamps, and readable backgrounds.',
         },
+        'jpeg-vs-png-vs-webp-video-frames': {
+          title: 'JPG vs PNG vs WebP for Video Frames: Measured File Sizes and When to Use Each',
+          excerpt: 'A reproducible sips benchmark on a 1200×630 frame: JPEG q50 was 72,854 bytes while q100 hit 490,822. Real numbers, resolution crossover, and a format decision table.',
+        },
+        'why-video-to-gif-files-get-huge': {
+          title: 'Why Video-to-GIF Files Get Huge: A Measured Breakdown of Palette, Resolution, and Frame Rate',
+          excerpt: 'Real GIF89a encoding tests: 960×540 weighed 2,038,918 bytes; 480×270 at 5 fps dropped to 303,865 (−85.1%). The structural reasons and the order to cut size.',
+        },
+        'browser-local-video-frame-extraction-architecture': {
+          title: 'How Browser-Only Video Frame Extraction Works: WebCodecs, FFmpeg.wasm, and the COEP Trade-off',
+          excerpt: 'Inside a no-upload frame extractor: native decode vs WebCodecs vs FFmpeg.wasm, measured page sizes, and why COOP/COEP is scoped to /app instead of the whole site.',
+        },
+        'ffmpeg-extract-frames-exact-timestamp': {
+          title: 'Extracting an Exact Frame from Video: Timestamps, GOPs, and Why -ss Placement Matters',
+          excerpt: 'PTS vs DTS, keyframe seeking, -ss before or after -i, select=eq(n,...) and -vsync 0 — reproducible FFmpeg commands plus a symptom-to-fix checklist.',
+        },
+        'video-screenshot-vs-frame-extraction': {
+          title: 'Video Screenshot vs. Frame Extraction: What Actually Differs and Which One to Use',
+          excerpt: 'A screenshot captures the composited screen; frame extraction decodes the native bitstream. Compare resolution, overlays, color pipeline, DRM, and the decision rules.',
+        },
       },
     },
     seo: {
@@ -1482,6 +1542,26 @@ export const translations = {
         'how-to-create-a-video-storyboard': {
           title: '動画からストーリーボードを作成する方法',
           excerpt: '動画をフレームのグリッドにまとめる方法。ブラウザ生成のストーリーボードと FFmpeg の tile フィルタを比較し、列数やタイムスタンプの設定も解説。',
+        },
+        'jpeg-vs-png-vs-webp-video-frames': {
+          title: '動画フレームは JPG・PNG・WebP のどれか：実測ファイルサイズと選び方',
+          excerpt: '1200×630 のフレームを sips で再現可能なベンチマーク。JPEG q50 は 72,854 バイト、q100 は 490,822 バイト。解像度の分岐点と選択表つき。',
+        },
+        'why-video-to-gif-files-get-huge': {
+          title: '動画から GIF を作ると巨大になる理由：パレット・解像度・フレームレートの実測',
+          excerpt: '実際の GIF89a エンコード結果：960×540 は 2,038,918 バイト、480×270・5fps は 303,865 バイト（−85.1%）。構造的な理由と縮小手順を解説。',
+        },
+        'browser-local-video-frame-extraction-architecture': {
+          title: 'ブラウザだけで動画フレームを抽出する仕組み：WebCodecs、FFmpeg.wasm、COEP のトレードオフ',
+          excerpt: 'アップロード不要のフレーム抽出アーキテクチャを解説。ネイティブ復号・WebCodecs・FFmpeg.wasm の比較、実測ページサイズ、COEP を /app に限定する理由。',
+        },
+        'ffmpeg-extract-frames-exact-timestamp': {
+          title: '動画から正確な 1 フレームを取り出す：タイムスタンプ、GOP、-ss の位置',
+          excerpt: 'PTS と DTS、キーフレームシーク、-ss の配置、select=eq(n,...) と -vsync 0。再現可能な FFmpeg コマンドと対処表。',
+        },
+        'video-screenshot-vs-frame-extraction': {
+          title: '動画のスクリーンショットとフレーム抽出の違い、使い分け',
+          excerpt: 'スクショは合成後の画面、フレーム抽出は元のビットストリームを復号します。解像度・UI・色管理・DRM を比較して選び方を解説。',
         },
       },
     },
@@ -1908,6 +1988,26 @@ export const translations = {
           title: '동영상에서 스토리보드 만드는 방법',
           excerpt: '동영상을 프레임 그리드로 만드는 방법. 브라우저 스토리보드와 FFmpeg tile 필터를 비교하고 열 개수, 타임스탬프 설정 팁을 소개합니다.',
         },
+        'jpeg-vs-png-vs-webp-video-frames': {
+          title: '동영상 프레임은 JPG, PNG, WebP 중 무엇으로 저장할까: 실측 크기와 선택 기준',
+          excerpt: '1200×630 프레임을 sips로 재현 가능하게 측정했습니다. JPEG q50은 72,854바이트, q100은 490,822바이트. 해상도 전환점과 포맷 선택표 포함.',
+        },
+        'why-video-to-gif-files-get-huge': {
+          title: '동영상 GIF 파일이 커지는 이유: 팔레트·해상도·프레임레이트 실측 분석',
+          excerpt: '실제 GIF89a 인코딩 테스트: 960×540은 2,038,918바이트, 480×270 5fps는 303,865바이트(−85.1%). 구조적 원인과 용량 줄이기 순서.',
+        },
+        'browser-local-video-frame-extraction-architecture': {
+          title: '브라우저에서만 동영상 프레임을 추출하는 원리: WebCodecs, FFmpeg.wasm, COEP 트레이드오프',
+          excerpt: '업로드 없는 추출 아키텍처: 네이티브 디코딩·WebCodecs·FFmpeg.wasm 비교, 실측 페이지 크기, COEP를 /app에만 적용하는 이유.',
+        },
+        'ffmpeg-extract-frames-exact-timestamp': {
+          title: '동영상에서 정확한 프레임 추출: 타임스탬프, GOP, -ss 위치의 차이',
+          excerpt: 'PTS vs DTS, 키프레임 탐색, -ss 위치, select=eq(n,...) 및 -vsync 0. 재현 가능한 FFmpeg 명령과 증상별 해결표.',
+        },
+        'video-screenshot-vs-frame-extraction': {
+          title: '동영상 캡처와 프레임 추출의 차이, 언제 무엇을 쓸까',
+          excerpt: '캡처는 합성된 화면을, 프레임 추출은 원본 비트스트림을 디코딩합니다. 해상도·UI·색상 파이프라인·DRM을 비교해 선택 기준을 제시합니다.',
+        },
       },
     },
     seo: {
@@ -2332,6 +2432,26 @@ export const translations = {
         'how-to-create-a-video-storyboard': {
           title: 'Créer un storyboard vidéo à partir de n\'importe quelle vidéo',
           excerpt: 'Réunissez les images d\'une vidéo dans une grille. Comparez les storyboards générés dans le navigateur au filtre tile de FFmpeg, avec des conseils sur les colonnes et les horodatages.',
+        },
+        'jpeg-vs-png-vs-webp-video-frames': {
+          title: 'JPG, PNG ou WebP pour les images vidéo : tailles mesurées et choix',
+          excerpt: 'Un banc d’essai reproductible avec sips sur une image 1200×630 : 72 854 octets en JPEG q50 contre 490 822 en q100. Seuil de résolution et tableau décisionnel.',
+        },
+        'why-video-to-gif-files-get-huge': {
+          title: 'Pourquoi les GIF vidéo sont énormes : palette, résolution et cadence mesurées',
+          excerpt: 'Encodages GIF89a réels : 2 038 918 octets en 960×540 contre 303 865 en 480×270 à 5 fps (−85,1 %). Causes structurelles et ordre des réglages.',
+        },
+        'browser-local-video-frame-extraction-architecture': {
+          title: 'Comment fonctionne l’extraction de frames 100 % navigateur : WebCodecs, FFmpeg.wasm et le compromis COEP',
+          excerpt: 'Architecture sans envoi de fichier : décodage natif, WebCodecs et FFmpeg.wasm, tailles de pages mesurées, et pourquoi COOP/COEP est limité à /app.',
+        },
+        'ffmpeg-extract-frames-exact-timestamp': {
+          title: 'Extraire une frame exacte d’une vidéo : horodatages, GOP et position de -ss',
+          excerpt: 'PTS vs DTS, recherche par image clé, -ss avant ou après -i, select=eq(n,...) et -vsync 0 : commandes FFmpeg reproductibles et tableau de dépannage.',
+        },
+        'video-screenshot-vs-frame-extraction': {
+          title: 'Capture d’écran vidéo ou extraction de frame : quelle différence et que choisir',
+          excerpt: 'La capture lit le buffer composité, l’extraction décode le flux natif. Comparaison résolution, overlays, couleur, DRM et cas d’usage.',
         },
       },
     },
@@ -2758,6 +2878,26 @@ export const translations = {
           title: 'Aus jedem Video ein Storyboard erstellen',
           excerpt: 'Fassen Sie die Frames eines Videos in einer Übersicht zusammen. Vergleichen Sie browserbasierte Storyboards mit dem FFmpeg-Tile-Filter, inklusive Tipps zu Spalten und Zeitstempeln.',
         },
+        'jpeg-vs-png-vs-webp-video-frames': {
+          title: 'JPG, PNG oder WebP für Video-Frames: Gemessene Dateigrößen und Entscheidungshilfe',
+          excerpt: 'Ein reproduzierbarer sips-Test an einem 1200×630-Frame: JPEG q50 = 72.854 Bytes, q100 = 490.822 Bytes. Mit Auflösungs-Kipppunkt und Entscheidungstabelle.',
+        },
+        'why-video-to-gif-files-get-huge': {
+          title: 'Warum Video-GIFs so groß werden: Gemessene Palette, Auflösung und Bildrate',
+          excerpt: 'Echte GIF89a-Tests: 960×540 = 2.038.918 Bytes, 480×270 bei 5 fps = 303.865 Bytes (−85,1 %). Strukturelle Ursachen und die richtige Reihenfolge.',
+        },
+        'browser-local-video-frame-extraction-architecture': {
+          title: 'Wie Frame-Extraktion rein im Browser funktioniert: WebCodecs, FFmpeg.wasm und der COEP-Kompromiss',
+          excerpt: 'Architektur ohne Upload: native Dekodierung, WebCodecs und FFmpeg.wasm, gemessene Seitengrößen und warum COOP/COEP nur auf /app gilt.',
+        },
+        'ffmpeg-extract-frames-exact-timestamp': {
+          title: 'Ein exaktes Video-Frame extrahieren: Zeitstempel, GOPs und die Position von -ss',
+          excerpt: 'PTS vs. DTS, Keyframe-Suche, -ss vor oder nach -i, select=eq(n,...) und -vsync 0 — reproduzierbare FFmpeg-Befehle und Fehlercheckliste.',
+        },
+        'video-screenshot-vs-frame-extraction': {
+          title: 'Video-Screenshot oder Frame-Extraktion: Was ist der Unterschied und wann wofür?',
+          excerpt: 'Ein Screenshot erfasst den zusammengesetzten Bildschirm, die Extraktion dekodiert den Originalstrom. Vergleich von Auflösung, Overlays, Farbe, DRM.',
+        },
       },
     },
     seo: {
@@ -3182,6 +3322,26 @@ export const translations = {
         'how-to-create-a-video-storyboard': {
           title: 'Cómo crear un storyboard de video desde cualquier vídeo',
           excerpt: 'Reúne los fotogramas de un vídeo en una cuadrícula. Compara los storyboards generados en el navegador con el filtro tile de FFmpeg y consejos sobre columnas y marcas de tiempo.',
+        },
+        'jpeg-vs-png-vs-webp-video-frames': {
+          title: 'JPG, PNG o WebP para fotogramas de vídeo: tamaños medidos y cuándo usar cada uno',
+          excerpt: 'Una prueba reproducible con sips sobre un fotograma de 1200×630: JPEG q50 ocupa 72.854 bytes frente a 490.822 bytes en q100. Incluye tabla de decisión.',
+        },
+        'why-video-to-gif-files-get-huge': {
+          title: 'Por qué los GIF de vídeo son tan grandes: paleta, resolución y fps medidos',
+          excerpt: 'Pruebas reales de codificación GIF89a: 2.038.918 bytes en 960×540 frente a 303.865 en 480×270 a 5 fps (−85,1 %). Causas y orden para reducirlos.',
+        },
+        'browser-local-video-frame-extraction-architecture': {
+          title: 'Cómo funciona la extracción de fotogramas solo en el navegador: WebCodecs, FFmpeg.wasm y el compromiso COEP',
+          excerpt: 'Arquitectura sin subir archivos: decodificación nativa, WebCodecs y FFmpeg.wasm, tamaños medidos y por qué COOP/COEP se limita a /app.',
+        },
+        'ffmpeg-extract-frames-exact-timestamp': {
+          title: 'Extraer un fotograma exacto de un vídeo: marcas de tiempo, GOP y la posición de -ss',
+          excerpt: 'PTS frente a DTS, búsqueda por keyframe, -ss antes o después de -i, select=eq(n,...) y -vsync 0: comandos FFmpeg reproducibles y tabla de soluciones.',
+        },
+        'video-screenshot-vs-frame-extraction': {
+          title: 'Captura de pantalla vs. extracción de fotogramas: diferencias reales y cuándo usar cada una',
+          excerpt: 'La captura lee el buffer compuesto; la extracción decodifica el flujo original. Comparativa de resolución, controles, color, DRM y casos de uso.',
         },
       },
     },
@@ -3608,6 +3768,26 @@ export const translations = {
           title: 'Como criar um storyboard de vídeo a partir de qualquer vídeo',
           excerpt: 'Reúna os quadros de um vídeo em uma grade. Compare storyboards gerados no navegador com o filtro tile do FFmpeg, além de dicas sobre colunas e carimbos de data/hora.',
         },
+        'jpeg-vs-png-vs-webp-video-frames': {
+          title: 'JPG, PNG ou WebP para quadros de vídeo: tamanhos medidos e quando usar cada um',
+          excerpt: 'Um benchmark reproduzível com sips em um quadro 1200×630: JPEG q50 tem 72.854 bytes e q100 chega a 490.822 bytes. Inclui ponto de virada de resolução e tabela.',
+        },
+        'why-video-to-gif-files-get-huge': {
+          title: 'Por que GIFs de vídeo ficam enormes: paleta, resolução e FPS medidos',
+          excerpt: 'Testes reais de codificação GIF89a: 2.038.918 bytes em 960×540 contra 303.865 em 480×270 a 5 fps (−85,1%). Causas estruturais e ordem de redução.',
+        },
+        'browser-local-video-frame-extraction-architecture': {
+          title: 'Como funciona a extração de quadros só no navegador: WebCodecs, FFmpeg.wasm e o compromisso COEP',
+          excerpt: 'Arquitetura sem upload: decodificação nativa, WebCodecs e FFmpeg.wasm, tamanhos medidos e por que COOP/COEP fica só em /app.',
+        },
+        'ffmpeg-extract-frames-exact-timestamp': {
+          title: 'Extrair um quadro exato de vídeo: timestamps, GOPs e a posição de -ss',
+          excerpt: 'PTS vs DTS, busca por keyframe, -ss antes ou depois de -i, select=eq(n,...) e -vsync 0: comandos reproduzíveis e tabela de correções.',
+        },
+        'video-screenshot-vs-frame-extraction': {
+          title: 'Captura de tela vs. extração de quadro: o que muda e quando usar cada uma',
+          excerpt: 'A captura lê o buffer composto; a extração decodifica o fluxo original. Comparação de resolução, sobreposições, cor, DRM e casos de uso.',
+        },
       },
     },
     seo: {
@@ -4028,6 +4208,26 @@ export const translations = {
         'how-to-create-a-video-storyboard': {
           title: 'Come creare uno storyboard video da qualsiasi video',
           excerpt: 'Raggruppa i fotogrammi di un video in una griglia. Confronta gli storyboard generati nel browser con il filtro tile di FFmpeg e i consigli su colonne e timestamp.',
+        },
+        'jpeg-vs-png-vs-webp-video-frames': {
+          title: 'JPG, PNG o WebP per i fotogrammi video: dimensioni misurate e quando sceglierli',
+          excerpt: 'Un test riproducibile con sips su un fotogramma 1200×630: JPEG q50 = 72.854 byte, q100 = 490.822 byte. Con soglia di risoluzione e tabella decisionale.',
+        },
+        'why-video-to-gif-files-get-huge': {
+          title: 'Perché i GIF da video diventano enormi: palette, risoluzione e fps misurati',
+          excerpt: 'Test reali di codifica GIF89a: 2.038.918 byte a 960×540 contro 303.865 a 480×270 5 fps (−85,1%). Cause strutturali e ordine giusto per ridurli.',
+        },
+        'browser-local-video-frame-extraction-architecture': {
+          title: 'Come funziona l’estrazione dei fotogrammi solo nel browser: WebCodecs, FFmpeg.wasm e il compromesso COEP',
+          excerpt: 'Architettura senza upload: decodifica nativa, WebCodecs e FFmpeg.wasm, dimensioni misurate e perché COOP/COEP è limitato a /app.',
+        },
+        'ffmpeg-extract-frames-exact-timestamp': {
+          title: 'Estrarre un fotogramma esatto da un video: timestamp, GOP e la posizione di -ss',
+          excerpt: 'PTS vs DTS, ricerca sui keyframe, -ss prima o dopo -i, select=eq(n,...) e -vsync 0: comandi FFmpeg riproducibili e tabella dei sintomi.',
+        },
+        'video-screenshot-vs-frame-extraction': {
+          title: 'Screenshot video o estrazione di fotogramma: differenze reali e quando scegliere',
+          excerpt: 'Lo screenshot cattura il buffer composto, l’estrazione decodifica il flusso originale. Confronto su risoluzione, overlay, colore, DRM e usi.',
         },
       },
     },

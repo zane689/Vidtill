@@ -95,7 +95,7 @@ function noscriptBlock({ heading, body, extra }, fullHtml) {
 }
 
 /**
- * 把 BlogArticle.tsx 中的 8 篇真实正文（JSX）渲染为静态 HTML。
+ * 把 BlogArticle.tsx 中的 13 篇真实正文（JSX）渲染为静态 HTML。
  * 与前端共用同一份正文数据，避免维护两份内容。
  * AdSense / 搜索引擎爬虫抓取静态 HTML 时能看到完整文章，而不是 292 字符的 SPA 骨架。
  */
@@ -144,6 +144,9 @@ function renderPage(template, page) {
     /[ \t]*<!-- PRERENDER_BODY_START -->[\s\S]*?<!-- PRERENDER_BODY_END -->\n?/,
     ''
   );
+  // 归一化 root 节点：单跑本脚本时模板可能已被上一轮预渲染改写为多行空 div，
+  // 若不还原成单行，下方 replace('<div id="root"></div>') 会静默失配，导致静态正文丢失。
+  html = html.replace(/<div id="root">\s*<\/div>/, '<div id="root"></div>');
   const {
     pathname,
     title,

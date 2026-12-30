@@ -252,4 +252,94 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://vidtill.com/blog/how-to-create-a-video-storyboard?lang=it"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com/blog/how-to-create-a-video-storyboard"/>
   </url>
+
+  <url>
+    <loc>https://vidtill.com/blog/jpeg-vs-png-vs-webp-video-frames</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com/blog/jpeg-vs-png-vs-webp-video-frames?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com/blog/jpeg-vs-png-vs-webp-video-frames?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vidtill.com/blog/jpeg-vs-png-vs-webp-video-frames"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://vidtill.com/blog/jpeg-vs-png-vs-webp-video-frames?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vidtill.com/blog/jpeg-vs-png-vs-webp-video-frames?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vidtill.com/blog/jpeg-vs-png-vs-webp-video-frames?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vidtill.com/blog/jpeg-vs-png-vs-webp-video-frames?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vidtill.com/blog/jpeg-vs-png-vs-webp-video-frames?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://vidtill.com/blog/jpeg-vs-png-vs-webp-video-frames?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vidtill.com/blog/jpeg-vs-png-vs-webp-video-frames?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com/blog/jpeg-vs-png-vs-webp-video-frames"/>
+  </url>
+
+  <url>
+    <loc>https://vidtill.com/blog/why-video-to-gif-files-get-huge</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com/blog/why-video-to-gif-files-get-huge?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com/blog/why-video-to-gif-files-get-huge?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vidtill.com/blog/why-video-to-gif-files-get-huge"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://vidtill.com/blog/why-video-to-gif-files-get-huge?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vidtill.com/blog/why-video-to-gif-files-get-huge?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vidtill.com/blog/why-video-to-gif-files-get-huge?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vidtill.com/blog/why-video-to-gif-files-get-huge?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vidtill.com/blog/why-video-to-gif-files-get-huge?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://vidtill.com/blog/why-video-to-gif-files-get-huge?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vidtill.com/blog/why-video-to-gif-files-get-huge?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com/blog/why-video-to-gif-files-get-huge"/>
+  </url>
+
+  <url>
+    <loc>https://vidtill.com/blog/browser-local-video-frame-extraction-architecture</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com/blog/browser-local-video-frame-extraction-architecture?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com/blog/browser-local-video-frame-extraction-architecture?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vidtill.com/blog/browser-local-video-frame-extraction-architecture"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://vidtill.com/blog/browser-local-video-frame-extraction-architecture?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vidtill.com/blog/browser-local-video-frame-extraction-architecture?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vidtill.com/blog/browser-local-video-frame-extraction-architecture?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vidtill.com/blog/browser-local-video-frame-extraction-architecture?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vidtill.com/blog/browser-local-video-frame-extraction-architecture?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://vidtill.com/blog/browser-local-video-frame-extraction-architecture?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vidtill.com/blog/browser-local-video-frame-extraction-architecture?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com/blog/browser-local-video-frame-extraction-architecture"/>
+  </url>
+
+  <url>
+    <loc>https://vidtill.com/blog/ffmpeg-extract-frames-exact-timestamp</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com/blog/ffmpeg-extract-frames-exact-timestamp?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com/blog/ffmpeg-extract-frames-exact-timestamp?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vidtill.com/blog/ffmpeg-extract-frames-exact-timestamp"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://vidtill.com/blog/ffmpeg-extract-frames-exact-timestamp?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vidtill.com/blog/ffmpeg-extract-frames-exact-timestamp?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vidtill.com/blog/ffmpeg-extract-frames-exact-timestamp?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vidtill.com/blog/ffmpeg-extract-frames-exact-timestamp?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vidtill.com/blog/ffmpeg-extract-frames-exact-timestamp?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://vidtill.com/blog/ffmpeg-extract-frames-exact-timestamp?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vidtill.com/blog/ffmpeg-extract-frames-exact-timestamp?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com/blog/ffmpeg-extract-frames-exact-timestamp"/>
+  </url>
+
+  <url>
+    <loc>https://vidtill.com/blog/video-screenshot-vs-frame-extraction</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vidtill.com/blog/video-screenshot-vs-frame-extraction?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://vidtill.com/blog/video-screenshot-vs-frame-extraction?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vidtill.com/blog/video-screenshot-vs-frame-extraction"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://vidtill.com/blog/video-screenshot-vs-frame-extraction?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vidtill.com/blog/video-screenshot-vs-frame-extraction?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vidtill.com/blog/video-screenshot-vs-frame-extraction?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vidtill.com/blog/video-screenshot-vs-frame-extraction?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vidtill.com/blog/video-screenshot-vs-frame-extraction?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://vidtill.com/blog/video-screenshot-vs-frame-extraction?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vidtill.com/blog/video-screenshot-vs-frame-extraction?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidtill.com/blog/video-screenshot-vs-frame-extraction"/>
+  </url>
 </urlset>
