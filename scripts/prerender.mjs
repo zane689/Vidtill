@@ -16,6 +16,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import ts from 'typescript';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import * as lucideIcons from 'lucide-react';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -74,26 +78,72 @@ function hreflangBlock(pathname) {
 }
 
 /** 生成 noscript 兜底内容（给不执行 JS 的爬虫看） */
-function noscriptBlock({ heading, body, extra }) {
-  return `      <noscript>
+function noscriptBlock({ heading, body, extra }, fullHtml) {
+  return `      <!-- PRERENDER_BODY_START -->
+      <noscript>
         <div style="max-width:48rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,sans-serif;color:#e4e4e7">
           <h1 style="font-size:1.5rem;margin-bottom:.75rem">${escapeHtml(heading)}</h1>
-          <p style="line-height:1.7;margin-bottom:1rem">${escapeHtml(body)}</p>
+          ${fullHtml || `<p style="line-height:1.7;margin-bottom:1rem">${escapeHtml(body)}</p>`}
           ${extra || ''}
           <p style="margin-top:1.5rem">
             <a href="${SITE_URL}" style="color:#f59e0b">Vidtill</a> —
             free online video frame extractor, 100% local processing, no upload, no watermark.
           </p>
         </div>
-      </noscript>`;
+      </noscript>
+      <!-- PRERENDER_BODY_END -->`;
 }
+
+/**
+ * 把 BlogArticle.tsx 中的 8 篇真实正文（JSX）渲染为静态 HTML。
+ * 与前端共用同一份正文数据，避免维护两份内容。
+ * AdSense / 搜索引擎爬虫抓取静态 HTML 时能看到完整文章，而不是 292 字符的 SPA 骨架。
+ */
+function renderArticleBodies() {
+  const src = fs.readFileSync(path.join(ROOT, 'src/components/BlogArticle.tsx'), 'utf8');
+  const keys = [...src.matchAll(/^  '([a-z0-9-]+)': \{/gm)];
+  const result = {};
+  for (let i = 0; i < keys.length; i++) {
+    const slug = keys[i][1];
+    const start = keys[i].index;
+    const end = i + 1 < keys.length ? keys[i + 1].index : src.indexOf('\n};', start);
+    const match = src
+      .slice(start, end)
+      .match(/\n    content: \(\n([\s\S]*?)\n    \)\n  \},?\s*$/);
+    if (!match) {
+      console.warn(`[prerender] cannot extract article body: ${slug}`);
+      continue;
+    }
+    const jsx = match[1];
+    const js = ts.transpileModule(`const __node = (\n${jsx}\n);`, {
+      compilerOptions: {
+        jsx: ts.JsxEmit.React,
+        target: ts.ScriptTarget.ES2020,
+        module: ts.ModuleKind.None,
+      },
+    }).outputText;
+    const iconNames = [
+      ...new Set([...jsx.matchAll(/<([A-Z][A-Za-z0-9]*)(?:\s|\/|>)/g)].map((m) => m[1])),
+    ];
+    const render = new Function('React', ...iconNames, `${js}\nreturn __node;`);
+    result[slug] = renderToStaticMarkup(render(React, ...iconNames.map((n) => lucideIcons[n])));
+  }
+  return result;
+}
+
+const ARTICLE_BODIES = renderArticleBodies();
 
 /* ------------------------------------------------------------------ */
 /* 单页 HTML 渲染                                                      */
 /* ------------------------------------------------------------------ */
 
 function renderPage(template, page) {
-  let html = template;
+  // 以 dist/index.html 为模板；若尚未重新 build（模板已被上一轮预渲染改写），
+  // 先清除上一次注入的兜底块，保证脚本可重复运行且各路由不会串内容。
+  let html = template.replace(
+    /[ \t]*<!-- PRERENDER_BODY_START -->[\s\S]*?<!-- PRERENDER_BODY_END -->\n?/,
+    ''
+  );
   const {
     pathname,
     title,
@@ -163,11 +213,11 @@ function renderPage(template, page) {
     html = html.replace('</head>', `${blocks}\n  </head>`);
   }
 
-  // noscript 兜底内容
+  // noscript 兜底内容（文章页注入完整正文，避免爬虫只看到 SPA 骨架）
   if (noscript) {
     html = html.replace(
       '<div id="root"></div>',
-      `<div id="root">\n${noscriptBlock(noscript)}\n    </div>`
+      `<div id="root">\n${noscriptBlock(noscript, page.staticBody)}\n    </div>`
     );
   }
 
@@ -445,6 +495,7 @@ const routes = [
       heading: a.en.title,
       body: a.en.excerpt,
     },
+    staticBody: ARTICLE_BODIES[a.slug],
   })),
 ];
 
